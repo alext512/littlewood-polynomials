@@ -1,0 +1,18 @@
+# Release notes
+
+## v1.1.0 · Companion to Paper III
+
+This version adds [Effective counterexamples to symmetry for Littlewood polynomials](papers/companion/counterexample.pdf), its [Markdown](papers/companion/counterexample.md) and [TeX](papers/companion/counterexample.tex), two finite checks and the separate [Lean proof](lean/SymmetryFailure/README.md).
+
+The new paper answers two questions left by the use of an unspecified sufficiently large parameter in Paper III.
+
+1. Can one give a particular length where no maximizer is symmetric? Theorem 1 specifies an 87-digit length and proves the maximum order 1,628, with all four profiles attained. The proof uses two exact norm calculations. Lean verifies several parts at this length. Obtaining the signs still requires the written argument.
+2. Can one certify the disproof from the moment equations through existence and counting? Theorem 2 gives a different family that starts at order 30,349,316. The proof in Lean covers the family, including the existence of words, the maximum and failure of reflection under both conventions. Sections 18 and 19 count words and lengths separately. The lower estimate for lengths recovers one direction of Paper III's Theorem 2.
+
+This version does not locate the first failure or provide a practical method for listing individual signs. The companion does not require the general asymptotic realization theorem, the upper bound on the number of lengths or the claims on doubling sequences in Paper III.
+
+All four original paper directories and all four original Lean project directories are byte-identical to [v1.0.0](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0). The collection guides, citation metadata, example results, source generator, verification commands and file index now include the companion. The [license](LICENSE) is unchanged.
+
+## v1.0.0 · Papers I–IV
+
+[Original snapshot](https://github.com/alext512/littlewood-polynomials/tree/5e596aafdd704804634dc0571b813b9e70f7798a) with four papers, the corresponding sources, examples and finite Lean developments.

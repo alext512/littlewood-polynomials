@@ -1,0 +1,2420 @@
+Checked verification inventory 120de53638bc604cd44b29514a4b8a86ebe7d0fcfdc6567a02995496d553e627
+Verified original archive digests and revision tags 11
+Verified original Mathlib cache files 2064 5b7205ee3320445362bcd1360866d03675d39e508b1ff7f4a092ad12986041f5
+Extracted lean.zip 4614
+Extracted leantar.zip 1
+Extracted mathlib.zip 6816
+Extracted plausible.zip 18
+Extracted LeanSearchClient.zip 16
+Extracted importGraph.zip 33
+Extracted proofwidgets.zip 76
+Extracted aesop.zip 249
+Extracted Qq.zip 34
+Extracted batteries.zip 252
+Extracted Cli.zip 12
+Paper III finite verification
+Checked project verification files 86 120de53638bc604cd44b29514a4b8a86ebe7d0fcfdc6567a02995496d553e627
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Obstruction/Moments
+Building Obstruction/Expansion
+Building Obstruction/Cyclic
+Building Obstruction/Reduction
+Building Obstruction/Fold
+Building Obstruction/Residues
+Building Obstruction/Interval
+Building Obstruction/Block
+Building Obstruction/Shift
+Building Obstruction/Pairs
+Building Obstruction/Search
+Building Obstruction/Computation
+Building Obstruction/Enumeration
+Building Obstruction/Profiles
+Building Obstruction/Vector
+Building Obstruction/Patterns
+Building Obstruction/Scale
+Building Obstruction/Translate
+Building Obstruction/Bound
+Building Obstruction/Obstruction
+Building Biased/Model
+Building Biased/Product
+Building Biased/Angles
+Building Biased/Orthogonal
+Building Biased/Inversion
+Building Biased/Oscillator
+Building Biased/Rotation
+Building Biased/Taylor
+Building Biased/Chord
+Building Biased/Shift
+Building Biased/Decay
+Building Biased/Cone
+Building Biased/Small
+Building Biased/Arc
+Building Biased/Matched
+Building Biased/Average
+Building Biased/Lower
+Building Biased/Criterion
+Building Symmetry/Shift
+Building Symmetry/Budget
+Building Symmetry/Size
+Building Symmetry/Vandermonde
+Building Symmetry/Stencil
+Building Symmetry/Sampling
+Building Symmetry/Strides
+Building Symmetry/Local
+Building Symmetry/Extension
+Building Symmetry/Period
+Building Symmetry/LargeStep
+Building Symmetry/Power29
+Building Symmetry/Descent
+Building Symmetry/Split
+Building Symmetry/Scales
+Building Symmetry/Collapse
+Building Symmetry/Wide
+Building Symmetry/Margins
+Building Symmetry/Mode
+Building Symmetry/Box
+Building Symmetry/Pattern
+Building Symmetry/Ramification
+Building Symmetry/CyclicLift
+Building Symmetry/Parity
+Building Symmetry/Dyadic
+Building Symmetry/Explicit
+Building Symmetry/OddLift
+Building Symmetry/ShortLift
+Building Symmetry/Pairing
+Building Symmetry/Base
+Building Symmetry/Orbit
+Building Symmetry/Lengths
+Building Symmetry/Powers
+Building Symmetry/Frame
+Building Symmetry/ProfileCount
+Building Symmetry/Frequency
+Building Symmetry/Energy
+Building Symmetry/Test
+Building Symmetry/Conclusion
+Building Symmetry/Polynomial
+Building Symmetry/Partition
+Building Symmetry/Original
+Building Symmetry/Density
+Building Symmetry/Audit
+def Symmetry.Littlewood : ℕ → Polynomial ℤ → Prop :=
+fun n P => P.natDegree + 1 = n ∧ ∀ i < n, P.coeff i = 1 ∨ P.coeff i = -1
+def Symmetry.AtLeast : Polynomial ℤ → ℕ → Prop :=
+fun P k => (Polynomial.X - 1) ^ k ∣ P
+def Symmetry.Exactly : Polynomial ℤ → ℕ → Prop :=
+fun P k => Symmetry.AtLeast P k ∧ ¬Symmetry.AtLeast P (k + 1)
+def Symmetry.Mirror : ℕ → ℕ → Polynomial ℤ → Prop :=
+fun n k P => ∀ i < n, P.coeff (n - 1 - i) = (-1) ^ k * P.coeff i
+def Symmetry.EqualPowers : ℕ → Finset ℕ → ℕ → Prop :=
+fun n A t => ∑ i ∈ A, i ^ t = ∑ i ∈ Finset.range n \ A, i ^ t
+def Symmetry.Equipowerful : ℕ → ℕ → Finset ℕ → Prop :=
+fun n k A => A ⊆ Finset.range n ∧ ∀ t < k, Symmetry.EqualPowers n A t
+def Symmetry.SetMirror : ℕ → ℕ → Finset ℕ → Prop :=
+fun n k A => ∀ i < n, n - 1 - i ∈ A ↔ if k % 2 = 0 then i ∈ A else i ∉ A
+def Symmetry.ExactConjecture : Prop :=
+∀ (n k : ℕ),
+  0 < n →
+    0 < k →
+      (∃ P, Symmetry.Littlewood n P ∧ Symmetry.Exactly P k) →
+        ∃ Q, Symmetry.Littlewood n Q ∧ Symmetry.Exactly Q k ∧ Symmetry.Mirror n k Q
+def Symmetry.AtLeastConjecture : Prop :=
+∀ (n k : ℕ),
+  0 < n →
+    0 < k →
+      (∃ P, Symmetry.Littlewood n P ∧ Symmetry.AtLeast P k) →
+        ∃ Q, Symmetry.Littlewood n Q ∧ Symmetry.AtLeast Q k ∧ Symmetry.Mirror n k Q
+def Symmetry.PartitionConjecture : Prop :=
+∀ (n k : ℕ),
+  0 < n →
+    0 < k →
+      (∃ A, Symmetry.Equipowerful n k A ∧ ¬Symmetry.EqualPowers n A k) →
+        ∃ B, Symmetry.Equipowerful n k B ∧ Symmetry.SetMirror n k B
+structure Symmetry.Failure (n k : ℕ) : Prop
+number of parameters: 2
+fields:
+  Symmetry.Failure.length : 0 < n
+  Symmetry.Failure.order : 0 < k
+  Symmetry.Failure.even : k % 2 = 0
+  Symmetry.Failure.maximum : IsGreatest {j | Obstruction.Attainable n j} k
+  Symmetry.Failure.maximumExact : IsGreatest {j | Obstruction.Precisely n j} k
+  Symmetry.Failure.forced : ∀ (u : Obstruction.Word),
+      Obstruction.Signs n u → Obstruction.Order n u k → Obstruction.Exact n u k ∧ ¬Obstruction.Symmetric n u
+  Symmetry.Failure.excluded : ¬∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u k ∧ Obstruction.Reflected n k u
+constructor:
+  Symmetry.Failure.mk {n k : ℕ} (length : 0 < n) (order : 0 < k) (even : k % 2 = 0)
+    (maximum : IsGreatest {j | Obstruction.Attainable n j} k)
+    (maximumExact : IsGreatest {j | Obstruction.Precisely n j} k)
+    (forced :
+      ∀ (u : Obstruction.Word),
+        Obstruction.Signs n u → Obstruction.Order n u k → Obstruction.Exact n u k ∧ ¬Obstruction.Symmetric n u)
+    (excluded : ¬∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u k ∧ Obstruction.Reflected n k u) :
+    Symmetry.Failure n k
+structure Symmetry.Four (n s : ℕ) : Prop
+number of parameters: 2
+fields:
+  Symmetry.Four.number : Obstruction.candidates.card = 4
+  Symmetry.Four.cover : ∀ (u : Obstruction.Word),
+      Obstruction.Signs n u →
+        Obstruction.Order n u (28 * s + 4) →
+          ∃! S, S ∈ Obstruction.candidates ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S)
+  Symmetry.Four.examples : ∀ S ∈ Obstruction.candidates,
+      ∃ u,
+        Obstruction.Signs n u ∧
+          Obstruction.Exact n u (28 * s + 4) ∧
+            ¬Obstruction.Symmetric n u ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S)
+  Symmetry.Four.equal : ∀ S ∈ Obstruction.candidates,
+      ∀ T ∈ Obstruction.candidates, (Symmetry.Orbit.profileWords n s S).card = (Symmetry.Orbit.profileWords n s T).card
+  Symmetry.Four.many : ∀ S ∈ Obstruction.candidates, 2 ^ (n / 8) ≤ (Symmetry.Orbit.profileWords n s S).card
+constructor:
+  Symmetry.Four.mk {n s : ℕ} (number : Obstruction.candidates.card = 4)
+    (cover :
+      ∀ (u : Obstruction.Word),
+        Obstruction.Signs n u →
+          Obstruction.Order n u (28 * s + 4) →
+            ∃! S, S ∈ Obstruction.candidates ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S))
+    (examples :
+      ∀ S ∈ Obstruction.candidates,
+        ∃ u,
+          Obstruction.Signs n u ∧
+            Obstruction.Exact n u (28 * s + 4) ∧
+              ¬Obstruction.Symmetric n u ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S))
+    (equal :
+      ∀ S ∈ Obstruction.candidates,
+        ∀ T ∈ Obstruction.candidates,
+          (Symmetry.Orbit.profileWords n s S).card = (Symmetry.Orbit.profileWords n s T).card)
+    (many : ∀ S ∈ Obstruction.candidates, 2 ^ (n / 8) ≤ (Symmetry.Orbit.profileWords n s S).card) : Symmetry.Four n s
+def Symmetry.lengthAt : ℕ → ℕ :=
+fun t => Symmetry.selectN (Symmetry.spacing t (Symmetry.enlarge Symmetry.basic)) (Symmetry.mass (135488 * t))
+def Symmetry.orderAt : ℕ → ℕ :=
+fun t => 28 * (135488 * t) + 4
+def Symmetry.pattern : ℕ → ℤ :=
+fun i => if i < 18 then if i ∈ [0, 1, 2, 3, 6, 8, 13, 14, 15] then 1 else -1 else 0
+def Symmetry.profile : Polynomial ℤ :=
+Obstruction.polynomial 18 Symmetry.pattern
+def Symmetry.basic : ℕ :=
+∏ i ∈ Finset.range 511, Symmetry.strip (i + 1)
+def Symmetry.strip : ℕ → ℕ :=
+fun a => if 29 ∣ a then a / 29 else a
+def Symmetry.enlarge : ℕ → ℕ :=
+fun L => (L * Nat.factorial 28) ^ 28
+def Symmetry.mass : ℕ → ℕ :=
+fun s => 29 ^ (s + 1)
+def Symmetry.spacing : ℕ → ℕ → ℕ :=
+fun t Z => Z * 2 ^ (28 * t)
+def Symmetry.selectN : ℕ → ℕ → ℕ :=
+fun A N => A * (29 * (3 * N / (58 * A) + 1) + 18)
+structure Symmetry.Base (L : ℕ) : Prop
+number of parameters: 1
+fields:
+  Symmetry.Base.pos : 0 < L
+  Symmetry.Base.size : L ≤ 2 ^ 4608
+  Symmetry.Base.cop : Nat.Coprime 29 L
+  Symmetry.Base.periods : ∀ (i : ℕ), 0 < i → i < 512 → i ∣ 29 * L
+constructor:
+  Symmetry.Base.mk {L : ℕ} (pos : 0 < L) (size : L ≤ 2 ^ 4608) (cop : Nat.Coprime 29 L)
+    (periods : ∀ (i : ℕ), 0 < i → i < 512 → i ∣ 29 * L) : Symmetry.Base L
+structure Symmetry.Setup (t s k L Z n : ℕ) : Prop
+number of parameters: 6
+fields:
+  Symmetry.Setup.positive : 0 < t
+  Symmetry.Setup.eight : 8 ∣ t
+  Symmetry.Setup.index : s = 135488 * t
+  Symmetry.Setup.order : k = 28 * s + 4
+  Symmetry.Setup.short : 0 < L
+  Symmetry.Setup.small : L ≤ 2 ^ (4608 * t)
+  Symmetry.Setup.prime : Nat.Coprime 29 L
+  Symmetry.Setup.periods : ∀ (i : ℕ), 0 < i → i < 512 → i ∣ 29 * L
+  Symmetry.Setup.base : L ∣ Z
+  Symmetry.Setup.factors : ∀ (i : ℕ), 0 < i → i < 29 → L * i ∣ Z
+  Symmetry.Setup.lower : 2 ^ (657000 * t) ≤ n
+  Symmetry.Setup.upper : n ≤ 2 ^ (700000 * t)
+constructor:
+  Symmetry.Setup.mk {t s k L Z n : ℕ} (positive : 0 < t) (eight : 8 ∣ t) (index : s = 135488 * t)
+    (order : k = 28 * s + 4) (short : 0 < L) (small : L ≤ 2 ^ (4608 * t)) (prime : Nat.Coprime 29 L)
+    (periods : ∀ (i : ℕ), 0 < i → i < 512 → i ∣ 29 * L) (base : L ∣ Z) (factors : ∀ (i : ℕ), 0 < i → i < 29 → L * i ∣ Z)
+    (lower : 2 ^ (657000 * t) ≤ n) (upper : n ≤ 2 ^ (700000 * t)) : Symmetry.Setup t s k L Z n
+structure Symmetry.Frame (t s k L Z n : ℕ) : Prop
+number of parameters: 6
+parents:
+  Symmetry.Frame.toSetup : Symmetry.Setup t s k L Z n
+fields:
+  Symmetry.Setup.positive : 0 < t
+  Symmetry.Setup.eight : 8 ∣ t
+  Symmetry.Setup.index : s = 135488 * t
+  Symmetry.Setup.order : k = 28 * s + 4
+  Symmetry.Setup.short : 0 < L
+  Symmetry.Setup.small : L ≤ 2 ^ (4608 * t)
+  Symmetry.Setup.prime : Nat.Coprime 29 L
+  Symmetry.Setup.periods : ∀ (i : ℕ), 0 < i → i < 512 → i ∣ 29 * L
+  Symmetry.Setup.base : L ∣ Z
+  Symmetry.Setup.factors : ∀ (i : ℕ), 0 < i → i < 29 → L * i ∣ Z
+  Symmetry.Setup.lower : 2 ^ (657000 * t) ≤ n
+  Symmetry.Setup.upper : n ≤ 2 ^ (700000 * t)
+  Symmetry.Frame.zmod : Z % 29 = 1
+  Symmetry.Frame.rem : n % 29 = 18
+  Symmetry.Frame.lo : 3 * Symmetry.mass s ≤ 2 * n
+  Symmetry.Frame.hi : 3 * n < 5 * Symmetry.mass s
+  Symmetry.Frame.dyadic : ∃ a, Z * 2 ^ a ∣ n ∧ k < 2 ^ a
+  Symmetry.Frame.room : 4 * Symmetry.mass s + 3 * (k * (29 * Z - 1)) ≤ 3 * n
+constructor:
+  Symmetry.Frame.mk {t s k L Z n : ℕ} (toSetup : Symmetry.Setup t s k L Z n) (zmod : Z % 29 = 1) (rem : n % 29 = 18)
+    (lo : 3 * Symmetry.mass s ≤ 2 * n) (hi : 3 * n < 5 * Symmetry.mass s) (dyadic : ∃ a, Z * 2 ^ a ∣ n ∧ k < 2 ^ a)
+    (room : 4 * Symmetry.mass s + 3 * (k * (29 * Z - 1)) ≤ 3 * n) : Symmetry.Frame t s k L Z n
+field notation resolution order:
+  Symmetry.Frame, Symmetry.Setup
+structure Symmetry.Matched (n s k Z : ℕ) (H : Polynomial ℤ) : Prop
+number of parameters: 5
+fields:
+  Symmetry.Matched.ideal : Symmetry.delta Z ^ k ∣ H
+  Symmetry.Matched.cycle : Symmetry.delta 29 ∣ H - Polynomial.C (29 ^ s) * Symmetry.profile
+  Symmetry.Matched.odd : Polynomial.C 2 ∣ Symmetry.block 1 n - H
+constructor:
+  Symmetry.Matched.mk {n s k Z : ℕ} {H : Polynomial ℤ} (ideal : Symmetry.delta Z ^ k ∣ H)
+    (cycle : Symmetry.delta 29 ∣ H - Polynomial.C (29 ^ s) * Symmetry.profile)
+    (odd : Polynomial.C 2 ∣ Symmetry.block 1 n - H) : Symmetry.Matched n s k Z H
+structure Symmetry.Means (n s k Z : ℕ) (w : Symmetry.Seq ℝ) : Prop
+number of parameters: 5
+fields:
+  Symmetry.Means.bound : ∀ (j : ℕ), |w j| ≤ 3 / 4
+  Symmetry.Means.erase : ∀ (a : Symmetry.Seq ℝ),
+      Symmetry.act (Symmetry.delta Z ^ k) a = 0 → ∑ j ∈ Finset.range n, w j * a j = 0
+  Symmetry.Means.match29 : ∀ (c : Symmetry.Seq ℝ),
+      Symmetry.Repeats 29 c →
+        ∑ j ∈ Finset.range n, w j * c j = 29 ^ s * ∑ i ∈ Finset.range 29, ↑(Symmetry.pattern i) * c i
+constructor:
+  Symmetry.Means.mk {n s k Z : ℕ} {w : Symmetry.Seq ℝ} (bound : ∀ (j : ℕ), |w j| ≤ 3 / 4)
+    (erase : ∀ (a : Symmetry.Seq ℝ), Symmetry.act (Symmetry.delta Z ^ k) a = 0 → ∑ j ∈ Finset.range n, w j * a j = 0)
+    (match29 :
+      ∀ (c : Symmetry.Seq ℝ),
+        Symmetry.Repeats 29 c →
+          ∑ j ∈ Finset.range n, w j * c j = 29 ^ s * ∑ i ∈ Finset.range 29, ↑(Symmetry.pattern i) * c i) :
+    Symmetry.Means n s k Z w
+def Symmetry.Plain : ℕ → Symmetry.Seq ℝ → Prop :=
+fun k u => Symmetry.act (Symmetry.delta 1 ^ k) u = 0
+def Symmetry.Repeats : {R : Type} → ℕ → Symmetry.Seq R → Prop :=
+fun {R} b u => ∀ (j : ℕ), u (j + b) = u j
+def Symmetry.act : {R : Type} → [inst : CommRing R] → Polynomial ℤ → Symmetry.Seq R → Symmetry.Seq R :=
+fun {R} [CommRing R] A u i => A.sum fun j c => ↑c * u (i + j)
+def Symmetry.delta : ℕ → Polynomial ℤ :=
+fun d => Polynomial.X ^ d - 1
+def Symmetry.vand : ℕ → ℕ → Polynomial ℤ :=
+fun m d => ∏ i, ∏ j ∈ Finset.Ioi i, Symmetry.delta (d * (↑j - ↑i))
+def Symmetry.stencil : ℕ → ℕ → ℕ → Polynomial ℤ :=
+fun m e d => Symmetry.vand m d ^ e * Symmetry.delta d ^ 4
+def Symmetry.height : ℕ → ℕ :=
+fun m => m * (m - 1) / 2
+def Symmetry.tiny : ℕ → ℝ :=
+fun t => (2 ^ (313000 * t))⁻¹
+def Symmetry.window : ℕ → ℕ → ℕ → ℕ :=
+fun t k L => 29 * L + 2 ^ (651000 * t) * (29 * L) * k
+def Symmetry.phase : {k F : ℕ} → Biased.Mode k F → ℕ → ℝ :=
+fun {k F} a i => 2 / ↑F * ∑ t, ↑↑(a t) * ↑i ^ ↑t
+def Symmetry.nearest : {k F : ℕ} → Biased.Mode k F → Symmetry.Seq ℤ :=
+fun {k F} a i => -⌊Symmetry.phase a i + 1 / 2⌋
+def Symmetry.remainder : {k F : ℕ} → Biased.Mode k F → Symmetry.Seq ℝ :=
+fun {k F} a => Symmetry.phase a + Symmetry.liftZ (Symmetry.nearest a)
+def Symmetry.first : (n : ℕ) → {R : Type} → Symmetry.Seq R → Fin n → R :=
+fun n {R} u i => u ↑i
+def Symmetry.rounds : (n k F : ℕ) → Biased.Rounding n k F :=
+fun n k F a => Symmetry.first n (Symmetry.nearest a)
+def Symmetry.Orbit.powers : (n k : ℕ) → Biased.Table n k :=
+fun n k i j => ↑↑i ^ ↑j
+def Symmetry.Orbit.decode : {n : ℕ} → Biased.Sample n → ℕ → ℤ :=
+fun {n} x i => if hi : i < n then Biased.sign (x ⟨i, hi⟩) else 0
+def Symmetry.Orbit.profileWords : (n : ℕ) → ℕ → Obstruction.Search.Choice → Finset (Biased.Sample n) :=
+fun n s T =>
+  {x |
+    Obstruction.Order n (Symmetry.Orbit.decode x) (28 * s + 4) ∧
+      Obstruction.Reads 29 n s (Symmetry.Orbit.decode x) (Obstruction.vector n T)}
+def Symmetry.Orbit.solutions : (n : ℕ) → ℕ → Finset (Biased.Sample n) :=
+fun n k => {x | Biased.ZeroEvent (Symmetry.Orbit.powers n k) x}
+def Symmetry.Explicit.lcmTo : ℕ → ℕ :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → ℕ) x with
+      | 0 => fun x => 1
+      | i.succ => fun x => Nat.lcm x.1 (i + 1))
+      f
+def Symmetry.Explicit.n : ℕ :=
+286796029879408133156588396987420710120602205436581193369040039197931714059928993792000
+def Symmetry.Explicit.L : ℕ :=
+Symmetry.Explicit.B / 29
+def Symmetry.Explicit.B : ℕ :=
+117671955487901874837890815641362681946988303003141220897970719568000
+def Symmetry.Explicit.A : ℕ :=
+4096 * Symmetry.Explicit.L
+def Symmetry.Explicit.b : ℕ :=
+Symmetry.Explicit.n - 1628 * (Symmetry.Explicit.B - 1)
+def Symmetry.Explicit.rExponent : ℕ → ℕ :=
+fun i => (1628 * (166 - i) + 6900) / 13695
+def Symmetry.Explicit.vExponent : ℕ → ℕ :=
+fun i => 29 - i
+def Symmetry.Explicit.total : ℕ → (ℕ → ℕ) → ℕ :=
+fun d f => (List.map (fun i => f (i + 1)) (List.range d)).sum
+def Obstruction.Signs : ℕ → Obstruction.Word → Prop :=
+fun n u => ∀ j < n, u j = 1 ∨ u j = -1
+def Obstruction.moment : ℕ → Obstruction.Word → ℕ → ℤ :=
+fun n u t => ∑ j ∈ Finset.range n, u j * ↑j ^ t
+def Obstruction.Order : ℕ → Obstruction.Word → ℕ → Prop :=
+fun n u k => ∀ t < k, Obstruction.moment n u t = 0
+def Obstruction.Exact : ℕ → Obstruction.Word → ℕ → Prop :=
+fun n u k => Obstruction.Order n u k ∧ Obstruction.moment n u k ≠ 0
+def Obstruction.Symmetric : ℕ → Obstruction.Word → Prop :=
+fun n u => ∀ j < n, u (n - 1 - j) = u j
+def Obstruction.column : ℕ → Obstruction.Word → ℕ → ℤ :=
+fun n u t => ∑ j ∈ Finset.range n, u j * ↑(j.choose t)
+def Obstruction.polynomial : ℕ → Obstruction.Word → Polynomial ℤ :=
+fun n u => ∑ j ∈ Finset.range n, Polynomial.C (u j) * Polynomial.X ^ j
+def Obstruction.D : Polynomial ℤ :=
+Polynomial.X - 1
+def Obstruction.expandAtOne : Polynomial ℤ →+* Polynomial ℤ :=
+(Polynomial.X + 1).compRingHom
+def Obstruction.period : ℕ → Polynomial ℤ :=
+fun p => Polynomial.X ^ p - 1
+def Obstruction.red : (p : ℕ) → Polynomial ℤ →+* Polynomial (ZMod p) :=
+fun p => Polynomial.mapRingHom (Int.castRingHom (ZMod p))
+def Obstruction.fiber : ℕ → ℕ → ℕ → Finset ℕ :=
+fun p n i => {j ∈ Finset.range n | j % p = i}
+def Obstruction.size : ℕ → ℕ → ℕ → ℕ :=
+fun p n i => (Obstruction.fiber p n i).card
+def Obstruction.signed : ℕ → ℕ → Obstruction.Word → ℕ → ℤ :=
+fun p n u i => ∑ j ∈ Obstruction.fiber p n i, u j
+structure Obstruction.Allowed (p n s r : ℕ) (z : Obstruction.Word) : Prop
+number of parameters: 5
+fields:
+  Obstruction.Allowed.balance : ∑ i ∈ Finset.range p, z i = 0
+  Obstruction.Allowed.parity : ∀ i < p, 2 ∣ z i - ↑(Obstruction.size p n i)
+  Obstruction.Allowed.bound : ∀ i < p, ↑p ^ s * |z i| ≤ ↑(Obstruction.size p n i)
+  Obstruction.Allowed.vanish : ∀ t < r, ↑p ∣ Obstruction.column p z t
+constructor:
+  Obstruction.Allowed.mk {p n s r : ℕ} {z : Obstruction.Word} (balance : ∑ i ∈ Finset.range p, z i = 0)
+    (parity : ∀ i < p, 2 ∣ z i - ↑(Obstruction.size p n i))
+    (bound : ∀ i < p, ↑p ^ s * |z i| ≤ ↑(Obstruction.size p n i)) (vanish : ∀ t < r, ↑p ∣ Obstruction.column p z t) :
+    Obstruction.Allowed p n s r z
+def Obstruction.Reads : ℕ → ℕ → ℕ → Obstruction.Word → Obstruction.Word → Prop :=
+fun p n s u z => ∀ i < p, Obstruction.signed p n u i = ↑p ^ s * z i
+structure Obstruction.Layout (n s : ℕ) : Prop
+number of parameters: 2
+fields:
+  Obstruction.Layout.even : n % 2 = 0
+  Obstruction.Layout.residue : n % 29 = 18 ∨ n % 29 = 11
+  Obstruction.Layout.floor : ∀ i < 29, 29 ^ s ≤ ↑(Obstruction.size 29 n i)
+  Obstruction.Layout.ceiling : ∀ i < 29, ↑(Obstruction.size 29 n i) < 2 * 29 ^ s
+constructor:
+  Obstruction.Layout.mk {n s : ℕ} (even : n % 2 = 0) (residue : n % 29 = 18 ∨ n % 29 = 11)
+    (floor : ∀ i < 29, 29 ^ s ≤ ↑(Obstruction.size 29 n i))
+    (ceiling : ∀ i < 29, ↑(Obstruction.size 29 n i) < 2 * 29 ^ s) : Obstruction.Layout n s
+def Obstruction.offset : ℕ → ℕ :=
+fun n => if n % 29 = 18 then 0 else 11
+def Obstruction.Inside : ℕ → ℕ → Prop :=
+fun n i => Obstruction.offset n ≤ i ∧ i < Obstruction.offset n + 18
+def Obstruction.readBlock : ℕ → Obstruction.Word → ℕ → ℤ :=
+fun n z j => z (Obstruction.offset n + j)
+def Obstruction.fill : ℕ → Obstruction.Word → ℕ → ℤ :=
+fun n u i => if Obstruction.Inside n i then u (i - Obstruction.offset n) else 0
+def Obstruction.shifted : Obstruction.Word → ℕ → ℕ → ℤ :=
+fun u b t => ∑ j ∈ Finset.range 18, u j * ↑((b + j).choose t)
+def Obstruction.Prefix : Obstruction.Word → ℕ → ℕ → Prop :=
+fun u b r => ∀ t < r, 29 ∣ Obstruction.shifted u b t
+structure Obstruction.Pattern (u : Obstruction.Word) (r : ℕ) : Prop
+number of parameters: 2
+fields:
+  Obstruction.Pattern.signs : Obstruction.Signs 18 u
+  Obstruction.Pattern.balance : ∑ i ∈ Finset.range 18, u i = 0
+  Obstruction.Pattern.vanish : ∀ t < r, 29 ∣ Obstruction.column 18 u t
+constructor:
+  Obstruction.Pattern.mk {u : Obstruction.Word} {r : ℕ} (signs : Obstruction.Signs 18 u)
+    (balance : ∑ i ∈ Finset.range 18, u i = 0) (vanish : ∀ t < r, 29 ∣ Obstruction.column 18 u t) :
+    Obstruction.Pattern u r
+def Obstruction.Search.gen : ℕ → ℕ → ℕ → List (List ℕ) :=
+fun x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => ℕ → ℕ → List (List ℕ)) x
+    (fun x f x_3 x_4 =>
+      (match (motive := (x : ℕ) → ℕ → ℕ → Nat.below (motive := fun x => ℕ → ℕ → List (List ℕ)) x → List (List ℕ)) x,
+          x_3, x_4 with
+        | 0, c, t => fun x => if c = 0 ∧ t = 0 then [[]] else []
+        | n.succ, c, t => fun x =>
+          if n + 1 < c ∨ t < c * (c - 1) / 2 ∨ (n + 1) * c < t + c * (c + 1) / 2 then []
+          else if c = 0 ∨ t < n then x.1 c t else x.1 c t ++ List.map (fun x => n :: x) (x.1 (c - 1) (t - n)))
+        f)
+    x_1 x_2
+def Obstruction.Search.total : ℕ → List ℕ → ℕ :=
+fun t xs => (List.map (fun j => j.choose t) xs).sum
+def Obstruction.Search.check : ℕ → List ℕ → Bool :=
+fun t xs => decide (2 * Obstruction.Search.total t xs % 29 = Nat.choose 18 (t + 1) % 29)
+def Obstruction.Search.A : List ℕ :=
+[15, 14, 13, 8, 6, 3, 2, 1, 0]
+def Obstruction.Search.B : List ℕ :=
+[13, 12, 10, 8, 7, 6, 5, 1, 0]
+def Obstruction.Search.Ac : List ℕ :=
+[17, 16, 12, 11, 10, 9, 7, 5, 4]
+def Obstruction.Search.Bc : List ℕ :=
+[17, 16, 15, 14, 11, 9, 4, 3, 2]
+def Obstruction.Search.Fits : ℕ → ℕ → ℕ → Obstruction.Search.Choice → Prop :=
+fun n c t S => S ⊆ Finset.range n ∧ Finset.card S = c ∧ ∑ j ∈ S, j = t
+def Obstruction.Search.positive : Obstruction.Word → Obstruction.Search.Choice :=
+fun u => {j ∈ Finset.range 18 | u j = 1}
+def Obstruction.Search.word : Obstruction.Search.Choice → ℕ → ℤ :=
+fun S j => if j ∈ S then 1 else -1
+def Obstruction.Search.value : Obstruction.Search.Choice → ℕ → ℕ :=
+fun S t => ∑ j ∈ S, j.choose t
+def Obstruction.Search.score : Obstruction.Search.Choice → ℕ → ℤ :=
+fun S t => 2 * ↑(Obstruction.Search.value S t) - ↑(Nat.choose 18 (t + 1))
+def Obstruction.Search.pass : Obstruction.Search.Choice → ℕ → Prop :=
+fun S t => 2 * Obstruction.Search.value S t % 29 = Nat.choose 18 (t + 1) % 29
+def Obstruction.Search.survivors : ℕ → Finset Obstruction.Search.Choice :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → Finset Obstruction.Search.Choice) x with
+      | 0 => fun x => Finset.powersetCard 9 (Finset.range 18)
+      | t.succ => fun x => {S ∈ x.1 | Obstruction.Search.pass S (t + 1)})
+      f
+def Obstruction.candidates : Finset Obstruction.Search.Choice :=
+{Obstruction.Search.A.toFinset, Obstruction.Search.B.toFinset, Obstruction.Search.Ac.toFinset,
+  Obstruction.Search.Bc.toFinset}
+def Obstruction.vector : ℕ → Obstruction.Search.Choice → ℕ → ℤ :=
+fun n S => Obstruction.fill n (Obstruction.Search.word S)
+def Obstruction.Attainable : ℕ → ℕ → Prop :=
+fun n k => ∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u k
+def Obstruction.Precisely : ℕ → ℕ → Prop :=
+fun n k => ∃ u, Obstruction.Signs n u ∧ Obstruction.Exact n u k
+def Obstruction.Reflected : ℕ → ℕ → Obstruction.Word → Prop :=
+fun n k u => ∀ j < n, u (n - 1 - j) = (-1) ^ k * u j
+@[reducible] def Biased.Table : ℕ → ℕ → Type :=
+fun m k => Fin m → Fin k → ℤ
+@[reducible] def Biased.Bias : ℕ → Type :=
+fun m => Fin m → ℝ
+@[reducible] def Biased.Sample : ℕ → Type :=
+fun m => Fin m → Bool
+@[reducible] def Biased.Mode : ℕ → ℕ → Type :=
+fun k L => Fin k → Fin L
+@[reducible] def Biased.Rounding : ℕ → ℕ → ℕ → Type :=
+fun m k L => Biased.Mode k L → Fin m → ℤ
+def Biased.sign : Bool → ℤ :=
+fun b => if b = true then 1 else -1
+def Biased.tilt : ℝ → Bool → ℝ :=
+fun w b => (1 + ↑(Biased.sign b) * w) / 2
+def Biased.variance : ℝ → ℝ :=
+fun w => 1 - w ^ 2
+def Biased.weight : {m : ℕ} → Biased.Bias m → Biased.Sample m → ℝ :=
+fun {m} w s => ∏ j, Biased.tilt (w j) (s j)
+def Biased.output : {m k : ℕ} → Biased.Table m k → Biased.Sample m → Fin k → ℤ :=
+fun {m k} A s t => ∑ j, Biased.sign (s j) * A j t
+def Biased.ZeroEvent : {m k : ℕ} → Biased.Table m k → Biased.Sample m → Prop :=
+fun {m k} A s => ∀ (t : Fin k), Biased.output A s t = 0
+def Biased.probability : {m k : ℕ} → Biased.Table m k → Biased.Bias m → ℝ :=
+fun {m k} A w => ∑ s, if Biased.ZeroEvent A s then Biased.weight w s else 0
+def Biased.bounded : {m : ℕ} → Biased.Bias m → Prop :=
+fun {m} w => ∀ (j : Fin m), |w j| ≤ 1
+def Biased.budget : {m k : ℕ} → Biased.Table m k → ℕ → Prop :=
+fun {m k} A L => ∀ (t : Fin k), ∑ j, |A j t| < ↑L
+def Biased.phaseRow : {m k L : ℕ} → Biased.Table m k → Biased.Mode k L → Fin m → ℝ :=
+fun {m k L} A a j => 2 / ↑L * ∑ t, ↑↑(a t) * ↑(A j t)
+def Biased.residual : {m k L : ℕ} → Biased.Table m k → Biased.Rounding m k L → Biased.Mode k L → Biased.Bias m :=
+fun {m k L} A g a j => Biased.phaseRow A a j + ↑(g a j)
+def Biased.energy : {m : ℕ} → Biased.Bias m → Biased.Bias m → ℝ :=
+fun {m} w u => ∑ j, Biased.variance (w j) * u j ^ 2
+def Biased.cubic : {m : ℕ} → Biased.Bias m → Biased.Bias m → ℝ :=
+fun {m} w u => ∑ j, Biased.variance (w j) * |w j| * |u j| ^ 3
+structure Biased.Tested {m : ℕ} (w u : Biased.Bias m) (g : Fin m → ℤ) : Prop
+number of parameters: 4
+fields:
+  Biased.Tested.square : ∀ (j : Fin m), Biased.variance (w j) * u j ^ 2 ≤ 1 / 32
+  Biased.Tested.cube : Biased.cubic w u ≤ 1 / 512
+  Biased.Tested.even : ∃ z, ∑ j, w j * u j - ∑ j, ↑(g j) = 2 * ↑z
+constructor:
+  Biased.Tested.mk {m : ℕ} {w u : Biased.Bias m} {g : Fin m → ℤ}
+    (square : ∀ (j : Fin m), Biased.variance (w j) * u j ^ 2 ≤ 1 / 32) (cube : Biased.cubic w u ≤ 1 / 512)
+    (even : ∃ z, ∑ j, w j * u j - ∑ j, ↑(g j) = 2 * ↑z) : Biased.Tested w u g
+structure Biased.Test {m k L : ℕ} (A : Biased.Table m k) (w : Biased.Bias m) (g : Biased.Rounding m k L) : Prop
+number of parameters: 6
+fields:
+  Biased.Test.lengths : Biased.budget A L
+  Biased.Test.means : Biased.bounded w
+  Biased.Test.nearest : ∀ (a : Biased.Mode k L) (j : Fin m), |Biased.residual A g a j| ≤ 1 / 2
+  Biased.Test.inside : ∀ (a : Biased.Mode k L),
+      Biased.energy w (Biased.residual A g a) ≤ ↑k * Real.log ↑L → Biased.Tested w (Biased.residual A g a) (g a)
+constructor:
+  Biased.Test.mk {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L}
+    (lengths : Biased.budget A L) (means : Biased.bounded w)
+    (nearest : ∀ (a : Biased.Mode k L) (j : Fin m), |Biased.residual A g a j| ≤ 1 / 2)
+    (inside :
+      ∀ (a : Biased.Mode k L),
+        Biased.energy w (Biased.residual A g a) ≤ ↑k * Real.log ↑L → Biased.Tested w (Biased.residual A g a) (g a)) :
+    Biased.Test A w g
+def Biased.cis : ℝ → ℂ :=
+fun x => Complex.exp (↑x * Complex.I)
+def Biased.step : ℕ → ℤ → ℝ :=
+fun L d => 2 * Real.pi / ↑L * ↑d
+def Biased.char1 : (L : ℕ) → ℤ → Fin L → ℂ :=
+fun L d a => Biased.cis (↑↑a * Biased.step L d)
+def Biased.character : {k L : ℕ} → (Fin k → ℤ) → Biased.Mode k L → ℂ :=
+fun {k L} v a => ∏ t, Biased.char1 L (v t) (a t)
+def Biased.factor : ℝ → ℝ → ℂ :=
+fun w x => ∑ b, ↑(Biased.tilt w b) * Biased.cis (↑(Biased.sign b) * x)
+def Biased.transform : {m k L : ℕ} → Biased.Table m k → Biased.Bias m → Biased.Mode k L → ℂ :=
+fun {m k L} A w a => ∏ j, Biased.factor (w j) (Real.pi * Biased.phaseRow A a j)
+def Biased.origin : {L : ℕ} → (k : ℕ) → 0 < L → Biased.Mode k L :=
+fun {L} k hl x => ⟨0, hl⟩
+def Biased.centered : ℝ → ℝ → ℂ :=
+fun w x => Biased.cis (-(w * x)) * Biased.factor w x
+def Biased.adjustment : ℂ → ℂ :=
+fun z => ↑(z.im / z.re) * Complex.I
+def Symmetry.FrequencyLower.scale : ℕ → ℕ :=
+fun t => Symmetry.mass (135488 * t)
+def Symmetry.FrequencyLower.cost : ℕ → ℕ :=
+fun Z => 300 * (Z * (2 ^ 28 * 2 ^ 22))
+@Obstruction.Order.weaken : ∀ {n k h : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → h ≤ k → Obstruction.Order n u h
+'Obstruction.Order.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Order.balance : ∀ {n k : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → 0 < k → ∑ j ∈ Finset.range n, u j = 0
+'Obstruction.Order.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.falling : ∀ (j t : ℕ), ↑(j.choose (t + 1)) * (↑t + 1) = ↑(j.choose t) * (↑j - ↑t)
+'Obstruction.falling' depends on axioms: [propext, Quot.sound]
+@Obstruction.Order.mixed : ∀ {n k h t : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → h + t < k → ∑ j ∈ Finset.range n, u j * ↑j ^ h * ↑(j.choose t) = 0
+'Obstruction.Order.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Order.column_zero : ∀ {n k t : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → t < k → Obstruction.column n u t = 0
+'Obstruction.Order.column_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.expand_D : Obstruction.expandAtOne Obstruction.D = Polynomial.X
+'Obstruction.expand_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.expand_column : ∀ (n : ℕ) (u : Obstruction.Word) (t : ℕ),
+  (Obstruction.expandAtOne (Obstruction.polynomial n u)).coeff t = Obstruction.column n u t
+'Obstruction.expand_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.undo : ∀ (f : Polynomial ℤ), Obstruction.D.compRingHom (Obstruction.expandAtOne f) = f
+'Obstruction.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Order.dvd : ∀ {n k : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → Obstruction.D ^ k ∣ Obstruction.polynomial n u
+'Obstruction.Order.dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.polynomial_coeff : ∀ (n : ℕ) (u : Obstruction.Word), ∀ i < n, (Obstruction.polynomial n u).coeff i = u i
+'Obstruction.polynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.reduce_zero : ∀ (p : ℕ) (P : Polynomial ℤ), (Obstruction.red p) P = 0 ↔ Polynomial.C ↑p ∣ P
+'Obstruction.reduce_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.frob : ∀ {p : ℕ},
+  Nat.Prime p → (Obstruction.red p) (Obstruction.D ^ p) = (Obstruction.red p) (Obstruction.period p)
+'Obstruction.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.first_step : ∀ {p : ℕ},
+  Nat.Prime p → ∃ V, Obstruction.D ^ p = Obstruction.period p + Polynomial.C ↑p * (Obstruction.D * V)
+'Obstruction.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.iterate_step : ∀ {p r : ℕ},
+  Nat.Prime p →
+    0 < r →
+      ∀ (s : ℕ),
+        ∃ V, Obstruction.period p ∣ Obstruction.D ^ ((p - 1) * s + r) - Polynomial.C (↑p ^ s) * (Obstruction.D ^ r * V)
+'Obstruction.iterate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Order.cyclic : ∀ {p r s n : ℕ} {u : Obstruction.Word},
+  Nat.Prime p →
+    0 < r →
+      Obstruction.Order n u ((p - 1) * s + r) →
+        ∃ V, Obstruction.period p ∣ Obstruction.polynomial n u - Polynomial.C (↑p ^ s) * (Obstruction.D ^ r * V)
+'Obstruction.Order.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.period_monic : ∀ {p : ℕ}, 0 < p → (Obstruction.period p).Monic
+'Obstruction.period_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.period_degree : ∀ {p : ℕ}, 0 < p → (Obstruction.period p).degree = ↑p
+'Obstruction.period_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.deg_mul : ∀ (a : ℤ) (V : Polynomial ℤ), (Polynomial.C a * V).degree ≤ V.degree
+'Obstruction.deg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.deg_lt : ∀ (n : ℕ) (u : Obstruction.Word), (Obstruction.polynomial n u).degree < ↑n
+'Obstruction.deg_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.scale_mod : ∀ {p : ℕ},
+  0 < p →
+    ∀ (a : ℤ) (V : Polynomial ℤ),
+      Polynomial.C a * V %ₘ Obstruction.period p = Polynomial.C a * (V %ₘ Obstruction.period p)
+'Obstruction.scale_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.red_period : ∀ {p : ℕ},
+  Nat.Prime p → (Obstruction.red p) (Obstruction.expandAtOne (Obstruction.period p)) = Polynomial.X ^ p
+'Obstruction.red_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.low_remainder : ∀ {p r : ℕ},
+  Nat.Prime p →
+    r ≤ p →
+      ∀ (V : Polynomial ℤ),
+        Polynomial.X ^ r ∣ (Obstruction.red p) (Obstruction.expandAtOne (Obstruction.D ^ r * V %ₘ Obstruction.period p))
+'Obstruction.low_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.regroup : ∀ {p : ℕ} {M : Type u_1} [inst : AddCommMonoid M],
+  0 < p → ∀ (n : ℕ) (f : ℕ → M), ∑ i ∈ Finset.range p, ∑ j ∈ Obstruction.fiber p n i, f j = ∑ j ∈ Finset.range n, f j
+'Obstruction.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.mono_reduction : ∀ (p j : ℕ), Obstruction.period p ∣ Polynomial.X ^ j - Polynomial.X ^ (j % p)
+'Obstruction.mono_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.grouped : ∀ {p : ℕ},
+  0 < p →
+    ∀ (n : ℕ) (u : Obstruction.Word),
+      Obstruction.period p ∣ Obstruction.polynomial n u - Obstruction.polynomial p (Obstruction.signed p n u)
+'Obstruction.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.representative : ∀ {p : ℕ} {P : Polynomial ℤ}, P.degree < ↑p → Obstruction.polynomial p P.coeff = P
+'Obstruction.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.quotient : ∀ {p r s n : ℕ} {u : Obstruction.Word},
+  Nat.Prime p →
+    0 < r →
+      r ≤ p →
+        Obstruction.Order n u ((p - 1) * s + r) →
+          ∃ z, (∀ i < p, Obstruction.signed p n u i = ↑p ^ s * z i) ∧ ∀ t < r, ↑p ∣ Obstruction.column p z t
+'Obstruction.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.signed_parity : ∀ {n : ℕ} {u : Obstruction.Word},
+  Obstruction.Signs n u → ∀ (p i : ℕ), 2 ∣ Obstruction.signed p n u i - ↑(Obstruction.size p n i)
+'Obstruction.signed_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.signed_bound : ∀ {n : ℕ} {u : Obstruction.Word},
+  Obstruction.Signs n u → ∀ (p i : ℕ), |Obstruction.signed p n u i| ≤ ↑(Obstruction.size p n i)
+'Obstruction.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Reads.total : ∀ {p n s : ℕ} {u z : Obstruction.Word},
+  Obstruction.Reads p n s u z → 0 < p → ∑ i ∈ Finset.range n, u i = 0 → ∑ i ∈ Finset.range p, z i = 0
+'Obstruction.Reads.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Reads.parity : ∀ {p n s : ℕ} {u z : Obstruction.Word},
+  Obstruction.Reads p n s u z → Odd p → Obstruction.Signs n u → ∀ i < p, 2 ∣ z i - ↑(Obstruction.size p n i)
+'Obstruction.Reads.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Reads.bound : ∀ {p n s : ℕ} {u z : Obstruction.Word},
+  Obstruction.Reads p n s u z → Obstruction.Signs n u → ∀ i < p, ↑p ^ s * |z i| ≤ ↑(Obstruction.size p n i)
+'Obstruction.Reads.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.necessary : ∀ {p n s r : ℕ} {u : Obstruction.Word},
+  Nat.Prime p →
+    Odd p →
+      0 < r →
+        r ≤ p →
+          Obstruction.Signs n u →
+            Obstruction.Order n u ((p - 1) * s + r) → ∃ z, Obstruction.Reads p n s u z ∧ Obstruction.Allowed p n s r z
+'Obstruction.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.size_formula : ∀ {i : ℕ} (n : ℕ), i < 29 → Obstruction.size 29 n i = n / 29 + if i < n % 29 then 1 else 0
+'Obstruction.size_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.from_length : ∀ {n s : ℕ},
+  n % 2 = 0 → n % 29 = 18 ∨ n % 29 = 11 → 29 * 29 ^ s ≤ n → n + 29 ≤ 58 * 29 ^ s → Obstruction.Layout n s
+'Obstruction.from_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Layout.parity : ∀ {n s i : ℕ},
+  Obstruction.Layout n s → i < 29 → Obstruction.size 29 n i % 2 = if Obstruction.Inside n i then 1 else 0
+'Obstruction.Layout.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.offset_cases : ∀ (n : ℕ), Obstruction.offset n = 0 ∨ Obstruction.offset n = 11
+'Obstruction.offset_cases' depends on axioms: [propext]
+@Obstruction.slot : ∀ {j : ℕ} (n : ℕ), j < 18 → Obstruction.offset n + j < 29
+'Obstruction.slot' depends on axioms: [propext, Quot.sound]
+@Obstruction.mirrored : ∀ {n s j : ℕ},
+  Obstruction.Layout n s →
+    j < 18 →
+      ∀ a ∈ Obstruction.fiber 29 n (Obstruction.offset n + j),
+        n - 1 - a ∈ Obstruction.fiber 29 n (Obstruction.offset n + (17 - j))
+'Obstruction.mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.signed_mirror : ∀ {n s j : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    j < 18 →
+      Obstruction.Symmetric n u →
+        Obstruction.signed 29 n u (Obstruction.offset n + j) =
+          Obstruction.signed 29 n u (Obstruction.offset n + (17 - j))
+'Obstruction.signed_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.reads_mirror : ∀ {n s j : ℕ} {u z : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Reads 29 n s u z →
+      Obstruction.Symmetric n u → j < 18 → z (Obstruction.offset n + (17 - j)) = z (Obstruction.offset n + j)
+'Obstruction.reads_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.short_value : ∀ {n s r i : ℕ} {z : Obstruction.Word},
+  Obstruction.Allowed 29 n s r z → Obstruction.Layout n s → i < 29 → -1 ≤ z i ∧ z i ≤ 1
+'Obstruction.short_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.support : ∀ {n s r : ℕ} {z : Obstruction.Word},
+  Obstruction.Allowed 29 n s r z → Obstruction.Layout n s → Obstruction.Supported n z
+'Obstruction.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.block_signs : ∀ {n s r : ℕ} {z : Obstruction.Word},
+  Obstruction.Allowed 29 n s r z → Obstruction.Layout n s → Obstruction.Signs 18 (Obstruction.readBlock n z)
+'Obstruction.block_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.fill_read : ∀ {i : ℕ} (n : ℕ) (u : Obstruction.Word),
+  i < 18 → Obstruction.readBlock n (Obstruction.fill n u) i = u i
+'Obstruction.fill_read' depends on axioms: [propext, Quot.sound]
+Obstruction.fill_supported : ∀ (n : ℕ) (u : Obstruction.Word), Obstruction.Supported n (Obstruction.fill n u)
+'Obstruction.fill_supported' does not depend on any axioms
+@Obstruction.compress : ∀ {n : ℕ} {z : Obstruction.Word},
+  Obstruction.Supported n z →
+    ∀ (w : ℕ → ℤ),
+      ∑ i ∈ Finset.range 29, z i * w i =
+        ∑ j ∈ Finset.range 18, Obstruction.readBlock n z j * w (Obstruction.offset n + j)
+'Obstruction.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.compress_sum : ∀ {n : ℕ} {z : Obstruction.Word},
+  Obstruction.Supported n z → ∑ i ∈ Finset.range 29, z i = ∑ j ∈ Finset.range 18, Obstruction.readBlock n z j
+'Obstruction.compress_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.fill_constraints : ∀ {n s i : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs 18 u →
+      i < 29 →
+        2 ∣ Obstruction.fill n u i - ↑(Obstruction.size 29 n i) ∧
+          29 ^ s * |Obstruction.fill n u i| ≤ ↑(Obstruction.size 29 n i)
+'Obstruction.fill_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.shift_zero : ∀ (u : Obstruction.Word) (b : ℕ), Obstruction.shifted u b 0 = ∑ j ∈ Finset.range 18, u j
+'Obstruction.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.pascal : ∀ (u : Obstruction.Word) (b t : ℕ),
+  Obstruction.shifted u (b + 1) (t + 1) = Obstruction.shifted u b t + Obstruction.shifted u b (t + 1)
+'Obstruction.pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.unit_shift : ∀ {r b : ℕ} {u : Obstruction.Word}, Obstruction.Prefix u (b + 1) r ↔ Obstruction.Prefix u b r
+'Obstruction.unit_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.shift_iff : ∀ {r : ℕ} {u : Obstruction.Word} (b : ℕ),
+  Obstruction.Prefix u b r ↔ ∀ t < r, 29 ∣ Obstruction.column 18 u t
+'Obstruction.shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.projection : ∀ {n s r : ℕ} {z : Obstruction.Word},
+  Obstruction.Layout n s → Obstruction.Allowed 29 n s r z → Obstruction.Pattern (Obstruction.readBlock n z) r
+'Obstruction.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.realize_vector : ∀ {n s r : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s → Obstruction.Pattern u r → Obstruction.Allowed 29 n s r (Obstruction.fill n u)
+'Obstruction.realize_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.pairs : ∀ (u : Obstruction.Word), ∑ i ∈ Finset.range 18, u i = ∑ j ∈ Finset.range 9, (u j + u (17 - j))
+'Obstruction.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Pattern.no_pairs : ∀ {r : ℕ} {u : Obstruction.Word},
+  Obstruction.Pattern u r → (∀ i < 9, u (17 - i) = u i) → False
+'Obstruction.Pattern.no_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.prime29 : Nat.Prime 29
+'Obstruction.prime29' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.odd29 : Odd 29
+'Obstruction.odd29' depends on axioms: [propext]
+@Obstruction.read_order : ∀ {n s r : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs n u →
+      Obstruction.Order n u (28 * s + r) →
+        0 < r →
+          r ≤ 29 →
+            ∃ z,
+              Obstruction.Reads 29 n s u z ∧
+                Obstruction.Allowed 29 n s r z ∧ Obstruction.Pattern (Obstruction.readBlock n z) r
+'Obstruction.read_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.asymmetric : ∀ {n s : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s → Obstruction.Signs n u → Obstruction.Order n u (28 * s + 1) → ¬Obstruction.Symmetric n u
+'Obstruction.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.computed : Obstruction.Search.one.length = 1564 ∧
+  Obstruction.Search.two.length = 44 ∧
+    Obstruction.Search.three =
+        [Obstruction.Search.B, Obstruction.Search.A, Obstruction.Search.Ac, Obstruction.Search.Bc] ∧
+      Obstruction.Search.four = []
+'Obstruction.Search.computed' does not depend on any axioms
+Obstruction.Search.third_length : Obstruction.Search.three.length = 4
+'Obstruction.Search.third_length' does not depend on any axioms
+@Obstruction.Search.top_out : ∀ {n : ℕ} {S : Obstruction.Search.Choice}, S ⊆ Finset.range n → n ∉ S
+'Obstruction.Search.top_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.Fits.less : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t S → Obstruction.Search.Fits (n + 1) c t S
+'Obstruction.Search.Fits.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.Fits.split : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits (n + 1) c t S →
+    Obstruction.Search.Fits n c t S ∨
+      ∃ T, S = insert n T ∧ ∃ a b, Obstruction.Search.Fits n a b T ∧ c = a + 1 ∧ t = n + b
+'Obstruction.Search.Fits.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.Fits.bounds : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t S → c ≤ n ∧ c * c ≤ 2 * t + c ∧ 2 * t + c * c + c ≤ 2 * n * c
+'Obstruction.Search.Fits.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.Fits.keep : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t S → ¬(n < c ∨ t < c * (c - 1) / 2 ∨ n * c < t + c * (c + 1) / 2)
+'Obstruction.Search.Fits.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.complete : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t S → ∃ xs ∈ Obstruction.Search.gen n c t, xs.toFinset = S
+'Obstruction.Search.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.sound : ∀ {n c t : ℕ} {xs : List ℕ},
+  xs ∈ Obstruction.Search.gen n c t → xs.Nodup ∧ Obstruction.Search.Fits n c t xs.toFinset
+'Obstruction.Search.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.mem_sets : ∀ {S : Obstruction.Search.Choice} {L : Obstruction.Search.Rows},
+  S ∈ Obstruction.Search.sets L ↔ ∃ xs ∈ L, xs.toFinset = S
+'Obstruction.Search.mem_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.mem_gen : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  S ∈ Obstruction.Search.sets (Obstruction.Search.gen n c t) ↔ Obstruction.Search.Fits n c t S
+'Obstruction.Search.mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.lift_sets : ∀ (n : ℕ) (L : Obstruction.Search.Rows),
+  Obstruction.Search.sets (List.map (fun x => n :: x) L) = List.map (fun S => insert n S) (Obstruction.Search.sets L)
+'Obstruction.Search.lift_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.cases_disjoint : ∀ (n c t a b : ℕ),
+  (Obstruction.Search.sets (Obstruction.Search.gen n c t)).Disjoint
+    (List.map (fun S => insert n S) (Obstruction.Search.sets (Obstruction.Search.gen n a b)))
+'Obstruction.Search.cases_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.inject_insert : ∀ {n c t : ℕ} {A B : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t A → Obstruction.Search.Fits n c t B → insert n A = insert n B → A = B
+'Obstruction.Search.inject_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.distinct : ∀ (n c t : ℕ), (Obstruction.Search.sets (Obstruction.Search.gen n c t)).Nodup
+'Obstruction.Search.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.one_distinct : (Obstruction.Search.sets Obstruction.Search.one).Nodup
+'Obstruction.Search.one_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.filter_distinct : ∀ {L : Obstruction.Search.Rows} (f : List ℕ → Bool),
+  (Obstruction.Search.sets L).Nodup → (Obstruction.Search.sets (List.filter f L)).Nodup
+'Obstruction.Search.filter_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.family_card : ∀ {L : Obstruction.Search.Rows},
+  (Obstruction.Search.sets L).Nodup → (Obstruction.Search.family L).card = List.length L
+'Obstruction.Search.family_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.mem_family : ∀ {S : Obstruction.Search.Choice} {L : Obstruction.Search.Rows},
+  S ∈ Obstruction.Search.family L ↔ ∃ xs ∈ L, xs.toFinset = S
+'Obstruction.Search.mem_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.signs_word : ∀ (S : Obstruction.Search.Choice), Obstruction.Signs 18 (Obstruction.Search.word S)
+'Obstruction.Search.signs_word' depends on axioms: [propext, Quot.sound]
+@Obstruction.Search.word_positive : ∀ {u : Obstruction.Word},
+  Obstruction.Signs 18 u → ∀ {j : ℕ}, j < 18 → Obstruction.Search.word (Obstruction.Search.positive u) j = u j
+'Obstruction.Search.word_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.positive_word : ∀ {S : Obstruction.Search.Choice},
+  S ⊆ Finset.range 18 → Obstruction.Search.positive (Obstruction.Search.word S) = S
+'Obstruction.Search.positive_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.hockey : ∀ (n t : ℕ), ∑ j ∈ Finset.range n, j.choose t = n.choose (t + 1)
+'Obstruction.Search.hockey' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.word_score : ∀ {S : Obstruction.Search.Choice},
+  S ⊆ Finset.range 18 → ∀ (t : ℕ), Obstruction.column 18 (Obstruction.Search.word S) t = Obstruction.Search.score S t
+'Obstruction.Search.word_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.score_eq : ∀ {u : Obstruction.Word},
+  Obstruction.Signs 18 u →
+    ∀ (t : ℕ), Obstruction.column 18 u t = Obstruction.Search.score (Obstruction.Search.positive u) t
+'Obstruction.Search.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.pass_iff : ∀ (S : Obstruction.Search.Choice) (t : ℕ),
+  Obstruction.Search.pass S t ↔ 29 ∣ Obstruction.Search.score S t
+'Obstruction.Search.pass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.first_score : ∀ (S : Obstruction.Search.Choice),
+  Obstruction.Search.score S 0 = 2 * ↑(Finset.card S) - 18
+'Obstruction.Search.first_score' depends on axioms: [propext, Quot.sound]
+@Obstruction.Search.balanced : ∀ {u : Obstruction.Word},
+  Obstruction.Signs 18 u → (∑ i ∈ Finset.range 18, u i = 0 ↔ Finset.card (Obstruction.Search.positive u) = 9)
+'Obstruction.Search.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.survives : ∀ {S : Obstruction.Search.Choice} {t : ℕ},
+  S ∈ Obstruction.Search.survivors t ↔ S ⊆ Finset.range 18 ∧ Finset.card S = 9 ∧ ∀ j ≤ t, Obstruction.Search.pass S j
+'Obstruction.Search.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.pattern_iff : ∀ {u : Obstruction.Word} {t : ℕ},
+  Obstruction.Signs 18 u →
+    (Obstruction.Pattern u (t + 1) ↔ Obstruction.Search.positive u ∈ Obstruction.Search.survivors t)
+'Obstruction.Search.pattern_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.first_iff : ∀ (S : Obstruction.Search.Choice),
+  S ∈ Obstruction.Search.survivors 1 ↔ Obstruction.Search.Fits 18 9 62 S ∨ Obstruction.Search.Fits 18 9 91 S
+'Obstruction.Search.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.family_one : Obstruction.Search.family Obstruction.Search.one = Obstruction.Search.survivors 1
+'Obstruction.Search.family_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.check_iff : ∀ {xs : List ℕ},
+  xs.Nodup → ∀ (t : ℕ), Obstruction.Search.check t xs = true ↔ Obstruction.Search.pass xs.toFinset t
+'Obstruction.Search.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.clean : ∀ {L : Obstruction.Search.Rows},
+  (∀ xs ∈ L, xs.Nodup) → ∀ (t : ℕ), ∀ xs ∈ List.filter (Obstruction.Search.check t) L, xs.Nodup
+'Obstruction.Search.clean' depends on axioms: [propext]
+Obstruction.Search.clean_one : ∀ xs ∈ Obstruction.Search.one, xs.Nodup
+'Obstruction.Search.clean_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.family_next : ∀ {L : Obstruction.Search.Rows},
+  (∀ xs ∈ L, xs.Nodup) →
+    ∀ {t : ℕ},
+      Obstruction.Search.family L = Obstruction.Search.survivors t →
+        Obstruction.Search.family (List.filter (Obstruction.Search.check (t + 1)) L) =
+          Obstruction.Search.survivors (t + 1)
+'Obstruction.Search.family_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.family_two : Obstruction.Search.family Obstruction.Search.two = Obstruction.Search.survivors 2
+'Obstruction.Search.family_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.family_three : Obstruction.Search.family Obstruction.Search.three = Obstruction.Search.survivors 3
+'Obstruction.Search.family_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.family_four : Obstruction.Search.family Obstruction.Search.four = Obstruction.Search.survivors 4
+'Obstruction.Search.family_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.four_sets : Obstruction.Search.survivors 3 =
+  {Obstruction.Search.A.toFinset, Obstruction.Search.B.toFinset, Obstruction.Search.Ac.toFinset,
+    Obstruction.Search.Bc.toFinset}
+'Obstruction.Search.four_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.none : Obstruction.Search.survivors 4 = ∅
+'Obstruction.Search.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.counts : (Obstruction.Search.survivors 0).card = 48620 ∧
+  (Obstruction.Search.survivors 1).card = 1564 ∧
+    (Obstruction.Search.survivors 2).card = 44 ∧
+      (Obstruction.Search.survivors 3).card = 4 ∧ (Obstruction.Search.survivors 4).card = 0
+'Obstruction.Search.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.complements : Obstruction.Search.Ac.toFinset = Finset.range 18 \ Obstruction.Search.A.toFinset ∧
+  Obstruction.Search.Bc.toFinset = Finset.range 18 \ Obstruction.Search.B.toFinset
+'Obstruction.Search.complements' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.even_of_dyadic : ∀ {n s : ℕ}, 28 * s + 4 + 200 ≤ 2 ^ n.factorization 2 → n % 2 = 0
+'Obstruction.even_of_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.scale : ∀ {n s : ℕ} {δ : ℝ},
+  n % 2 = 0 →
+    n % 29 = 18 ∨ n % 29 = 11 →
+      29 ≤ δ * 29 ^ (s + 1) → (1 + δ) * 29 ^ (s + 1) ≤ ↑n → ↑n ≤ (2 - δ) * 29 ^ (s + 1) → Obstruction.Layout n s
+'Obstruction.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.candidates_card : Obstruction.candidates.card = 4
+'Obstruction.candidates_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.member_iff : ∀ (S : Obstruction.Search.Choice),
+  S ∈ Obstruction.candidates ↔ S ∈ Obstruction.Search.survivors 3
+'Obstruction.member_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.admissible : ∀ {n s : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Layout n s → S ∈ Obstruction.candidates → Obstruction.Allowed 29 n s 4 (Obstruction.vector n S)
+'Obstruction.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.recover : ∀ {S : Obstruction.Search.Choice} (n : ℕ),
+  S ∈ Obstruction.candidates → Obstruction.Search.positive (Obstruction.readBlock n (Obstruction.vector n S)) = S
+'Obstruction.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.reconstruct : ∀ {n s : ℕ} {z : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Allowed 29 n s 4 z → ∃ S ∈ Obstruction.candidates, ∀ i < 29, z i = Obstruction.vector n S i
+'Obstruction.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.unique_vector : ∀ {n s : ℕ} {z : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Allowed 29 n s 4 z → ∃! S, S ∈ Obstruction.candidates ∧ ∀ i < 29, z i = Obstruction.vector n S i
+'Obstruction.unique_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.displayed : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    Obstruction.Allowed 29 n s 4 (Obstruction.vector n Obstruction.Search.A.toFinset) ∧
+      Obstruction.Allowed 29 n s 4 (Obstruction.vector n Obstruction.Search.B.toFinset)
+'Obstruction.displayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.scores : Obstruction.Search.score Obstruction.Search.A.toFinset 0 = 0 ∧
+  Obstruction.Search.score Obstruction.Search.A.toFinset 1 = -29 ∧
+    Obstruction.Search.score Obstruction.Search.A.toFinset 2 = -174 ∧
+      Obstruction.Search.score Obstruction.Search.A.toFinset 3 = -696 ∧
+        Obstruction.Search.score Obstruction.Search.A.toFinset 4 = -2236 ∧
+          Obstruction.Search.score Obstruction.Search.A.toFinset 4 % 29 = 26 ∧
+            Obstruction.Search.score Obstruction.Search.B.toFinset 4 % 29 = 3 ∧
+              Obstruction.Search.score Obstruction.Search.Ac.toFinset 4 % 29 = 3 ∧
+                Obstruction.Search.score Obstruction.Search.Bc.toFinset 4 % 29 = 26
+'Obstruction.scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.obstruction : ∀ {n s : ℕ} {z : Obstruction.Word}, Obstruction.Layout n s → ¬Obstruction.Allowed 29 n s 5 z
+'Obstruction.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.upper : ∀ {n s k : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s → Obstruction.Signs n u → Obstruction.Order n u k → k ≤ 28 * s + 4
+'Obstruction.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.exact_at : ∀ {n s : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs n u → Obstruction.Order n u (28 * s + 4) → Obstruction.Exact n u (28 * s + 4)
+'Obstruction.exact_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.read_unique : ∀ {n s : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs n u →
+      Obstruction.Order n u (28 * s + 4) →
+        ∃! S, S ∈ Obstruction.candidates ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S)
+'Obstruction.read_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.at_bound : ∀ {n s : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs n u →
+      Obstruction.Order n u (28 * s + 4) →
+        Obstruction.Exact n u (28 * s + 4) ∧
+          ¬Obstruction.Symmetric n u ∧
+            ∃! S, S ∈ Obstruction.candidates ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S)
+'Obstruction.at_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.reflection_rule : ∀ (s : ℕ), (-1) ^ (28 * s + 4) = 1
+'Obstruction.reflection_rule' depends on axioms: [propext]
+@Obstruction.no_reflection : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    ¬∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u (28 * s + 4) ∧ Obstruction.Reflected n (28 * s + 4) u
+'Obstruction.no_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.maximum : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    Obstruction.Attainable n (28 * s + 4) →
+      IsGreatest {k | Obstruction.Attainable n k} (28 * s + 4) ∧
+        IsGreatest {k | Obstruction.Precisely n k} (28 * s + 4) ∧
+          (¬∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u (28 * s + 4) ∧ Obstruction.Reflected n (28 * s + 4) u) ∧
+            ¬∃ u, Obstruction.Signs n u ∧ Obstruction.Exact n u (28 * s + 4) ∧ Obstruction.Reflected n (28 * s + 4) u
+'Obstruction.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.finite_obstruction : ∀ {n s : ℕ} {δ : ℝ},
+  28 * s + 4 + 200 ≤ 2 ^ n.factorization 2 →
+    n % 29 = 18 ∨ n % 29 = 11 →
+      29 ≤ δ * 29 ^ (s + 1) →
+        (1 + δ) * 29 ^ (s + 1) ≤ ↑n →
+          ↑n ≤ (2 - δ) * 29 ^ (s + 1) →
+            (∀ (k : ℕ), Obstruction.Attainable n k → k ≤ 28 * s + 4) ∧
+              (∀ (u : Obstruction.Word),
+                  Obstruction.Signs n u →
+                    Obstruction.Order n u (28 * s + 4) →
+                      Obstruction.Exact n u (28 * s + 4) ∧
+                        ¬Obstruction.Symmetric n u ∧
+                          ∃! S, S ∈ Obstruction.candidates ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S)) ∧
+                Obstruction.candidates.card = 4 ∧
+                  (∀ S ∈ Obstruction.candidates, Obstruction.Allowed 29 n s 4 (Obstruction.vector n S)) ∧
+                    ∀ (z : Obstruction.Word),
+                      Obstruction.Allowed 29 n s 4 z →
+                        ∃! S, S ∈ Obstruction.candidates ∧ ∀ i < 29, z i = Obstruction.vector n S i
+'Obstruction.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.var_nonneg : ∀ {w : ℝ}, |w| ≤ 1 → 0 ≤ Biased.variance w
+'Biased.var_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.output_lt : ∀ {m k L : ℕ} {A : Biased.Table m k},
+  Biased.budget A L → ∀ (s : Biased.Sample m) (t : Fin k), |Biased.output A s t| < ↑L
+'Biased.output_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.tilt_sum : ∀ (w : ℝ), ∑ b, Biased.tilt w b = 1
+'Biased.tilt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.tilt_mean : ∀ (w : ℝ), ∑ b, Biased.tilt w b * ↑(Biased.sign b) = w
+'Biased.tilt_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.tilt_nonneg : ∀ {w : ℝ}, |w| ≤ 1 → ∀ (b : Bool), 0 ≤ Biased.tilt w b
+'Biased.tilt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.weight_nonneg : ∀ {m : ℕ} {w : Biased.Bias m}, Biased.bounded w → ∀ (s : Biased.Sample m), 0 ≤ Biased.weight w s
+'Biased.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.weight_sum : ∀ {m : ℕ} (w : Biased.Bias m), ∑ s, Biased.weight w s = 1
+'Biased.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.independent : ∀ {m : ℕ} (w : Biased.Bias m) (f : Fin m → Bool → ℂ),
+  ∑ s, ↑(Biased.weight w s) * ∏ j, f j (s j) = ∏ j, ∑ b, ↑(Biased.tilt (w j) b) * f j b
+'Biased.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.exists_signs : ∀ {m k : ℕ} {A : Biased.Table m k} {w : Biased.Bias m},
+  0 < Biased.probability A w → ∃ s, Biased.ZeroEvent A s ∧ 0 < Biased.weight w s
+'Biased.exists_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cis_zero : Biased.cis 0 = 1
+'Biased.cis_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cis_re : ∀ (x : ℝ), (Biased.cis x).re = Real.cos x
+'Biased.cis_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cis_im : ∀ (x : ℝ), (Biased.cis x).im = Real.sin x
+'Biased.cis_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cis_norm : ∀ (x : ℝ), ‖Biased.cis x‖ = 1
+'Biased.cis_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cis_add : ∀ (x y : ℝ), Biased.cis (x + y) = Biased.cis x * Biased.cis y
+'Biased.cis_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cis_nat : ∀ (n : ℕ) (x : ℝ), Biased.cis (↑n * x) = Biased.cis x ^ n
+'Biased.cis_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.cis_sum : ∀ {ι : Type} (s : Finset ι) (f : ι → ℝ), Biased.cis (∑ i ∈ s, f i) = ∏ i ∈ s, Biased.cis (f i)
+'Biased.cis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cis_turn : ∀ (d : ℤ), Biased.cis (2 * Real.pi * ↑d) = 1
+'Biased.cis_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.cis_full : ∀ {L : ℕ}, 0 < L → ∀ (d : ℤ), Biased.cis (Biased.step L d) ^ L = 1
+'Biased.cis_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.cis_integer : ∀ {x : ℝ}, Biased.cis x = 1 → ∃ n, x = 2 * Real.pi * ↑n
+'Biased.cis_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.cis_ne : ∀ {L : ℕ} {d : ℤ}, |d| < ↑L → d ≠ 0 → Biased.cis (Biased.step L d) ≠ 1
+'Biased.cis_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.one_column : ∀ {L : ℕ}, 0 < L → ∀ {d : ℤ}, |d| < ↑L → ∑ a, Biased.char1 L d a = if d = 0 then ↑L else 0
+'Biased.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.exact_zero : ∀ {m k L : ℕ},
+  0 < L →
+    ∀ {A : Biased.Table m k},
+      Biased.budget A L →
+        ∀ (s : Biased.Sample m),
+          ∑ a, Biased.character (Biased.output A s) a = if Biased.ZeroEvent A s then ↑L ^ k else 0
+'Biased.exact_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.exchange : ∀ {m k L : ℕ} (A : Biased.Table m k) (s : Biased.Sample m) (a : Biased.Mode k L),
+  ∏ j, Biased.cis (↑(Biased.sign (s j)) * (Real.pi * Biased.phaseRow A a j)) = Biased.character (Biased.output A s) a
+'Biased.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.expectation : ∀ {m k L : ℕ} (A : Biased.Table m k) (w : Biased.Bias m) (a : Biased.Mode k L),
+  Biased.transform A w a = ∑ s, ↑(Biased.weight w s) * Biased.character (Biased.output A s) a
+'Biased.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.inversion : ∀ {m k L : ℕ},
+  0 < L →
+    ∀ {A : Biased.Table m k},
+      Biased.budget A L → ∀ (w : Biased.Bias m), ∑ a, Biased.transform A w a = ↑(Biased.probability A w) * ↑L ^ k
+'Biased.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.inversion_real : ∀ {m k L : ℕ},
+  0 < L →
+    ∀ {A : Biased.Table m k},
+      Biased.budget A L → ∀ (w : Biased.Bias m), ∑ a, (Biased.transform A w a).re = Biased.probability A w * ↑L ^ k
+'Biased.inversion_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.factor_re : ∀ (w x : ℝ), (Biased.factor w x).re = Real.cos x
+'Biased.factor_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.factor_im : ∀ (w x : ℝ), (Biased.factor w x).im = w * Real.sin x
+'Biased.factor_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.at_zero : ∀ (w : ℝ), Biased.factor w 0 = 1
+'Biased.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.origin_term : ∀ {m k L : ℕ} (A : Biased.Table m k) (w : Biased.Bias m) (hl : 0 < L),
+  Biased.transform A w (Biased.origin k hl) = 1
+'Biased.origin_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cos_deriv : ∀ (x : ℝ), HasDerivAt Real.cos (-Real.sin x) x
+'Biased.cos_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.sin_deriv : ∀ (x : ℝ), HasDerivAt Real.sin (Real.cos x) x
+'Biased.sin_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.segment_bound : ∀ {f d : ℝ → ℝ},
+  (∀ (t : ℝ), HasDerivAt f (d t) t) → ∀ {x B : ℝ}, (∀ (t : ℝ), |t| ≤ |x| → |d t| ≤ B) → |f x - f 0| ≤ B * |x|
+'Biased.segment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.sine_upper : ∀ (x : ℝ), |Real.sin x| ≤ |x|
+'Biased.sine_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.centered_re : ∀ (w x : ℝ),
+  (Biased.centered w x).re = Real.cos (w * x) * Real.cos x + w * Real.sin (w * x) * Real.sin x
+'Biased.centered_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.centered_im : ∀ (w x : ℝ),
+  (Biased.centered w x).im = w * Real.cos (w * x) * Real.sin x - Real.sin (w * x) * Real.cos x
+'Biased.centered_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.cosine_scaled : ∀ (w x : ℝ), HasDerivAt (fun t => Real.cos (w * t)) (-Real.sin (w * x) * w) x
+'Biased.cosine_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.sine_scaled : ∀ (w x : ℝ), HasDerivAt (fun t => Real.sin (w * t)) (Real.cos (w * x) * w) x
+'Biased.sine_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.deriv_re : ∀ (w x : ℝ),
+  HasDerivAt (fun t => (Biased.centered w t).re) (-(Biased.variance w * Real.cos (w * x) * Real.sin x)) x
+'Biased.deriv_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.deriv_im : ∀ (w x : ℝ),
+  HasDerivAt (fun t => (Biased.centered w t).im) (Biased.variance w * Real.sin (w * x) * Real.sin x) x
+'Biased.deriv_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.re_error : ∀ {w : ℝ}, |w| ≤ 1 → ∀ (x : ℝ), |(Biased.centered w x).re - 1| ≤ Biased.variance w * x ^ 2
+'Biased.re_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.im_error : ∀ {w : ℝ}, |w| ≤ 1 → ∀ (x : ℝ), |(Biased.centered w x).im| ≤ Biased.variance w * |w| * |x| ^ 3
+'Biased.im_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.pointwise : ∀ {w : ℝ},
+  |w| ≤ 1 →
+    ∀ (x : ℝ),
+      1 - Biased.variance w * x ^ 2 ≤ (Biased.centered w x).re ∧
+        |(Biased.centered w x).im| ≤ Biased.variance w * |w| * |x| ^ 3
+'Biased.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.midpoint : ∀ (x y : ℝ),
+  0 ≤ (x + y) / 2 → (x + y) / 2 ≤ Real.pi → Real.sin x + Real.sin y ≤ 2 * Real.sin ((x + y) / 2)
+'Biased.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.approx_chord : ∀ (n : ℕ) {u : ℝ}, 0 ≤ u → u ≤ 1 / 2 → 2 * u ≤ Real.sin (Real.pi * u) + (1 / 2) ^ n
+'Biased.approx_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.chord : ∀ {u : ℝ}, 0 ≤ u → u ≤ 1 / 2 → 2 * u ≤ Real.sin (Real.pi * u)
+'Biased.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.sine_lower : ∀ {u : ℝ}, |u| ≤ 1 / 2 → 2 * |u| ≤ |Real.sin (Real.pi * u)|
+'Biased.sine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.flip_integer : ∀ (g : ℤ), Biased.cis (Real.pi * ↑g) = Biased.cis (-(Real.pi * ↑g))
+'Biased.flip_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.basis_shift : ∀ (p : ℝ) (g : ℤ) (b : Bool),
+  Biased.cis (↑(Biased.sign b) * (Real.pi * p)) =
+    Biased.cis (-(Real.pi * ↑g)) * Biased.cis (↑(Biased.sign b) * (Real.pi * (p + ↑g)))
+'Biased.basis_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.factor_shift : ∀ (p w : ℝ) (g : ℤ),
+  Biased.factor w (Real.pi * p) = Biased.cis (-(Real.pi * ↑g)) * Biased.factor w (Real.pi * (p + ↑g))
+'Biased.factor_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.take_phase : ∀ (p w : ℝ) (g : ℤ),
+  Biased.factor w (Real.pi * p) = Biased.cis (Real.pi * (w * (p + ↑g) - ↑g)) * Biased.centered w (Real.pi * (p + ↑g))
+'Biased.take_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.extract_phase : ∀ {m k L : ℕ} {A : Biased.Table m k} {a : Biased.Mode k L} {w : Biased.Bias m}
+  {g : Biased.Rounding m k L},
+  Biased.Tested w (Biased.residual A g a) (g a) →
+    Biased.transform A w a = ∏ j, Biased.centered (w j) (Real.pi * Biased.residual A g a j)
+'Biased.extract_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.square_factor : ∀ (w x : ℝ), ‖Biased.factor w x‖ ^ 2 = 1 - Biased.variance w * Real.sin x ^ 2
+'Biased.square_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.single_decay : ∀ {w u : ℝ},
+  |w| ≤ 1 → |u| ≤ 1 / 2 → ‖Biased.factor w (Real.pi * u)‖ ≤ Real.exp (-2 * (Biased.variance w * u ^ 2))
+'Biased.single_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.product_decay : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L},
+  Biased.Test A w g →
+    ∀ (a : Biased.Mode k L), ‖Biased.transform A w a‖ ≤ Real.exp (-2 * Biased.energy w (Biased.residual A g a))
+'Biased.product_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.tail : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L},
+  0 < L →
+    Biased.Test A w g →
+      ∀ (a : Biased.Mode k L),
+        ↑k * Real.log ↑L < Biased.energy w (Biased.residual A g a) → ‖Biased.transform A w a‖ ≤ (↑L ^ k)⁻¹ ^ 2
+'Biased.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.unit_distance : ∀ {ι : Type} (z : ι → ℂ) (s : Finset ι),
+  ∑ j ∈ s, ‖z j‖ ≤ 1 / 4 → ‖∏ j ∈ s, (1 + z j) - 1‖ ≤ 2 * ∑ j ∈ s, ‖z j‖
+'Biased.unit_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.unit_real : ∀ {ι : Type} [inst : Fintype ι] (z : ι → ℂ), ∑ j, ‖z j‖ ≤ 1 / 4 → 1 / 2 ≤ (∏ j, (1 + z j)).re
+'Biased.unit_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.adjust_size : ∀ {z : ℂ}, 1 / 2 ≤ z.re → ‖Biased.adjustment z‖ ≤ 2 * |z.im|
+'Biased.adjust_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.normalize : ∀ {z : ℂ}, 1 / 2 ≤ z.re → ↑z.re * (1 + Biased.adjustment z) = z
+'Biased.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.real_lower : ∀ {ι : Type} [inst : Fintype ι] (z : ι → ℂ),
+  (∀ (j : ι), 1 / 2 ≤ (z j).re) → ∑ j, |(z j).im| ≤ 1 / 8 → (∏ j, (z j).re) / 2 ≤ (∏ j, z j).re
+'Biased.real_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.real_positive : ∀ {ι : Type} [inst : Fintype ι] (z : ι → ℂ),
+  (∀ (j : ι), 1 / 2 ≤ (z j).re) → ∑ j, |(z j).im| ≤ 1 / 8 → 0 < (∏ j, z j).re
+'Biased.real_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.arc_real : ∀ {w u : ℝ},
+  |w| ≤ 1 → Biased.variance w * u ^ 2 ≤ 1 / 32 → 1 / 2 ≤ (Biased.centered w (Real.pi * u)).re
+'Biased.arc_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.arc_imag : ∀ {w : ℝ},
+  |w| ≤ 1 → ∀ (u : ℝ), |(Biased.centered w (Real.pi * u)).im| ≤ 64 * (Biased.variance w * |w| * |u| ^ 3)
+'Biased.arc_imag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.accumulated : ∀ {m : ℕ} {w u : Biased.Bias m},
+  Biased.bounded w → Biased.cubic w u ≤ 1 / 512 → ∑ j, |(Biased.centered (w j) (Real.pi * u j)).im| ≤ 1 / 8
+'Biased.accumulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.good : ∀ {m k L : ℕ} {A : Biased.Table m k} {a : Biased.Mode k L} {w : Biased.Bias m}
+  {g : Biased.Rounding m k L},
+  Biased.bounded w → Biased.Tested w (Biased.residual A g a) (g a) → 0 < (Biased.transform A w a).re
+'Biased.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Biased.count_modes : ∀ (k L : ℕ), ↑(Fintype.card (Biased.Mode k L)) = ↑L ^ k
+'Biased.count_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.uniform : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L},
+  0 < L → Biased.Test A w g → ∀ (a : Biased.Mode k L), -(↑L ^ k)⁻¹ ^ 2 ≤ (Biased.transform A w a).re
+'Biased.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.total : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L},
+  0 < L → Biased.Test A w g → 1 + (↑L ^ k)⁻¹ ^ 2 - ↑L ^ k * (↑L ^ k)⁻¹ ^ 2 ≤ ∑ a, (Biased.transform A w a).re
+'Biased.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.strengthened : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L},
+  0 < L → Biased.Test A w g → (↑L ^ k)⁻¹ - (↑L ^ k)⁻¹ ^ 2 + (↑L ^ k)⁻¹ ^ 3 ≤ Biased.probability A w
+'Biased.strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.lower : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L},
+  0 < L → Biased.Test A w g → (↑L ^ k)⁻¹ - (↑L ^ (2 * k))⁻¹ ≤ Biased.probability A w
+'Biased.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.at_least_two : ∀ {k L : ℕ}, 2 ≤ L → 0 < k → 2 ≤ ↑L ^ k
+'Biased.at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.half : ∀ {k L : ℕ}, 2 ≤ L → 0 < k → 1 / 2 * (↑L ^ k)⁻¹ ≤ (↑L ^ k)⁻¹ - (↑L ^ (2 * k))⁻¹
+'Biased.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.finite_fourier : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L},
+  2 ≤ L →
+    0 < k →
+      Biased.Test A w g →
+        (↑L ^ k)⁻¹ - (↑L ^ (2 * k))⁻¹ ≤ Biased.probability A w ∧ 1 / 2 * (↑L ^ k)⁻¹ ≤ (↑L ^ k)⁻¹ - (↑L ^ (2 * k))⁻¹
+'Biased.finite_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.support : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m} {g : Biased.Rounding m k L},
+  2 ≤ L → 0 < k → Biased.Test A w g → ∃ s, Biased.ZeroEvent A s ∧ 0 < Biased.weight w s
+'Biased.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Biased.local_choices : ∀ {m k L : ℕ} {A : Biased.Table m k} {w : Biased.Bias m},
+  2 ≤ L →
+    0 < k →
+      (∀ (t : Fin k), ∑ j, |A j t| < ↑L) →
+        (∀ (j : Fin m), |w j| ≤ 1) →
+          (∀ (a : Biased.Mode k L),
+              ∃ d,
+                let u := fun j => 2 / ↑L * ∑ t, ↑↑(a t) * ↑(A j t) + ↑(d j);
+                (∀ (j : Fin m), |u j| ≤ 1 / 2) ∧
+                  (∑ j, (1 - w j ^ 2) * u j ^ 2 ≤ ↑k * Real.log ↑L →
+                    (∀ (j : Fin m), (1 - w j ^ 2) * u j ^ 2 ≤ 1 / 32) ∧
+                      ∑ j, (1 - w j ^ 2) * |w j| * |u j| ^ 3 ≤ 1 / 512 ∧ ∃ z, ∑ j, w j * u j - ∑ j, ↑(d j) = 2 * ↑z)) →
+            ((↑L ^ k)⁻¹ - (↑L ^ (2 * k))⁻¹ ≤
+                ∑ s, if Biased.ZeroEvent A s then ∏ j, (1 + ↑(Biased.sign (s j)) * w j) / 2 else 0) ∧
+              1 / 2 * (↑L ^ k)⁻¹ ≤ (↑L ^ k)⁻¹ - (↑L ^ (2 * k))⁻¹
+'Biased.local_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_range : ∀ {R : Type} [inst : CommRing R] (A : Polynomial ℤ) (u : Symmetry.Seq R) (i : ℕ) {n : ℕ},
+  A.natDegree < n → Symmetry.act A u i = ∑ j ∈ Finset.range n, ↑(A.coeff j) * u (i + j)
+'Symmetry.act_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_congr : ∀ {R : Type} [inst : CommRing R] {u v : Symmetry.Seq R} {A : Polynomial ℤ} {i : ℕ},
+  (∀ j ≤ A.natDegree, u (i + j) = v (i + j)) → Symmetry.act A u i = Symmetry.act A v i
+'Symmetry.act_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_add : ∀ {R : Type} [inst : CommRing R] (A B : Polynomial ℤ) (u : Symmetry.Seq R),
+  Symmetry.act (A + B) u = Symmetry.act A u + Symmetry.act B u
+'Symmetry.act_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_zero : ∀ {R : Type} [inst : CommRing R] (u : Symmetry.Seq R), Symmetry.act 0 u = 0
+'Symmetry.act_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_sub : ∀ {R : Type} [inst : CommRing R] (A B : Polynomial ℤ) (u : Symmetry.Seq R),
+  Symmetry.act (A - B) u = Symmetry.act A u - Symmetry.act B u
+'Symmetry.act_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_sum : ∀ {R : Type} [inst : CommRing R] {ι : Type} (s : Finset ι) (f : ι → Polynomial ℤ)
+  (u : Symmetry.Seq R), Symmetry.act (∑ i ∈ s, f i) u = ∑ i ∈ s, Symmetry.act (f i) u
+'Symmetry.act_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_mono : ∀ {R : Type} [inst : CommRing R] (j : ℕ) (c : ℤ) (u : Symmetry.Seq R) (i : ℕ),
+  Symmetry.act ((Polynomial.monomial j) c) u i = ↑c * u (i + j)
+'Symmetry.act_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_C : ∀ {R : Type} [inst : CommRing R] (c : ℤ) (u : Symmetry.Seq R) (i : ℕ),
+  Symmetry.act (Polynomial.C c) u i = ↑c * u i
+'Symmetry.act_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_one : ∀ {R : Type} [inst : CommRing R] (u : Symmetry.Seq R), Symmetry.act 1 u = u
+'Symmetry.act_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_Xpow : ∀ {R : Type} [inst : CommRing R] (d : ℕ) (u : Symmetry.Seq R) (i : ℕ),
+  Symmetry.act (Polynomial.X ^ d) u i = u (i + d)
+'Symmetry.act_Xpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_delta : ∀ {R : Type} [inst : CommRing R] (d : ℕ) (u : Symmetry.Seq R) (i : ℕ),
+  Symmetry.act (Symmetry.delta d) u i = u (i + d) - u i
+'Symmetry.act_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_plus : ∀ {R : Type} [inst : CommRing R] (A : Polynomial ℤ) (u v : Symmetry.Seq R),
+  Symmetry.act A (u + v) = Symmetry.act A u + Symmetry.act A v
+'Symmetry.act_plus' depends on axioms: [propext, Quot.sound]
+@Symmetry.act_nil : ∀ {R : Type} [inst : CommRing R] (A : Polynomial ℤ), Symmetry.act A 0 = 0
+'Symmetry.act_nil' depends on axioms: [propext, Quot.sound]
+@Symmetry.act_minus : ∀ {R : Type} [inst : CommRing R] (A : Polynomial ℤ) (u v : Symmetry.Seq R),
+  Symmetry.act A (u - v) = Symmetry.act A u - Symmetry.act A v
+'Symmetry.act_minus' depends on axioms: [propext, Quot.sound]
+@Symmetry.act_sumSeq : ∀ {R : Type} [inst : CommRing R] {ι : Type} (s : Finset ι) (f : ι → Symmetry.Seq R)
+  (A : Polynomial ℤ), Symmetry.act A (∑ i ∈ s, f i) = ∑ i ∈ s, Symmetry.act A (f i)
+'Symmetry.act_sumSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_mul : ∀ {R : Type} [inst : CommRing R] (A B : Polynomial ℤ) (u : Symmetry.Seq R),
+  Symmetry.act (A * B) u = Symmetry.act A (Symmetry.act B u)
+'Symmetry.act_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_swap : ∀ {R : Type} [inst : CommRing R] (A B : Polynomial ℤ) (u : Symmetry.Seq R),
+  Symmetry.act A (Symmetry.act B u) = Symmetry.act B (Symmetry.act A u)
+'Symmetry.act_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_shift : ∀ {R : Type} [inst : CommRing R] (A : Polynomial ℤ) (u : Symmetry.Seq R) (i j : ℕ),
+  Symmetry.act A (fun r => u (r + j)) i = Symmetry.act A u (i + j)
+'Symmetry.act_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_kill : ∀ {R : Type} [inst : CommRing R] {A B : Polynomial ℤ} {u : Symmetry.Seq R},
+  A ∣ B → Symmetry.act A u = 0 → Symmetry.act B u = 0
+'Symmetry.act_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_pow : ∀ {R : Type} [inst : CommRing R] (A : Polynomial ℤ) (k : ℕ) (u : Symmetry.Seq R),
+  Symmetry.act (A ^ (k + 1)) u = Symmetry.act A (Symmetry.act (A ^ k) u)
+'Symmetry.act_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_cast : ∀ {R : Type} [inst : CommRing R] (A : Polynomial ℤ) (u : Symmetry.Seq ℤ),
+  (Symmetry.act A fun i => ↑(u i)) = fun i => ↑(Symmetry.act A u i)
+'Symmetry.act_cast' depends on axioms: [propext, Quot.sound]
+@Symmetry.Budget.mono : ∀ {A : Polynomial ℤ} {c d : ℝ}, Symmetry.Budget A c → c ≤ d → Symmetry.Budget A d
+'Symmetry.Budget.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Budget.mul : ∀ {A B : Polynomial ℤ} {c d : ℝ},
+  Symmetry.Budget A c → Symmetry.Budget B d → Symmetry.Budget (A * B) (c * d)
+'Symmetry.Budget.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Budget.sub : ∀ {A B : Polynomial ℤ} {c d : ℝ},
+  Symmetry.Budget A c → Symmetry.Budget B d → Symmetry.Budget (A - B) (c + d)
+'Symmetry.Budget.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Budget.one : Symmetry.Budget 1 1
+'Symmetry.Budget.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Budget.coeff : ∀ (z : ℤ), Symmetry.Budget (Polynomial.C z) |↑z|
+'Symmetry.Budget.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Budget.power : ∀ (e : ℕ), Symmetry.Budget (Polynomial.X ^ e) 1
+'Symmetry.Budget.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Budget.diff : ∀ (e : ℕ), Symmetry.Budget (Symmetry.delta e) 2
+'Symmetry.Budget.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Budget.pow : ∀ {A : Polynomial ℤ} {c : ℝ}, Symmetry.Budget A c → ∀ (k : ℕ), Symmetry.Budget (A ^ k) (c ^ k)
+'Symmetry.Budget.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Budget.sum : ∀ {c : ℝ} {ι : Type} (s : Finset ι) (f : ι → Polynomial ℤ),
+  (∀ i ∈ s, Symmetry.Budget (f i) c) → 0 ≤ c → Symmetry.Budget (∑ i ∈ s, f i) (↑s.card * c)
+'Symmetry.Budget.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Budget.unshift : ∀ {A : Polynomial ℤ} {c : ℝ} {e : ℕ},
+  Symmetry.Budget (Polynomial.X ^ e * A) c → Symmetry.Budget A c
+'Symmetry.Budget.unshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Budget.at_index : ∀ {A : Polynomial ℤ} {c M : ℝ} {u : Symmetry.Seq ℝ},
+  Symmetry.Budget A c → ∀ {i : ℕ}, 0 ≤ M → (∀ j ≤ A.natDegree, |u (i + j)| ≤ M) → |Symmetry.act A u i| ≤ c * M
+'Symmetry.Budget.at_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.delta_degree : ∀ {a : ℕ}, 0 < a → (Symmetry.delta a).natDegree = a
+'Symmetry.delta_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.delta_le : ∀ (a : ℕ), (Symmetry.delta a).natDegree ≤ a
+'Symmetry.delta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.delta_ne : ∀ {a : ℕ}, 0 < a → Symmetry.delta a ≠ 0
+'Symmetry.delta_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.delta_dvd : ∀ {a b : ℕ}, a ∣ b → Symmetry.delta a ∣ Symmetry.delta b
+'Symmetry.delta_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.delta_one : ∀ (a : ℕ), Symmetry.delta 1 ∣ Symmetry.delta a
+'Symmetry.delta_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.dp_le : ∀ (a k : ℕ), (Symmetry.delta a ^ k).natDegree ≤ a * k
+'Symmetry.dp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.degree_of_dvd : ∀ {P Q : Polynomial ℤ}, P ∣ Q → Q ≠ 0 → P.natDegree ≤ Q.natDegree
+'Symmetry.degree_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_factor : ∀ {n : ℕ} {P Q : Polynomial ℤ} {R : Type} [inst : CommRing R] {u : Symmetry.Seq R} {i : ℕ},
+  P ∣ Q →
+    Q ≠ 0 → (∀ (j : ℕ), j + P.natDegree < n → Symmetry.act P u j = 0) → i + Q.natDegree < n → Symmetry.act Q u i = 0
+'Symmetry.act_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_agree : ∀ {n : ℕ} {P : Polynomial ℤ} {R : Type} [inst : CommRing R] {u v : Symmetry.Seq R} {i : ℕ},
+  (∀ j < n, u j = v j) → i + P.natDegree < n → Symmetry.act P u i = Symmetry.act P v i
+'Symmetry.act_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.pairs : ∀ (m : ℕ), ∑ i, (Finset.Ioi i).card = Symmetry.height m
+'Symmetry.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.vand_constant : ∀ {d : ℕ} (m : ℕ), 0 < d → (Symmetry.vand m d).coeff 0 = (-1) ^ Symmetry.height m
+'Symmetry.vand_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.vand_order : ∀ (m d : ℕ), Symmetry.delta d ^ Symmetry.height m ∣ Symmetry.vand m d
+'Symmetry.vand_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.vand_period : ∀ {m d b : ℕ},
+  (∀ (i : ℕ), 0 < i → i < m → d * i ∣ b) → Symmetry.vand m d ∣ Symmetry.delta b ^ Symmetry.height m
+'Symmetry.vand_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.vand_degree : ∀ (m d : ℕ), (Symmetry.vand m d).natDegree ≤ Symmetry.height m * (d * m)
+'Symmetry.vand_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.vand_det : ∀ (m d : ℕ),
+  ∃ t, (Matrix.vandermonde fun i => Polynomial.X ^ (d * ↑i)).det = Polynomial.X ^ t * Symmetry.vand m d
+'Symmetry.vand_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.vand_budget : ∀ (m d : ℕ), Symmetry.Budget (Symmetry.vand m d) ↑m.factorial
+'Symmetry.vand_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.stencil_order : ∀ {m e d k : ℕ}, k ≤ Symmetry.height m * e + 4 → Symmetry.delta d ^ k ∣ Symmetry.stencil m e d
+'Symmetry.stencil_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.stencil_period : ∀ {m e d b k : ℕ},
+  Symmetry.height m * e + 4 ≤ k →
+    d ∣ b → (∀ (i : ℕ), 0 < i → i < m → d * i ∣ b) → Symmetry.stencil m e d ∣ Symmetry.delta b ^ k
+'Symmetry.stencil_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.stencil_budget : ∀ {m a : ℕ},
+  m.factorial ≤ 2 ^ a → ∀ (d e : ℕ), Symmetry.Budget (Symmetry.stencil m e d) (2 ^ (a * e + 4))
+'Symmetry.stencil_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.stencil_degree : ∀ (m e d : ℕ), (Symmetry.stencil m e d).natDegree ≤ (Symmetry.height m * e * m + 4) * d
+'Symmetry.stencil_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.stencil_unit : ∀ (m e : ℕ), |↑((Symmetry.stencil m e 1).coeff 0)| = 1
+'Symmetry.stencil_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.factorial_bound : ∀ (m : ℕ), m.factorial ≤ m ^ m
+'Symmetry.factorial_bound' depends on axioms: [propext, Quot.sound]
+Symmetry.factorial_two : ∀ (r : ℕ), (2 ^ r).factorial ≤ 2 ^ (r * 2 ^ r)
+'Symmetry.factorial_two' depends on axioms: [propext, Quot.sound]
+@Symmetry.Plain.step : ∀ {k : ℕ} {u : Symmetry.Seq ℝ},
+  Symmetry.Plain k u → ∀ (b : ℕ), Symmetry.act (Symmetry.delta b ^ k) u = 0
+'Symmetry.Plain.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Plain.integral : ∀ {k : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ} {A : Polynomial ℤ},
+  Symmetry.Plain k (u - Symmetry.liftZ g) →
+    Symmetry.delta 1 ^ k ∣ A → Symmetry.act A u = Symmetry.liftZ (Symmetry.act A g)
+'Symmetry.Plain.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.sample_forward : ∀ (u : Symmetry.Seq ℝ) (x b k i : ℕ),
+  Symmetry.act (Symmetry.delta 1 ^ k) (fun j => u (x + j * b)) i = Symmetry.act (Symmetry.delta b ^ k) u (x + i * b)
+'Symmetry.sample_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.sample_reverse : ∀ (u : Symmetry.Seq ℝ) (x b k i : ℕ),
+  (i + k) * b ≤ x →
+    Symmetry.act (Symmetry.delta 1 ^ k) (fun j => u (x - j * b)) i =
+      (-1) ^ k * Symmetry.act (Symmetry.delta b ^ k) u (x - (i + k) * b)
+'Symmetry.sample_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.sample_plain : ∀ {k i : ℕ} {u : Symmetry.Seq ℝ},
+  Symmetry.Plain k u →
+    ∀ (back : Bool) (x b : ℕ),
+      (back = true → (i + k) * b ≤ x) → Symmetry.act (Symmetry.delta 1 ^ k) (u ∘ Symmetry.sampleAt back x b) i = 0
+'Symmetry.sample_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.sample_integral : ∀ {k : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ} {A : Polynomial ℤ},
+  Symmetry.Plain k (u - Symmetry.liftZ g) →
+    Symmetry.delta 1 ^ k ∣ A →
+      ∀ (back : Bool) (x b : ℕ),
+        (back = true → A.natDegree * b ≤ x) → ∃ z, Symmetry.act A (u ∘ Symmetry.sampleAt back x b) 0 = ↑z
+'Symmetry.sample_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.stride_room : ∀ {n x q D : ℕ}, 2 * (D * q) ≤ n → x < n → ∃ back, Symmetry.room n x q D back
+'Symmetry.stride_room' depends on axioms: [propext, Quot.sound]
+@Symmetry.stride_sq : ∀ {n x q D j : ℕ} {u : Symmetry.Seq ℝ} {back : Bool},
+  Symmetry.room n x q D back →
+    j < D → ∑ i ∈ Finset.range q, u (Symmetry.sampleAt back x (i + 1) (j + 1)) ^ 2 ≤ ∑ i ∈ Finset.range n, u i ^ 2
+'Symmetry.stride_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.stride_good : ∀ {n x q D : ℕ} {u : Symmetry.Seq ℝ} {η : ℝ} {back : Bool},
+  0 ≤ η →
+    Symmetry.room n x q D back →
+      ↑D * ∑ i ∈ Finset.range n, u i ^ 2 < ↑q * η ^ 2 →
+        ∃ b, 0 < b ∧ b ≤ q ∧ ∀ (j : ℕ), 0 < j → j ≤ D → |u (Symmetry.sampleAt back x b j)| ≤ η
+'Symmetry.stride_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.int_vanish : ∀ {r : ℝ}, (∃ z, r = ↑z) → |r| < 1 → r = 0
+'Symmetry.int_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.local_small : ∀ {u : Symmetry.Seq ℝ} {A : Polynomial ℤ} {c η : ℝ},
+  Symmetry.Budget A c →
+    |↑(A.coeff 0)| = 1 →
+      |u 0| ≤ 1 / 2 →
+        (∀ (j : ℕ), 0 < j → j ≤ A.natDegree → |u j| ≤ η) →
+          0 ≤ η → c * η < 1 / 2 → (∃ z, Symmetry.act A u 0 = ↑z) → |u 0| ≤ c * η
+'Symmetry.local_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.uniform_small : ∀ {n q D k : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ} {A : Polynomial ℤ} {c η : ℝ},
+  Symmetry.Plain k (u - Symmetry.liftZ g) →
+    (∀ i < n, |u i| ≤ 1 / 2) →
+      Symmetry.Budget A c →
+        |↑(A.coeff 0)| = 1 →
+          Symmetry.delta 1 ^ k ∣ A →
+            A.natDegree ≤ D →
+              2 * (D * q) ≤ n →
+                0 ≤ η → c * η < 1 / 2 → ↑D * ∑ i ∈ Finset.range n, u i ^ 2 < ↑q * η ^ 2 → ∀ x < n, |u x| ≤ c * η
+'Symmetry.uniform_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.prolong_start : ∀ {n : ℕ} {g : Symmetry.Seq ℤ} (A : Polynomial ℤ) {i : ℕ},
+  i < n → Symmetry.prolong A n g i = g i
+'Symmetry.prolong_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.prolong_kill : ∀ {n : ℕ} {g : Symmetry.Seq ℤ} {A : Polynomial ℤ},
+  A.Monic → (∀ (i : ℕ), i + A.natDegree < n → Symmetry.act A g i = 0) → Symmetry.act A (Symmetry.prolong A n g) = 0
+'Symmetry.prolong_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.zero_stencil : ∀ {n k : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ} {A : Polynomial ℤ} {c η : ℝ},
+  Symmetry.Plain k (u - Symmetry.liftZ g) →
+    Symmetry.delta 1 ^ k ∣ A →
+      Symmetry.Budget A c →
+        (∀ i < n, |u i| ≤ η) → 0 ≤ η → c * η < 1 → ∀ (i : ℕ), i + A.natDegree < n → Symmetry.act A g i = 0
+'Symmetry.zero_stencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.extend_recursion : ∀ {n k B : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ} {A : Polynomial ℤ},
+  Symmetry.Plain k (u - Symmetry.liftZ g) →
+    0 < B →
+      A ∣ Symmetry.delta B ^ k →
+        (∀ (i : ℕ), i + A.natDegree < n → Symmetry.act A g i = 0) →
+          ∃ U G,
+            (∀ i < n, U i = u i) ∧
+              (∀ i < n, G i = g i) ∧ Symmetry.Plain k (U - Symmetry.liftZ G) ∧ Symmetry.act (Symmetry.delta B ^ k) U = 0
+'Symmetry.extend_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.repeats_iff : ∀ {b : ℕ} {R : Type} [inst : CommRing R] {u : Symmetry.Seq R},
+  Symmetry.Repeats b u ↔ Symmetry.act (Symmetry.delta b) u = 0
+'Symmetry.repeats_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Repeats.mult : ∀ {b : ℕ} {R : Type} {u : Symmetry.Seq R},
+  Symmetry.Repeats b u → ∀ (j r : ℕ), u (j + r * b) = u j
+'Symmetry.Repeats.mult' depends on axioms: [propext]
+@Symmetry.Repeats.remainder : ∀ {b : ℕ} {R : Type} {u : Symmetry.Seq R},
+  Symmetry.Repeats b u → ∀ (j : ℕ), u j = u (j % b)
+'Symmetry.Repeats.remainder' depends on axioms: [propext]
+@Symmetry.Repeats.op : ∀ {b : ℕ} {R : Type} [inst : CommRing R] {u : Symmetry.Seq R},
+  Symmetry.Repeats b u → ∀ (P : Polynomial ℤ), Symmetry.Repeats b (Symmetry.act P u)
+'Symmetry.Repeats.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.block_difference : ∀ (b a : ℕ), Symmetry.delta (a * b) = Symmetry.block b a * Symmetry.delta b
+'Symmetry.block_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.act_block : ∀ {R : Type} [inst : CommRing R] (b a : ℕ) (u : Symmetry.Seq R) (i : ℕ),
+  Symmetry.act (Symmetry.block b a) u i = ∑ j ∈ Finset.range a, u (i + j * b)
+'Symmetry.act_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Repeats.block_sum : ∀ {b : ℕ} {R : Type} [inst : CommRing R] {u : Symmetry.Seq R},
+  Symmetry.Repeats b u → ∀ (a i : ℕ), Symmetry.act (Symmetry.block b a) u i = ↑a * u i
+'Symmetry.Repeats.block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Repeats.block_pow : ∀ {b : ℕ} {R : Type} [inst : CommRing R] {u : Symmetry.Seq R},
+  Symmetry.Repeats b u → ∀ (a k i : ℕ), Symmetry.act (Symmetry.block b a ^ k) u i = ↑a ^ k * u i
+'Symmetry.Repeats.block_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.long_difference : ∀ {b k : ℕ} {R : Type} [inst : CommRing R] {u : Symmetry.Seq R},
+  Symmetry.Repeats b (Symmetry.act (Symmetry.delta b ^ k) u) →
+    ∀ (a i : ℕ), Symmetry.act (Symmetry.delta (a * b) ^ k) u i = ↑a ^ k * Symmetry.act (Symmetry.delta b ^ k) u i
+'Symmetry.long_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.top_repeats : ∀ {b k : ℕ} {R : Type} [inst : CommRing R] {u : Symmetry.Seq R},
+  Symmetry.act (Symmetry.delta b ^ (k + 1)) u = 0 → Symmetry.Repeats b (Symmetry.act (Symmetry.delta b ^ k) u)
+'Symmetry.top_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Integral.op : ∀ {u : Symmetry.Seq ℝ},
+  Symmetry.Integral u → ∀ (P : Polynomial ℤ), Symmetry.Integral (Symmetry.act P u)
+'Symmetry.Integral.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Integral.entry : ∀ {u : Symmetry.Seq ℝ}, Symmetry.Integral u → ∀ (j : ℕ), ∃ z, u j = ↑z
+'Symmetry.Integral.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.step_drop : ∀ {a b k n : ℕ} {u : Symmetry.Seq ℝ} {M : ℝ},
+  Symmetry.act (Symmetry.delta b ^ (k + 1)) u = 0 →
+    0 < b →
+      0 < a →
+        Symmetry.Integral u →
+          b + a * b * k ≤ n →
+            0 ≤ M → (∀ j < n, |u j| ≤ M) → 2 ^ k * M < ↑a ^ k → Symmetry.act (Symmetry.delta b ^ k) u = 0
+'Symmetry.step_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.power_gap : ∀ {a k r : ℕ} {M : ℝ}, 2 ≤ a → 2 ^ r * M < ↑a ^ r → r ≤ k → 2 ^ k * M < ↑a ^ k
+'Symmetry.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.degree_cut : ∀ {a b k n r : ℕ} {u : Symmetry.Seq ℝ} {M : ℝ},
+  Symmetry.act (Symmetry.delta b ^ k) u = 0 →
+    0 < b →
+      2 ≤ a →
+        Symmetry.Integral u →
+          b + a * b * k ≤ n →
+            0 ≤ M → (∀ j < n, |u j| ≤ M) → 2 ^ r * M < ↑a ^ r → Symmetry.act (Symmetry.delta b ^ r) u = 0
+'Symmetry.degree_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Multiple.op : ∀ {u : Symmetry.Seq ℤ} {m : ℤ},
+  Symmetry.Multiple m u → ∀ (P : Polynomial ℤ), Symmetry.Multiple m (Symmetry.act P u)
+'Symmetry.Multiple.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Multiple.sum : ∀ {u : Symmetry.Seq ℤ} {m : ℤ} {v : Symmetry.Seq ℤ},
+  Symmetry.Multiple m u → Symmetry.Multiple m v → Symmetry.Multiple m (u + v)
+'Symmetry.Multiple.sum' depends on axioms: [propext]
+@Symmetry.Multiple.factor : ∀ {u : Symmetry.Seq ℤ} {m : ℤ} {A P : Polynomial ℤ},
+  Symmetry.Multiple m (Symmetry.act P u) → P ∣ A → Symmetry.Multiple m (Symmetry.act A u)
+'Symmetry.Multiple.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.difference29 : ∀ (L : ℕ),
+  ∃ Q, Symmetry.delta L ^ 29 = Symmetry.delta (29 * L) + Polynomial.C 29 * (Symmetry.delta L * Q)
+'Symmetry.difference29' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.difference_step : ∀ {L t : ℕ} (u : Symmetry.Seq ℤ),
+  ∃ Q,
+    Symmetry.act (Symmetry.delta L ^ (28 + (t + 1))) u =
+      Symmetry.act (Symmetry.delta L ^ t) (Symmetry.act (Symmetry.delta (29 * L)) u) +
+        Symmetry.act (Polynomial.C 29) (Symmetry.act Q (Symmetry.act (Symmetry.delta L ^ (t + 1)) u))
+'Symmetry.difference_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.power_multiple : ∀ {L : ℕ} {u : Symmetry.Seq ℤ} (s r : ℕ),
+  Symmetry.act (Symmetry.delta (29 * L) ^ r) u = 0 →
+    Symmetry.Multiple (29 ^ (s + 1 - r)) (Symmetry.act (Symmetry.delta L ^ (28 * s + r)) u)
+'Symmetry.power_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.E_multiple : ∀ {L s : ℕ} {u : Symmetry.Seq ℤ} {E : Polynomial ℤ},
+  Symmetry.act (Symmetry.delta (29 * L) ^ 7) u = 0 →
+    Symmetry.delta L ^ (28 * s + 4) ∣ E → Symmetry.Multiple (29 ^ (s - 7)) (Symmetry.act E u)
+'Symmetry.E_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.block_center : ∀ (b a : ℕ), Symmetry.delta b ∣ Polynomial.C ↑a - Symmetry.block b a
+'Symmetry.block_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.cancel_coprime : ∀ {e L : ℕ} {z : ℤ}, Nat.Coprime 29 L → 29 ^ e ∣ ↑L * z → 29 ^ e ∣ z
+'Symmetry.cancel_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.lower_divisibility : ∀ {k e L : ℕ} {u : Symmetry.Seq ℤ},
+  Symmetry.Repeats (29 * L) u →
+    Nat.Coprime 29 L →
+      Symmetry.Multiple (29 ^ e) (Symmetry.act (Symmetry.delta 29 ^ k) u) →
+        Symmetry.Multiple (29 ^ e) (Symmetry.act (Symmetry.delta 29) u)
+'Symmetry.lower_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.multiple_zero : ∀ {e : ℕ} {z : ℤ}, 29 ^ e ∣ z → |↑z| < 29 ^ e → z = 0
+'Symmetry.multiple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.force_period : ∀ {k e L : ℕ} {u : Symmetry.Seq ℤ} {M : ℝ},
+  Symmetry.Repeats (29 * L) u →
+    Nat.Coprime 29 L →
+      0 < L →
+        Symmetry.Multiple (29 ^ e) (Symmetry.act (Symmetry.delta 29 ^ k) u) →
+          (∀ i < 29 * L, |↑(u i)| ≤ M) → 2 * M < 29 ^ e → Symmetry.Repeats 29 u
+'Symmetry.force_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.act_scale : ∀ (P : Polynomial ℤ) (c : ℝ) (u : Symmetry.Seq ℝ), Symmetry.act P (c • u) = c • Symmetry.act P u
+'Symmetry.act_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.block_null : ∀ {k Z : ℕ} {u : Symmetry.Seq ℝ},
+  0 < k →
+    Symmetry.Repeats 29 u → Symmetry.act (Symmetry.block Z 29 ^ k) u = 0 → Symmetry.act (Symmetry.block Z 29) u = 0
+'Symmetry.block_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.complement_pow : ∀ {Z : ℕ} {u : Symmetry.Seq ℝ},
+  Symmetry.act (Symmetry.block Z 29) u = 0 → ∀ (k : ℕ), Symmetry.act (Symmetry.complement Z ^ k) u = 29 ^ k • u
+'Symmetry.complement_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.split_mode : ∀ {k Z : ℕ} {u : Symmetry.Seq ℝ},
+  0 < k →
+    Symmetry.act (Symmetry.delta (29 * Z) ^ k) u = 0 →
+      Symmetry.Repeats 29 (Symmetry.act (Symmetry.delta Z ^ k) u) →
+        ∃ a c, u = a + c ∧ Symmetry.act (Symmetry.delta Z ^ k) a = 0 ∧ Symmetry.Repeats 29 c
+'Symmetry.split_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.n_two_le : ∀ {a b : ℕ}, a ≤ b → 2 ^ a ≤ 2 ^ b
+'Symmetry.n_two_le' depends on axioms: [propext]
+@Symmetry.r_two_le : ∀ {a b : ℕ}, a ≤ b → 2 ^ a ≤ 2 ^ b
+'Symmetry.r_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.r_two_lt : ∀ {a b : ℕ}, a < b → 2 ^ a < 2 ^ b
+'Symmetry.r_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.linear_budget : ∀ {a d t : ℕ}, 0 < t → a ≤ 2 ^ d * t → a ≤ 2 ^ ((d + 1) * t)
+'Symmetry.linear_budget' depends on axioms: [propext]
+@Symmetry.inv_product : ∀ {a b d : ℕ}, a + d = b → 2 ^ a * (2 ^ b)⁻¹ = (2 ^ d)⁻¹
+'Symmetry.inv_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.inv_two_lt_half : ∀ {a : ℕ}, 1 < a → (2 ^ a)⁻¹ < 1 / 2
+'Symmetry.inv_two_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Setup.k_eq : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → k = 3793664 * t + 4
+'Symmetry.Setup.k_eq' depends on axioms: [propext]
+@Symmetry.Setup.k_pos : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → 0 < k
+'Symmetry.Setup.k_pos' depends on axioms: [propext, Quot.sound]
+@Symmetry.Setup.k_size : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → k + 200 ≤ 2 ^ (23 * t)
+'Symmetry.Setup.k_size' depends on axioms: [propext, Quot.sound]
+@Symmetry.Setup.per_size : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → 29 * L ≤ 2 ^ (4620 * t)
+'Symmetry.Setup.per_size' depends on axioms: [propext, Quot.sound]
+@Symmetry.Setup.wide_order : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → k ≤ Symmetry.height 8192 * (t / 8) + 4
+'Symmetry.Setup.wide_order' depends on axioms: [propext, Quot.sound]
+@Symmetry.Setup.middle_order : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → Symmetry.height 512 * (29 * t) + 4 = k
+'Symmetry.Setup.middle_order' depends on axioms: [propext]
+@Symmetry.Setup.fine_order : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → Symmetry.height 29 * (9344 * t) + 4 = k
+'Symmetry.Setup.fine_order' depends on axioms: [propext]
+Symmetry.int_op_real : ∀ (g : Symmetry.Seq ℤ) (A : Polynomial ℤ),
+  Symmetry.act A (Symmetry.liftZ g) = 0 → Symmetry.act A g = 0
+'Symmetry.int_op_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.int_repeat_real : ∀ {b : ℕ} (g : Symmetry.Seq ℤ), Symmetry.Repeats b (Symmetry.liftZ g) → Symmetry.Repeats b g
+'Symmetry.int_repeat_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.collapse : ∀ {k s L Z : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ} {E : Polynomial ℤ} {M : ℝ},
+  0 < L →
+    Nat.Coprime 29 L →
+      k = 28 * s + 4 →
+        Symmetry.delta L ^ k ∣ E →
+          E ∣ Symmetry.delta Z ^ k →
+            L ∣ Z →
+              Symmetry.act (Symmetry.delta (29 * L) ^ k) u = 0 →
+                Symmetry.Plain k (u - Symmetry.liftZ g) →
+                  Symmetry.act (Symmetry.delta (29 * L)) (Symmetry.act E u) = 0 →
+                    Symmetry.act (Symmetry.delta (29 * L) ^ 7) (Symmetry.act (Symmetry.delta 29 ^ k) u) = 0 →
+                      (∀ i < 29 * L, |Symmetry.act E u i| ≤ M) →
+                        2 * M < 29 ^ (s - 7) →
+                          ∃ a c, u = a + c ∧ Symmetry.act (Symmetry.delta Z ^ k) a = 0 ∧ Symmetry.Repeats 29 c
+'Symmetry.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.tiny_pos : ∀ (t : ℕ), 0 < Symmetry.tiny t
+'Symmetry.tiny_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Setup.room_wide : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → 2 * (2 ^ (100 * t) * 2 ^ (655000 * t)) ≤ n
+'Symmetry.Setup.room_wide' depends on axioms: [propext, Quot.sound]
+@Symmetry.wide_sq : ∀ {t n : ℕ} {u : Symmetry.Seq ℝ},
+  0 < t →
+    ∑ i ∈ Finset.range n, u i ^ 2 ≤ 2 ^ (100 * t) →
+      ↑(2 ^ (100 * t)) * ∑ i ∈ Finset.range n, u i ^ 2 < ↑(2 ^ (655000 * t)) * (2 ^ (327000 * t))⁻¹ ^ 2
+'Symmetry.wide_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.exact_sup : ∀ {t s k L Z n : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ},
+  Symmetry.Setup t s k L Z n →
+    Symmetry.Plain k (u - Symmetry.liftZ g) →
+      (∀ i < n, |u i| ≤ 1 / 2) → ∑ i ∈ Finset.range n, u i ^ 2 ≤ 2 ^ (100 * t) → ∀ x < n, |u x| ≤ Symmetry.tiny t
+'Symmetry.exact_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.make_global : ∀ {t s k L Z n : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ},
+  Symmetry.Setup t s k L Z n →
+    Symmetry.Plain k (u - Symmetry.liftZ g) →
+      (∀ i < n, |u i| ≤ Symmetry.tiny t) →
+        ∃ U G,
+          (∀ i < n, U i = u i) ∧
+            (∀ i < n, G i = g i) ∧
+              Symmetry.Plain k (U - Symmetry.liftZ G) ∧ Symmetry.act (Symmetry.delta (29 * L) ^ k) U = 0
+'Symmetry.make_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.sum_budget : ∀ {a b d : ℕ}, a ≤ 2 ^ d → b ≤ 2 ^ d → a + b ≤ 2 ^ (d + 1)
+'Symmetry.sum_budget' depends on axioms: [propext]
+@Symmetry.base29 : ∀ {t s : ℕ}, 0 < t → s = 135488 * t → 2 ^ (657000 * t) ≤ 29 ^ (s - 7)
+'Symmetry.base29' depends on axioms: [propext, Quot.sound]
+@Symmetry.integer_gap : ∀ {t s : ℕ}, 0 < t → s = 135488 * t → 2 * 2 ^ (650000 * t) < 29 ^ (s - 7)
+'Symmetry.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.stride_margin : ∀ {t : ℕ}, 0 < t → 2 ^ 1 * 2 ^ (650000 * t) < ↑(2 ^ (651000 * t)) ^ 1
+'Symmetry.stride_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.step_margin : ∀ {t s k L Z n : ℕ}, Symmetry.Setup t s k L Z n → 2 ^ 7 * 2 ^ k < ↑(2 ^ (651000 * t)) ^ 7
+'Symmetry.step_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Setup.period_window : ∀ {t s k L Z n : ℕ},
+  Symmetry.Setup t s k L Z n → Symmetry.window t k L ≤ 2 ^ (656000 * t)
+'Symmetry.Setup.period_window' depends on axioms: [propext, Quot.sound]
+@Symmetry.Setup.test_fit : ∀ {t s k L Z n a : ℕ},
+  Symmetry.Setup t s k L Z n → a ≤ k * (29 * L) → Symmetry.window t k L + a ≤ n
+'Symmetry.Setup.test_fit' depends on axioms: [propext, Quot.sound]
+@Symmetry.Setup.test_delta : ∀ {t s k L Z n : ℕ},
+  Symmetry.Setup t s k L Z n → Symmetry.window t k L + (Symmetry.delta 29 ^ k).natDegree ≤ n
+'Symmetry.Setup.test_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Setup.test_vand : ∀ {t s k L Z n : ℕ},
+  Symmetry.Setup t s k L Z n → Symmetry.window t k L + (Symmetry.stencil 29 (9344 * t) L).natDegree ≤ n
+'Symmetry.Setup.test_vand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.op_small : ∀ {t k L n : ℕ} {u : Symmetry.Seq ℝ} {P : Polynomial ℤ} {c M : ℝ},
+  Symmetry.Budget P c →
+    Symmetry.window t k L + P.natDegree ≤ n →
+      (∀ i < n, |u i| ≤ Symmetry.tiny t) →
+        c * Symmetry.tiny t ≤ M → ∀ i < Symmetry.window t k L, |Symmetry.act P u i| ≤ M
+'Symmetry.op_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.op_truncate : ∀ {t s k L Z n r : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ} {P : Polynomial ℤ} {M : ℝ},
+  Symmetry.Setup t s k L Z n →
+    Symmetry.Plain k (u - Symmetry.liftZ g) →
+      Symmetry.act (Symmetry.delta (29 * L) ^ k) u = 0 →
+        Symmetry.delta 1 ^ k ∣ P →
+          (∀ i < Symmetry.window t k L, |Symmetry.act P u i| ≤ M) →
+            0 ≤ M →
+              2 ^ r * M < ↑(2 ^ (651000 * t)) ^ r → Symmetry.act (Symmetry.delta (29 * L) ^ r) (Symmetry.act P u) = 0
+'Symmetry.op_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.mode_global : ∀ {t s k L Z n : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ},
+  Symmetry.Setup t s k L Z n →
+    Symmetry.Plain k (u - Symmetry.liftZ g) →
+      Symmetry.act (Symmetry.delta (29 * L) ^ k) u = 0 →
+        (∀ i < n, |u i| ≤ Symmetry.tiny t) →
+          ∃ a c, u = a + c ∧ Symmetry.act (Symmetry.delta Z ^ k) a = 0 ∧ Symmetry.Repeats 29 c
+'Symmetry.mode_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.mode : ∀ {t s k L Z n : ℕ} {u : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ},
+  Symmetry.Setup t s k L Z n →
+    Symmetry.Plain k (u - Symmetry.liftZ g) →
+      (∀ i < n, |u i| ≤ 1 / 2) →
+        ∑ i ∈ Finset.range n, u i ^ 2 ≤ 2 ^ (100 * t) →
+          (∀ i < n, |u i| ≤ Symmetry.tiny t) ∧
+            ∃ a c, (∀ i < n, u i = a i + c i) ∧ Symmetry.act (Symmetry.delta Z ^ k) a = 0 ∧ Symmetry.Repeats 29 c
+'Symmetry.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.stride : ∀ {d : ℕ} {u : Symmetry.Seq ℝ}, (∀ (i : ℕ), u (i + d) = u i) → ∀ (i r : ℕ), u (i + r * d) = u i
+'Symmetry.Box.stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.cycle : ∀ {L : ℕ},
+  L.Coprime 29 →
+    ∀ {v : Symmetry.Seq ℝ},
+      (∀ (i : ℕ), v (i + 29) = v i) → ∀ (i : ℕ), ∑ r ∈ Finset.range 29, v (i + r * L) = ∑ r ∈ Finset.range 29, v r
+'Symmetry.Box.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.pad_sum : ∀ {m n a : ℕ},
+  m + a ≤ n →
+    ∀ (p f : Symmetry.Seq ℝ),
+      ∑ j ∈ Finset.range n, Symmetry.Box.pad m a p j * f j = ∑ i ∈ Finset.range m, p i * f (i + a)
+'Symmetry.Box.pad_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.step_sum : ∀ {m n L : ℕ},
+  m + 28 * L ≤ n →
+    ∀ (p f : Symmetry.Seq ℝ),
+      ∑ j ∈ Finset.range n, Symmetry.Box.step m L p j * f j =
+        1 / 29 * ∑ r ∈ Finset.range 29, ∑ i ∈ Finset.range m, p i * f (i + r * L)
+'Symmetry.Box.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.step_bound : ∀ {p : Symmetry.Seq ℝ},
+  (∀ (i : ℕ), 0 ≤ p i ∧ p i ≤ 1) → ∀ (m L j : ℕ), 0 ≤ Symmetry.Box.step m L p j ∧ Symmetry.Box.step m L p j ≤ 1
+'Symmetry.Box.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.lower : ∀ {L k : ℕ} {u : Symmetry.Seq ℝ},
+  Symmetry.act (Symmetry.delta L ^ (k + 1)) u = 0 →
+    ∀ (r : ℕ), Symmetry.act (Symmetry.delta L ^ k) ((fun i => u (i + r * L)) - u) = 0
+'Symmetry.Box.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.step_period : ∀ {m n L : ℕ},
+  m + 28 * L ≤ n →
+    L.Coprime 29 →
+      ∀ (p : Symmetry.Seq ℝ) {v : Symmetry.Seq ℝ},
+        (∀ (i : ℕ), v (i + 29) = v i) →
+          ∑ j ∈ Finset.range n, Symmetry.Box.step m L p j * v j =
+            1 / 29 * ((∑ i ∈ Finset.range m, p i) * ∑ r ∈ Finset.range 29, v r)
+'Symmetry.Box.step_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.step_kills : ∀ {m n L k : ℕ},
+  m + 28 * L ≤ n →
+    L.Coprime 29 →
+      ∀ {p : Symmetry.Seq ℝ}, Symmetry.Box.Kills m L k p → Symmetry.Box.Kills n L (k + 1) (Symmetry.Box.step m L p)
+'Symmetry.Box.step_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Box.make : ∀ {b n L k : ℕ},
+  0 < n →
+    0 < b →
+      L.Coprime 29 →
+        b + k * (28 * L) ≤ n →
+          ∃ p,
+            (∀ (j : ℕ), 0 ≤ p j ∧ p j ≤ 1) ∧
+              ∑ j ∈ Finset.range n, p j = ↑b ∧
+                Symmetry.Box.Kills n L k p ∧
+                  (0 < k →
+                    ∀ (v : Symmetry.Seq ℝ),
+                      (∀ (i : ℕ), v (i + 29) = v i) →
+                        ∑ j ∈ Finset.range n, p j * v j = 1 / 29 * (↑b * ∑ r ∈ Finset.range 29, v r))
+'Symmetry.Box.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.box_means : ∀ {n b k L s : ℕ},
+  0 < n →
+    0 < b →
+      0 < k →
+        0 < L →
+          L.Coprime 29 →
+            b + k * (29 * L - 1) ≤ n →
+              4 * 29 ^ (s + 1) ≤ 3 * b →
+                ∀ (z : ℕ → ℤ),
+                  (∀ i < 29, |z i| ≤ 1) →
+                    ∑ i ∈ Finset.range 29, z i = 0 →
+                      ∃ w,
+                        (∀ (j : ℕ), |w j| ≤ 3 / 4) ∧
+                          (∀ (u : ℕ → ℝ),
+                              Symmetry.act (Symmetry.delta L ^ k) u = 0 → ∑ j ∈ Finset.range n, w j * u j = 0) ∧
+                            ∀ (u : ℕ → ℝ),
+                              (∀ (j : ℕ), u (j + 29) = u j) →
+                                ∑ j ∈ Finset.range n, w j * u j = 29 ^ s * ∑ i ∈ Finset.range 29, ↑(z i) * u i
+'Symmetry.box_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.pattern_size : ∀ (i : ℕ), |Symmetry.pattern i| ≤ 1
+'Symmetry.pattern_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.pattern_balance : ∑ i ∈ Finset.range 29, Symmetry.pattern i = 0
+'Symmetry.pattern_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.profile_pairing : ∀ (u : Symmetry.Seq ℝ),
+  Symmetry.act Symmetry.profile u 0 = ∑ i ∈ Finset.range 29, ↑(Symmetry.pattern i) * u i
+'Symmetry.profile_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.adjusted_order : Obstruction.Order 32 Symmetry.adjusted 4
+'Symmetry.adjusted_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.adjusted_poly : Obstruction.polynomial 32 Symmetry.adjusted =
+  Symmetry.profile + Symmetry.delta 29 * Symmetry.repair
+'Symmetry.adjusted_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.profile_order : Symmetry.delta 1 ^ 4 ∣ Symmetry.profile + Symmetry.delta 29 * Symmetry.repair
+'Symmetry.profile_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.phi_mul : Symmetry.phi * Symmetry.delta 1 = Symmetry.delta 29
+'Symmetry.phi_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.phi_value : Polynomial.eval 1 Symmetry.phi = 29
+'Symmetry.phi_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.period_subtract : ∃ V, Symmetry.delta 1 ^ 28 = Symmetry.phi + Polynomial.C 29 * V ∧ Symmetry.delta 1 ∣ 1 + V
+'Symmetry.period_subtract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.ramification : ∃ Q, Symmetry.phi ∣ Polynomial.C 29 - Symmetry.delta 1 ^ 28 * Q
+'Symmetry.ramification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.delta_mod : ∀ {Z : ℕ}, Z % 29 = 1 → Symmetry.delta 29 ∣ Symmetry.delta Z - Symmetry.delta 1
+'Symmetry.delta_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.to_step : ∀ {k Z : ℕ} {T : Polynomial ℤ},
+  Z % 29 = 1 → Symmetry.delta 1 ^ k ∣ T → ∃ V, Symmetry.delta Z ^ k ∣ V ∧ Symmetry.delta 29 ∣ V - T
+'Symmetry.to_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.ramification_pow : ∀ (s : ℕ), ∃ Q, Symmetry.phi ∣ Polynomial.C (29 ^ s) - Symmetry.delta 1 ^ (28 * s) * Q
+'Symmetry.ramification_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.lift_plain : ∀ (s : ℕ),
+  ∃ T, Symmetry.delta 1 ^ (28 * s + 4) ∣ T ∧ Symmetry.delta 29 ∣ T - Polynomial.C (29 ^ s) * Symmetry.profile
+'Symmetry.lift_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.lift_step : ∀ {Z : ℕ} (s : ℕ),
+  Z % 29 = 1 →
+    ∃ V, Symmetry.delta Z ^ (28 * s + 4) ∣ V ∧ Symmetry.delta 29 ∣ V - Polynomial.C (29 ^ s) * Symmetry.profile
+'Symmetry.lift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.bit29 : (Obstruction.red 2) (Polynomial.C 29) = 1
+'Symmetry.bit29' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.bit_sign : ∀ {z : ℤ}, z = 1 ∨ z = -1 → (Obstruction.red 2) (Polynomial.C z) = 1
+'Symmetry.bit_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.profile_bit : (Obstruction.red 2) Symmetry.profile = (Obstruction.red 2) (Symmetry.block 1 18)
+'Symmetry.profile_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.block_one : ∀ (n : ℕ), Symmetry.block 1 n * Symmetry.delta 1 = Symmetry.delta n
+'Symmetry.block_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.block_cycle : ∀ {n : ℕ}, n % 29 = 18 → Symmetry.phi ∣ Symmetry.block 1 n - Symmetry.block 1 18
+'Symmetry.block_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.block_parity : ∀ {n : ℕ} {V : Polynomial ℤ} {s : ℕ},
+  n % 29 = 18 →
+    Symmetry.delta 29 ∣ V - Polynomial.C (29 ^ s) * Symmetry.profile →
+      (Obstruction.red 2) Symmetry.phi ∣ (Obstruction.red 2) (Symmetry.block 1 n - V)
+'Symmetry.block_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.bit_map : ∀ {x y : Polynomial ℤ}, x ∣ y → (Obstruction.red 2) x ∣ (Obstruction.red 2) y
+'Symmetry.bit_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.bit_delta : ∀ (Z : ℕ), (Obstruction.red 2) (Symmetry.delta Z) = Polynomial.X ^ Z - 1
+'Symmetry.bit_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.bit_nonzero : (Obstruction.red 2) (Symmetry.delta 1) ≠ 0
+'Symmetry.bit_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.bit_power : ∀ (Z a : ℕ),
+  (Obstruction.red 2) (Symmetry.delta Z) ^ 2 ^ a = (Obstruction.red 2) (Symmetry.delta (Z * 2 ^ a))
+'Symmetry.bit_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.dyadic_order : ∀ {n Z k a : ℕ},
+  Z * 2 ^ a ∣ n → k < 2 ^ a → (Obstruction.red 2) (Symmetry.delta Z ^ k) ∣ (Obstruction.red 2) (Symmetry.block 1 n)
+'Symmetry.dyadic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Explicit.lcmTo_dvd_iff : ∀ (d m : ℕ), Symmetry.Explicit.lcmTo d ∣ m ↔ ∀ (i : ℕ), 0 < i → i ≤ d → i ∣ m
+'Symmetry.Explicit.lcmTo_dvd_iff' depends on axioms: [propext, Quot.sound]
+Symmetry.Explicit.period : Symmetry.Explicit.B = Symmetry.Explicit.lcmTo 161
+'Symmetry.Explicit.period' depends on axioms: [propext]
+Symmetry.Explicit.period_spec : ∀ (m : ℕ), Symmetry.Explicit.B ∣ m ↔ ∀ (i : ℕ), 0 < i → i ≤ 161 → i ∣ m
+'Symmetry.Explicit.period_spec' depends on axioms: [propext, Quot.sound]
+Symmetry.Explicit.parameters : Symmetry.Explicit.B = 29 * Symmetry.Explicit.L ∧
+  0 < Symmetry.Explicit.L ∧
+    Symmetry.Explicit.L.Coprime 29 ∧
+      0 < Symmetry.Explicit.b ∧
+        Symmetry.Explicit.A ∣ Symmetry.Explicit.n ∧
+          Symmetry.Explicit.n % 29 = 18 ∧
+            3 * 29 ^ 59 ≤ 2 * Symmetry.Explicit.n ∧
+              3 * Symmetry.Explicit.n < 5 * 29 ^ 59 ∧
+                4 * 29 ^ 59 ≤ 3 * Symmetry.Explicit.b ∧
+                  1628 * Symmetry.Explicit.L + 29 ≤ Symmetry.Explicit.n ∧
+                    2 ^ 287 < Symmetry.Explicit.n ∧
+                      Symmetry.Explicit.n < 2 ^ 288 ∧
+                        Symmetry.Explicit.B < 2 ^ 227 ∧ 2 ^ 48 < Symmetry.Explicit.n / (3 * 1628 * Symmetry.Explicit.B)
+'Symmetry.Explicit.parameters' depends on axioms: [propext]
+Symmetry.Explicit.first_length : IsLeast {x | Symmetry.Explicit.A ∣ x ∧ x % 29 = 18 ∧ 3 * 29 ^ 59 ≤ 2 * x}
+  Symmetry.Explicit.n
+'Symmetry.Explicit.first_length' depends on axioms: [propext, Quot.sound]
+Symmetry.Explicit.products : Symmetry.Explicit.total 165 Symmetry.Explicit.rExponent = 1628 ∧
+  (Symmetry.Explicit.total 165 fun i => i * Symmetry.Explicit.rExponent i) = 90645 ∧
+    0 < Symmetry.Explicit.rExponent 29 ∧
+      Symmetry.Explicit.rExponent 162 = 0 ∧
+        Symmetry.Explicit.rExponent 163 = 0 ∧
+          Symmetry.Explicit.rExponent 164 = 0 ∧
+            Symmetry.Explicit.rExponent 165 = 0 ∧
+              Symmetry.Explicit.total 28 Symmetry.Explicit.vExponent = 406 ∧
+                (Symmetry.Explicit.total 28 fun i => i * Symmetry.Explicit.vExponent i) = 4060
+'Symmetry.Explicit.products' depends on axioms: [propext]
+Symmetry.Explicit.margins : 26 * 1628 * 1629 / 2 + 1628 + 27 * 29 < 2 ^ 26 + 1 ∧
+  4 * (1628 + 29) * 1628 * 288 < 2 ^ 32 ∧
+    48177775801782125908080184 < 2 ^ 86 ∧
+      8448006867730136622612 < 2 ^ 73 ∧
+        29 * 1628 < Symmetry.Explicit.n / 2 ∧
+          29 + (4 * 4060 + 4) * Symmetry.Explicit.L < Symmetry.Explicit.n / 2 ∧
+            Symmetry.Explicit.B + Symmetry.Explicit.n / 3 < Symmetry.Explicit.n / 2 ∧
+              47 * 33 > 1541 ∧
+                47 * 5 > 210 ∧
+                  2 ^ 215 < 29 ^ 52 ∧
+                    5 * 29 + 1628 * Symmetry.Explicit.B < Symmetry.Explicit.n / 2 ∧
+                      2 ^ 270 < Symmetry.Explicit.n / (12 * 29) ∧
+                        29 + 5 * 29 * (Symmetry.Explicit.n / (12 * 29)) < Symmetry.Explicit.n / 2
+'Symmetry.Explicit.margins' depends on axioms: [propext]
+Symmetry.Explicit.layout : Obstruction.Layout Symmetry.Explicit.n 58
+'Symmetry.Explicit.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Explicit.obstruction_at_n : (∀ (k : ℕ), Obstruction.Attainable Symmetry.Explicit.n k → k ≤ 1628) ∧
+  (¬∃ u,
+        Obstruction.Signs Symmetry.Explicit.n u ∧
+          Obstruction.Order Symmetry.Explicit.n u 1628 ∧ Obstruction.Reflected Symmetry.Explicit.n 1628 u) ∧
+    Obstruction.candidates.card = 4 ∧
+      ∀ (u : Obstruction.Word),
+        Obstruction.Signs Symmetry.Explicit.n u →
+          Obstruction.Order Symmetry.Explicit.n u 1628 →
+            Obstruction.Exact Symmetry.Explicit.n u 1628 ∧
+              ¬Obstruction.Symmetric Symmetry.Explicit.n u ∧
+                ∃! S,
+                  S ∈ Obstruction.candidates ∧
+                    Obstruction.Reads 29 Symmetry.Explicit.n 58 u (Obstruction.vector Symmetry.Explicit.n S)
+'Symmetry.Explicit.obstruction_at_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Explicit.means_at_n : ∀ S ∈ Obstruction.candidates,
+  ∃ w,
+    (∀ (j : ℕ), |w j| ≤ 3 / 4) ∧
+      (∀ (u : ℕ → ℝ),
+          Symmetry.act (Symmetry.delta Symmetry.Explicit.L ^ 1628) u = 0 →
+            ∑ j ∈ Finset.range Symmetry.Explicit.n, w j * u j = 0) ∧
+        ∀ (u : ℕ → ℝ),
+          (∀ (j : ℕ), u (j + 29) = u j) →
+            ∑ j ∈ Finset.range Symmetry.Explicit.n, w j * u j =
+              29 ^ 58 * ∑ i ∈ Finset.range 29, ↑(Obstruction.vector Symmetry.Explicit.n S i) * u i
+'Symmetry.Explicit.means_at_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.bit_coprime : ∀ {Z k : ℕ},
+  Z % 29 = 1 → IsCoprime ((Obstruction.red 2) (Symmetry.delta Z ^ k)) ((Obstruction.red 2) Symmetry.phi)
+'Symmetry.bit_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.bit_correct : ∀ {n Z k : ℕ} {V : Polynomial ℤ},
+  (Obstruction.red 2) (Symmetry.delta Z ^ k * Symmetry.phi) ∣ (Obstruction.red 2) (Symmetry.block 1 n - V) →
+    ∃ B, Polynomial.C 2 ∣ Symmetry.block 1 n - V - Symmetry.delta Z ^ k * Symmetry.phi * B
+'Symmetry.bit_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.cycle_factor : ∀ {Z k : ℕ}, 0 < k → Symmetry.delta 29 ∣ Symmetry.delta Z ^ k * Symmetry.phi
+'Symmetry.cycle_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.odd_lift : ∀ {n Z k a s : ℕ},
+  Z % 29 = 1 → k = 28 * s + 4 → n % 29 = 18 → Z * 2 ^ a ∣ n → k < 2 ^ a → ∃ H, Symmetry.Matched n s k Z H
+'Symmetry.odd_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.bit_width : ∀ {n k Z : ℕ} {R : Polynomial ℤ},
+  0 < Z → k * Z + 29 ≤ n → (R %ₘ (Symmetry.delta Z ^ k * Symmetry.delta 29)).degree < ↑n
+'Symmetry.bit_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.block_degree : ∀ (n : ℕ), (Symmetry.block 1 n).degree < ↑n
+'Symmetry.block_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Matched.bounded : ∀ {n s k Z : ℕ} {H : Polynomial ℤ},
+  Symmetry.Matched n s k Z H → 0 < Z → k * Z + 29 ≤ n → ∃ V, Symmetry.Matched n s k Z V ∧ V.natDegree < n
+'Symmetry.Matched.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Matched.on_cycle : ∀ {n s k Z : ℕ} {H : Polynomial ℤ},
+  Symmetry.Matched n s k Z H →
+    ∀ {c : Symmetry.Seq ℝ},
+      Symmetry.Repeats 29 c → Symmetry.act H c 0 = 29 ^ s * ∑ i ∈ Finset.range 29, ↑(Symmetry.pattern i) * c i
+'Symmetry.Matched.on_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Matched.pair : ∀ {n s k Z : ℕ} {u w : Symmetry.Seq ℝ} {H : Polynomial ℤ},
+  Symmetry.Matched n s k Z H →
+    H.natDegree < n →
+      Symmetry.Means n s k Z w →
+        (∃ a c, (∀ i < n, u i = a i + c i) ∧ Symmetry.act (Symmetry.delta Z ^ k) a = 0 ∧ Symmetry.Repeats 29 c) →
+          ∑ i ∈ Finset.range n, w i * u i = Symmetry.act H u 0
+'Symmetry.Matched.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Matched.parity : ∀ {n s k Z : ℕ} {H : Polynomial ℤ},
+  Symmetry.Matched n s k Z H → ∀ (g : Symmetry.Seq ℤ), ∃ z, Symmetry.act H g 0 - ∑ i ∈ Finset.range n, g i = 2 * z
+'Symmetry.Matched.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.even_phase : ∀ {n s k Z t L : ℕ} {u w : Symmetry.Seq ℝ} {g : Symmetry.Seq ℤ} {H : Polynomial ℤ},
+  Symmetry.Setup t s k L Z n →
+    Symmetry.Means n s k Z w →
+      Symmetry.Matched n s k Z H →
+        H.natDegree < n →
+          Symmetry.Plain k (u - Symmetry.liftZ g) →
+            (∀ j < n, |u j| ≤ 1 / 2) →
+              ∑ i ∈ Finset.range n, u i ^ 2 ≤ 2 ^ (100 * t) →
+                (∀ i < n, |u i| ≤ Symmetry.tiny t) ∧
+                  ∃ z, ∑ i ∈ Finset.range n, w i * u i - ∑ i ∈ Finset.range n, ↑(g i) = 2 * ↑z
+'Symmetry.even_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.strip_spec : ∀ {a : ℕ},
+  0 < a →
+    a < 512 →
+      0 < Symmetry.strip a ∧ Symmetry.strip a ≤ 512 ∧ Nat.Coprime 29 (Symmetry.strip a) ∧ a ∣ 29 * Symmetry.strip a
+'Symmetry.strip_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.basic_spec : Symmetry.Base Symmetry.basic
+'Symmetry.basic_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.mod29 : ∀ (a : ℕ), Nat.Coprime 29 a → a ^ 28 % 29 = 1
+'Symmetry.mod29' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Base.generous : ∀ {L : ℕ}, Symmetry.Base L → Symmetry.enlarge L ≤ 2 ^ 133000
+'Symmetry.Base.generous' depends on axioms: [propext]
+@Symmetry.Base.nonzero : ∀ {L : ℕ}, Symmetry.Base L → 0 < Symmetry.enlarge L
+'Symmetry.Base.nonzero' depends on axioms: [propext]
+@Symmetry.Base.residue : ∀ {L : ℕ}, Symmetry.Base L → Symmetry.enlarge L % 29 = 1
+'Symmetry.Base.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Base.divides : ∀ (L : ℕ), L ∣ Symmetry.enlarge L
+'Symmetry.Base.divides' depends on axioms: [propext]
+Symmetry.Base.all_steps : ∀ (L i : ℕ), 0 < i → i < 29 → L * i ∣ Symmetry.enlarge L
+'Symmetry.Base.all_steps' depends on axioms: [propext, Quot.sound]
+@Symmetry.Orbit.flip_lt : ∀ {n : ℕ} (r : Bool) {i : ℕ}, i < n → Symmetry.Orbit.flip r n i < n
+'Symmetry.Orbit.flip_lt' depends on axioms: [propext, Quot.sound]
+@Symmetry.Orbit.flip_twice : ∀ {n : ℕ} (r : Bool) {i : ℕ},
+  i < n → Symmetry.Orbit.flip r n (Symmetry.Orbit.flip r n i) = i
+'Symmetry.Orbit.flip_twice' depends on axioms: [propext, Quot.sound]
+Symmetry.Orbit.transitive : ∀ S ∈ Obstruction.candidates,
+  ∀ T ∈ Obstruction.candidates,
+    ∃ r,
+      ∃ a ∈ {1, -1},
+        ∀ j ∈ Finset.range 18, Obstruction.Search.word T j = a * Obstruction.Search.word S (Symmetry.Orbit.flip r 18 j)
+'Symmetry.Orbit.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.move_signs : ∀ {n : ℕ} {u : Obstruction.Word} (r : Bool) {a : ℤ},
+  a ∈ {1, -1} → Obstruction.Signs n u → Obstruction.Signs n (Symmetry.Orbit.move r a n u)
+'Symmetry.Orbit.move_signs' depends on axioms: [propext, Quot.sound]
+@Symmetry.Orbit.affine : ∀ {n k : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → ∀ (c : ℤ) {t d : ℕ}, d + t < k → ∑ i ∈ Finset.range n, u i * ↑i ^ d * (c - ↑i) ^ t = 0
+'Symmetry.Orbit.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.move_order : ∀ {n k : ℕ} {u : Obstruction.Word} (r : Bool) (a : ℤ),
+  Obstruction.Order n u k → Obstruction.Order n (Symmetry.Orbit.move r a n u) k
+'Symmetry.Orbit.move_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.flip_fiber : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    ∀ (r : Bool) {i j : ℕ},
+      j < 18 →
+        i ∈ Obstruction.fiber 29 n (Obstruction.offset n + j) →
+          Symmetry.Orbit.flip r n i ∈ Obstruction.fiber 29 n (Obstruction.offset n + Symmetry.Orbit.flip r 18 j)
+'Symmetry.Orbit.flip_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.fiber_lt : ∀ {n i j : ℕ}, i ∈ Obstruction.fiber 29 n j → i < n
+'Symmetry.Orbit.fiber_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.move_signed : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    ∀ (r : Bool) (a : ℤ) (u : Obstruction.Word) {j : ℕ},
+      j < 18 →
+        Obstruction.signed 29 n (Symmetry.Orbit.move r a n u) (Obstruction.offset n + j) =
+          a * Obstruction.signed 29 n u (Obstruction.offset n + Symmetry.Orbit.flip r 18 j)
+'Symmetry.Orbit.move_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.read_entry : ∀ {n s : ℕ} {u : Obstruction.Word} {S : Obstruction.Search.Choice},
+  Obstruction.Reads 29 n s u (Obstruction.vector n S) →
+    ∀ {j : ℕ}, j < 18 → Obstruction.signed 29 n u (Obstruction.offset n + j) = 29 ^ s * Obstruction.Search.word S j
+'Symmetry.Orbit.read_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.Orbit.identify : ∀ S ∈ Obstruction.candidates,
+  ∀ T ∈ Obstruction.candidates,
+    (∀ i ∈ Finset.range 18, Obstruction.Search.word S i = Obstruction.Search.word T i) → S = T
+'Symmetry.Orbit.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.transport : ∀ {n s : ℕ} {S T : Obstruction.Search.Choice},
+  Obstruction.Layout n s →
+    S ∈ Obstruction.candidates →
+      T ∈ Obstruction.candidates →
+        ∃ r,
+          ∃ a ∈ {1, -1},
+            ∀ (u : Obstruction.Word),
+              Obstruction.Signs n u →
+                Obstruction.Order n u (28 * s + 4) →
+                  Obstruction.Reads 29 n s u (Obstruction.vector n S) →
+                    Obstruction.Reads 29 n s (Symmetry.Orbit.move r a n u) (Obstruction.vector n T)
+'Symmetry.Orbit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.all_profiles : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    Obstruction.Attainable n (28 * s + 4) →
+      ∀ T ∈ Obstruction.candidates,
+        ∃ u,
+          Obstruction.Signs n u ∧
+            Obstruction.Exact n u (28 * s + 4) ∧
+              ¬Obstruction.Symmetric n u ∧ Obstruction.Reads 29 n s u (Obstruction.vector n T)
+'Symmetry.Orbit.all_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.spacing_mod : ∀ {Z : ℕ} (t : ℕ), Z % 29 = 1 → Symmetry.spacing t Z % 29 = 1
+'Symmetry.spacing_mod' depends on axioms: [propext]
+@Symmetry.select_mod : ∀ {A : ℕ}, A % 29 = 1 → ∀ (N : ℕ), Symmetry.selectN A N % 29 = 18
+'Symmetry.select_mod' depends on axioms: [propext, Quot.sound]
+@Symmetry.select_bounds : ∀ {A : ℕ},
+  0 < A → ∀ (N : ℕ), 3 * N < 2 * Symmetry.selectN A N ∧ 2 * Symmetry.selectN A N ≤ 3 * N + 94 * A
+'Symmetry.select_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.mass_lower : ∀ {t s : ℕ}, 0 < t → s = 135488 * t → 2 ^ (657000 * t) ≤ Symmetry.mass s
+'Symmetry.mass_lower' depends on axioms: [propext, Quot.sound]
+@Symmetry.mass_upper : ∀ {t s : ℕ}, 0 < t → s = 135488 * t → 2 * Symmetry.mass s ≤ 2 ^ (700000 * t)
+'Symmetry.mass_upper' depends on axioms: [propext, Quot.sound]
+@Symmetry.mass_margin : ∀ {t s Z : ℕ},
+  0 < t → s = 135488 * t → Z ≤ 2 ^ 133000 → 1000 * Symmetry.spacing t Z < Symmetry.mass s
+'Symmetry.mass_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.select_zone : ∀ {A N : ℕ},
+  0 < A →
+    1000 * A < N →
+      3 * N < 2 * Symmetry.selectN A N ∧
+        3 * Symmetry.selectN A N < 5 * N ∧
+          29 * A + 29 ≤ Symmetry.selectN A N ∧ 4 * N + 3 * (29 * A) ≤ 3 * Symmetry.selectN A N
+'Symmetry.select_zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.select_setup : ∀ {t s k L Z n : ℕ},
+  Symmetry.Base L →
+    0 < t →
+      8 ∣ t →
+        s = 135488 * t →
+          k = 28 * s + 4 →
+            Z = Symmetry.enlarge L →
+              n = Symmetry.selectN (Symmetry.spacing t Z) (Symmetry.mass s) → Symmetry.Setup t s k L Z n
+'Symmetry.select_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.difference_linear : ∀ {R : Type} [inst : CommRing R] (u : Symmetry.Seq R) (k i : ℕ),
+  Symmetry.act (Symmetry.delta 1 ^ (k + 1)) (fun j => ↑j * u j) i =
+    (↑i + (↑k + 1)) * Symmetry.act (Symmetry.delta 1 ^ (k + 1)) u i + (↑k + 1) * Symmetry.act (Symmetry.delta 1 ^ k) u i
+'Symmetry.difference_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.difference_next : ∀ {R : Type} [inst : CommRing R] {k : ℕ} {u : Symmetry.Seq R},
+  Symmetry.act (Symmetry.delta 1 ^ k) u = 0 → (Symmetry.act (Symmetry.delta 1 ^ (k + 1)) fun j => ↑j * u j) = 0
+'Symmetry.difference_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.power_order : ∀ {R : Type} [inst : CommRing R] {k t : ℕ},
+  t < k → (Symmetry.act (Symmetry.delta 1 ^ k) fun j => ↑j ^ t) = 0
+'Symmetry.power_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.powers_plain : ∀ {k : ℕ} {ι : Type} (s : Finset ι) (c : ℝ) (A : ι → ℝ) (t : ι → ℕ),
+  (∀ i ∈ s, t i < k) → Symmetry.Plain k fun j => c * ∑ i ∈ s, A i * ↑j ^ t i
+'Symmetry.powers_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.integer_moment : ∀ (n : ℕ) (u : Obstruction.Word) (t : ℕ),
+  Symmetry.act (Obstruction.polynomial n u) (fun j => ↑j ^ t) 0 = Obstruction.moment n u t
+'Symmetry.integer_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.divisibility : ∀ {k n : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k ↔ (Polynomial.X - 1) ^ k ∣ Obstruction.polynomial n u
+'Symmetry.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.chosen_frame : ∀ {t s k L Z n : ℕ},
+  Symmetry.Base L →
+    0 < t →
+      8 ∣ t →
+        s = 135488 * t →
+          k = 28 * s + 4 →
+            Z = Symmetry.enlarge L →
+              n = Symmetry.selectN (Symmetry.spacing t Z) (Symmetry.mass s) → Symmetry.Frame t s k L Z n
+'Symmetry.chosen_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.family_frame : ∀ {t : ℕ},
+  0 < t →
+    8 ∣ t →
+      Symmetry.Frame t (135488 * t) (28 * (135488 * t) + 4) Symmetry.basic (Symmetry.enlarge Symmetry.basic)
+        (Symmetry.lengthAt t)
+'Symmetry.family_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Frame.zpos : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → 0 < Z
+'Symmetry.Frame.zpos' depends on axioms: [propext, Quot.sound]
+@Symmetry.Frame.cop : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → Z.Coprime 29
+'Symmetry.Frame.cop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Frame.even : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → n % 2 = 0
+'Symmetry.Frame.even' depends on axioms: [propext, Quot.sound]
+@Symmetry.Frame.big : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → 2 ≤ n
+'Symmetry.Frame.big' depends on axioms: [propext, Quot.sound]
+@Symmetry.Frame.layout : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → Obstruction.Layout n s
+'Symmetry.Frame.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Frame.integer : ∀ {t s k L Z n : ℕ},
+  Symmetry.Frame t s k L Z n → ∃ V, Symmetry.Matched n s k Z V ∧ V.natDegree < n
+'Symmetry.Frame.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Frame.means : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → ∃ w, Symmetry.Means n s k Z w
+'Symmetry.Frame.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.signs_decode : ∀ {n : ℕ} (x : Biased.Sample n), Obstruction.Signs n (Symmetry.Orbit.decode x)
+'Symmetry.Orbit.signs_decode' depends on axioms: [propext]
+@Symmetry.Orbit.perm_invol : ∀ {n : ℕ} (r : Bool) (a : ℤ) (x : Biased.Sample n),
+  Symmetry.Orbit.perm r a (Symmetry.Orbit.perm r a x) = x
+'Symmetry.Orbit.perm_invol' depends on axioms: [propext, Quot.sound]
+@Symmetry.Orbit.decode_perm : ∀ {n : ℕ} {a : ℤ} (r : Bool),
+  a ∈ {1, -1} →
+    ∀ (x : Biased.Sample n) {i : ℕ},
+      i < n →
+        Symmetry.Orbit.decode (Symmetry.Orbit.perm r a x) i = Symmetry.Orbit.move r a n (Symmetry.Orbit.decode x) i
+'Symmetry.Orbit.decode_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.mem_profileWords : ∀ {n s : ℕ} {T : Obstruction.Search.Choice} {x : Biased.Sample n},
+  x ∈ Symmetry.Orbit.profileWords n s T ↔
+    Obstruction.Order n (Symmetry.Orbit.decode x) (28 * s + 4) ∧
+      Obstruction.Reads 29 n s (Symmetry.Orbit.decode x) (Obstruction.vector n T)
+'Symmetry.Orbit.mem_profileWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.group_le : ∀ {n s : ℕ} {S T : Obstruction.Search.Choice},
+  Obstruction.Layout n s →
+    S ∈ Obstruction.candidates →
+      T ∈ Obstruction.candidates → (Symmetry.Orbit.profileWords n s S).card ≤ (Symmetry.Orbit.profileWords n s T).card
+'Symmetry.Orbit.group_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.equal_groups : ∀ {n s : ℕ} {S T : Obstruction.Search.Choice},
+  Obstruction.Layout n s →
+    S ∈ Obstruction.candidates →
+      T ∈ Obstruction.candidates → (Symmetry.Orbit.profileWords n s S).card = (Symmetry.Orbit.profileWords n s T).card
+'Symmetry.Orbit.equal_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.zero_iff : ∀ {n k : ℕ} {x : Biased.Sample n},
+  Biased.ZeroEvent (Symmetry.Orbit.powers n k) x ↔ Obstruction.Order n (Symmetry.Orbit.decode x) k
+'Symmetry.Orbit.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.total_le : ∀ {n s : ℕ} {T : Obstruction.Search.Choice},
+  Obstruction.Layout n s →
+    T ∈ Obstruction.candidates →
+      (Symmetry.Orbit.solutions n (28 * s + 4)).card ≤ 4 * (Symmetry.Orbit.profileWords n s T).card
+'Symmetry.Orbit.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.atom : ∀ {n : ℕ} {w : Biased.Bias n},
+  (∀ (i : Fin n), |w i| ≤ 3 / 4) → ∀ (x : Biased.Sample n), Biased.weight w x ≤ (7 / 8) ^ n
+'Symmetry.Orbit.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.probability_le : ∀ {n : ℕ} {w : Biased.Bias n},
+  (∀ (i : Fin n), |w i| ≤ 3 / 4) →
+    ∀ (k : ℕ), Biased.probability (Symmetry.Orbit.powers n k) w ≤ ↑(Symmetry.Orbit.solutions n k).card * (7 / 8) ^ n
+'Symmetry.Orbit.probability_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.rate : ∀ {n d q : ℕ}, 6 * (q + d + 3) ≤ n → (7 / 8) ^ n * (8 * 2 ^ d * 2 ^ q) ≤ 1
+'Symmetry.Orbit.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.bound_count : ∀ {n k L q d M : ℕ},
+  2 ≤ L → L ^ k ≤ 2 ^ d → 6 * (q + d + 3) ≤ n → 1 / 2 * (↑L ^ k)⁻¹ ≤ 4 * ↑M * (7 / 8) ^ n → 2 ^ q ≤ M
+'Symmetry.Orbit.bound_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.per_profile : ∀ {n s L : ℕ} {T : Obstruction.Search.Choice} {q d : ℕ} {w : Biased.Bias n}
+  {g : Biased.Rounding n (28 * s + 4) L},
+  Obstruction.Layout n s →
+    2 ≤ L →
+      (∀ (i : Fin n), |w i| ≤ 3 / 4) →
+        Biased.Test (Symmetry.Orbit.powers n (28 * s + 4)) w g →
+          L ^ (28 * s + 4) ≤ 2 ^ d →
+            6 * (q + d + 3) ≤ n → T ∈ Obstruction.candidates → 2 ^ q ≤ (Symmetry.Orbit.profileWords n s T).card
+'Symmetry.Orbit.per_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Orbit.many : ∀ {n s L : ℕ} {T : Obstruction.Search.Choice} {t : ℕ} {w : Biased.Bias n}
+  {g : Biased.Rounding n (28 * s + 4) L},
+  Obstruction.Layout n s →
+    2 ≤ L →
+      (∀ (i : Fin n), |w i| ≤ 3 / 4) →
+        Biased.Test (Symmetry.Orbit.powers n (28 * s + 4)) w g →
+          0 < t →
+            2 ^ (657000 * t) ≤ n →
+              n ≤ 2 ^ (700000 * t) →
+                28 * s + 4 + 1 ≤ 2 ^ (23 * t) →
+                  L ≤ n ^ (28 * s + 4 + 1) →
+                    T ∈ Obstruction.candidates → 2 ^ (n / 8) ≤ (Symmetry.Orbit.profileWords n s T).card
+'Symmetry.Orbit.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.power_budget : ∀ {n : ℕ}, 2 ≤ n → ∀ (k : ℕ), Biased.budget (Symmetry.Orbit.powers n k) (n ^ (k + 1))
+'Symmetry.power_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.modulus_two : ∀ {n : ℕ}, 2 ≤ n → ∀ (k : ℕ), 2 ≤ n ^ (k + 1)
+'Symmetry.modulus_two' depends on axioms: [propext, Quot.sound]
+@Symmetry.phase_plain : ∀ {k F : ℕ} (a : Biased.Mode k F),
+  Symmetry.Plain k (Symmetry.remainder a - Symmetry.liftZ (Symmetry.nearest a))
+'Symmetry.phase_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.nearest_bound : ∀ {k F : ℕ} (a : Biased.Mode k F) (i : ℕ), |Symmetry.remainder a i| ≤ 1 / 2
+'Symmetry.nearest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.residual_eq : ∀ {k F : ℕ} (a : Biased.Mode k F) (n : ℕ),
+  Biased.residual (Symmetry.Orbit.powers n k) (Symmetry.rounds n k F) a = Symmetry.first n (Symmetry.remainder a)
+'Symmetry.residual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.log_cost : ∀ {t s k L Z n : ℕ},
+  Symmetry.Frame t s k L Z n → 4 * (↑k * Real.log ↑(n ^ (k + 1))) ≤ 2 ^ (100 * t)
+'Symmetry.log_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.square_bound : ∀ {t s k L Z n : ℕ} {u w : Symmetry.Seq ℝ},
+  Symmetry.Frame t s k L Z n →
+    Symmetry.Means n s k Z w →
+      ∑ i ∈ Finset.range n, Biased.variance (w i) * u i ^ 2 ≤ ↑k * Real.log ↑(n ^ (k + 1)) →
+        ∑ i ∈ Finset.range n, u i ^ 2 ≤ 2 ^ (100 * t)
+'Symmetry.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.tiny_square : ∀ {t : ℕ}, 0 < t → ∀ (w u : ℝ), |u| ≤ Symmetry.tiny t → Biased.variance w * u ^ 2 ≤ 1 / 32
+'Symmetry.tiny_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.tiny_cubic : ∀ {t s k L Z n : ℕ} {u w : Symmetry.Seq ℝ},
+  Symmetry.Setup t s k L Z n →
+    Symmetry.Means n s k Z w →
+      (∀ i < n, |u i| ≤ Symmetry.tiny t) →
+        ∑ i ∈ Finset.range n, u i ^ 2 ≤ 2 ^ (100 * t) →
+          ∑ i ∈ Finset.range n, Biased.variance (w i) * |w i| * |u i| ^ 3 ≤ 1 / 512
+'Symmetry.tiny_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.close_frequency : ∀ {t s k L Z n : ℕ} {w : Symmetry.Seq ℝ},
+  Symmetry.Frame t s k L Z n →
+    Symmetry.Means n s k Z w →
+      ∀ (a : Biased.Mode k (n ^ (k + 1))),
+        Biased.energy (Symmetry.first n w) (Symmetry.first n (Symmetry.remainder a)) ≤ ↑k * Real.log ↑(n ^ (k + 1)) →
+          Biased.Tested (Symmetry.first n w) (Symmetry.first n (Symmetry.remainder a))
+            (Symmetry.first n (Symmetry.nearest a))
+'Symmetry.close_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.test : ∀ {t s k L Z n : ℕ} {w : Symmetry.Seq ℝ},
+  Symmetry.Frame t s k L Z n →
+    Symmetry.Means n s k Z w →
+      Biased.Test (Symmetry.Orbit.powers n k) (Symmetry.first n w) (Symmetry.rounds n k (n ^ (k + 1)))
+'Symmetry.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.has_signs : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → Obstruction.Attainable n k
+'Symmetry.has_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.count_signs : ∀ {t s k L Z n : ℕ},
+  Symmetry.Frame t s k L Z n →
+    ∀ {S : Obstruction.Search.Choice},
+      S ∈ Obstruction.candidates → 2 ^ (n / 8) ≤ (Symmetry.Orbit.profileWords n s S).card
+'Symmetry.count_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.frame_failure : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → Symmetry.Failure n k
+'Symmetry.frame_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.frame_profiles : ∀ {t s k L Z n : ℕ}, Symmetry.Frame t s k L Z n → Symmetry.Four n s
+'Symmetry.frame_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.family : ∀ (t : ℕ),
+  0 < t →
+    8 ∣ t →
+      let s := 135488 * t;
+      let n := Symmetry.lengthAt t;
+      n % 2 = 0 ∧
+        n % 29 = 18 ∧
+          3 * 29 ^ (s + 1) ≤ 2 * n ∧ 3 * n < 5 * 29 ^ (s + 1) ∧ Symmetry.Failure n (28 * s + 4) ∧ Symmetry.Four n s
+'Symmetry.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.unbounded : ∀ (b : ℕ), ∃ n k, b < n ∧ b < k ∧ Symmetry.Failure n k ∧ ∃ s, k = 28 * s + 4 ∧ Symmetry.Four n s
+'Symmetry.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.counterexample : Symmetry.Failure (Symmetry.lengthAt 8) 30349316
+'Symmetry.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.order_succ_iff : ∀ {n k : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u (k + 1) ↔ Obstruction.Order n u k ∧ Obstruction.moment n u k = 0
+'Symmetry.order_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.exact_divisibility : ∀ {n k : ℕ} {u : Obstruction.Word},
+  Obstruction.Exact n u k ↔ Symmetry.Exactly (Obstruction.polynomial n u) k
+'Symmetry.exact_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.to_polynomial : ∀ {n : ℕ} {u : Obstruction.Word},
+  0 < n → Obstruction.Signs n u → Symmetry.Littlewood n (Obstruction.polynomial n u)
+'Symmetry.to_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.of_polynomial : ∀ {n : ℕ} {P : Polynomial ℤ},
+  Symmetry.Littlewood n P → Obstruction.Signs n P.coeff ∧ Obstruction.polynomial n P.coeff = P
+'Symmetry.of_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.polynomial_failure : ∀ {n k : ℕ},
+  0 < n →
+    Obstruction.Precisely n k →
+      (∀ (j : ℕ), Obstruction.Attainable n j → j ≤ k) →
+        (¬∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u k ∧ Obstruction.Reflected n k u) →
+          (∃ P, Symmetry.Littlewood n P ∧ Symmetry.Exactly P k) ∧
+            (∀ (P : Polynomial ℤ), Symmetry.Littlewood n P → ∀ (j : ℕ), Symmetry.AtLeast P j → j ≤ k) ∧
+              ¬∃ P, Symmetry.Littlewood n P ∧ Symmetry.AtLeast P k ∧ Symmetry.Mirror n k P
+'Symmetry.polynomial_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.encode_signs : ∀ (n : ℕ) (A : Finset ℕ), Obstruction.Signs n (Symmetry.encode A)
+'Symmetry.encode_signs' depends on axioms: [propext, Quot.sound]
+@Symmetry.equip_iff : ∀ {n t : ℕ} {A : Finset ℕ},
+  A ⊆ Finset.range n → (Symmetry.EqualPowers n A t ↔ Obstruction.moment n (Symmetry.encode A) t = 0)
+'Symmetry.equip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.positives_iff : ∀ {n t : ℕ} {u : Obstruction.Word},
+  Obstruction.Signs n u → (Symmetry.EqualPowers n (Symmetry.positives n u) t ↔ Obstruction.moment n u t = 0)
+'Symmetry.positives_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.partition_failure : ∀ {n k : ℕ},
+  Symmetry.Failure n k →
+    (∃ A, Symmetry.Equipowerful n k A ∧ ¬Symmetry.EqualPowers n A k) ∧
+      (∀ (j : ℕ) (A : Finset ℕ), Symmetry.Equipowerful n j A → j ≤ k) ∧
+        ¬∃ A, Symmetry.Equipowerful n k A ∧ Symmetry.SetMirror n k A
+'Symmetry.partition_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.Failure.polynomials : ∀ {n k : ℕ},
+  Symmetry.Failure n k →
+    (∃ P, Symmetry.Littlewood n P ∧ Symmetry.Exactly P k) ∧
+      (∀ (P : Polynomial ℤ), Symmetry.Littlewood n P → ∀ (j : ℕ), Symmetry.AtLeast P j → j ≤ k) ∧
+        ¬∃ P, Symmetry.Littlewood n P ∧ Symmetry.AtLeast P k ∧ Symmetry.Mirror n k P
+'Symmetry.Failure.polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.original_unbounded : ∀ (b : ℕ),
+  ∃ n k,
+    b < n ∧
+      b < k ∧
+        k % 2 = 0 ∧
+          (∃ P, Symmetry.Littlewood n P ∧ Symmetry.Exactly P k) ∧
+            (∀ (P : Polynomial ℤ), Symmetry.Littlewood n P → ∀ (j : ℕ), Symmetry.AtLeast P j → j ≤ k) ∧
+              (¬∃ P, Symmetry.Littlewood n P ∧ Symmetry.AtLeast P k ∧ Symmetry.Mirror n k P) ∧
+                (∃ A, Symmetry.Equipowerful n k A ∧ ¬Symmetry.EqualPowers n A k) ∧
+                  (∀ (j : ℕ) (A : Finset ℕ), Symmetry.Equipowerful n j A → j ≤ k) ∧
+                    ¬∃ A, Symmetry.Equipowerful n k A ∧ Symmetry.SetMirror n k A
+'Symmetry.original_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.disproof : ¬Symmetry.ExactConjecture ∧ ¬Symmetry.AtLeastConjecture ∧ ¬Symmetry.PartitionConjecture
+'Symmetry.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.FrequencyLower.round_step : ∀ {k t : ℕ},
+  0 < k → k < 2 ^ (28 * t) → ∃ d ≤ t, k < 2 ^ (28 * d) ∧ 2 ^ (28 * d) ≤ 2 ^ 28 * k
+'Symmetry.FrequencyLower.round_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.FrequencyLower.block_index : ∀ {X J : ℕ} (f : ℕ → ℕ),
+  (∀ (t : ℕ), 0 < t → 2 ^ t ≤ f t) →
+    (∀ (t : ℕ), f (t + 8) = f t * J) →
+      2 * f 8 ≤ X → ∃ t, 0 < t ∧ 8 ∣ t ∧ t ≤ Nat.log 2 X ∧ 2 * f t ≤ X ∧ X < 2 * f t * J
+'Symmetry.FrequencyLower.block_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.FrequencyLower.progression : ∀ (u A N : ℕ),
+  0 < A →
+    1000 * A < N →
+      3 * N < 2 * u →
+        2 * u ≤ 3 * N + 94 * A →
+          ∃ E, N < 300 * A * E.card ∧ ∀ n ∈ E, (∃ i, n = u + 29 * A * i) ∧ 3 * N < 2 * n ∧ 3 * n < 5 * N
+'Symmetry.FrequencyLower.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.FrequencyLower.valid : ∀ {k t Z A N d n s L : ℕ},
+  Symmetry.Base L →
+    0 < t →
+      8 ∣ t →
+        s = 135488 * t →
+          k = 28 * s + 4 →
+            Z = Symmetry.enlarge L →
+              A = Symmetry.spacing d Z →
+                N = Symmetry.mass s →
+                  k < 2 ^ (28 * d) →
+                    1000 * A < N →
+                      (∃ i, n = Symmetry.selectN A N + 29 * A * i) →
+                        3 * N < 2 * n → 3 * n < 5 * N → Symmetry.Frame t s k L Z n
+'Symmetry.FrequencyLower.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Symmetry.FrequencyLower.block : ∀ {k t Z N : ℕ},
+  0 < t →
+    8 ∣ t →
+      ∀ {s L : ℕ},
+        Symmetry.Base L →
+          s = 135488 * t →
+            k = 28 * s + 4 →
+              Z = Symmetry.enlarge L →
+                N = Symmetry.mass s →
+                  ∃ E, N ≤ Symmetry.FrequencyLower.cost Z * t * E.card ∧ ∀ n ∈ E, n ≤ 2 * N ∧ Symmetry.Frame t s k L Z n
+'Symmetry.FrequencyLower.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.FrequencyLower.jump_size : ∀ (d : ℕ),
+  d = 135488 * 8 → ∀ (t : ℕ), Symmetry.FrequencyLower.scale (t + 8) = Symmetry.FrequencyLower.scale t * 29 ^ d
+'Symmetry.FrequencyLower.jump_size' depends on axioms: [propext, Quot.sound]
+Symmetry.FrequencyLower.low_scale : ∀ (t : ℕ), 0 < t → 2 ^ t ≤ Symmetry.FrequencyLower.scale t
+'Symmetry.FrequencyLower.low_scale' depends on axioms: [propext, Quot.sound]
+@Symmetry.FrequencyLower.final_size : ∀ {t N J X C m : ℕ},
+  X < 2 * N * J → N ≤ C * t * m → t ≤ Nat.log 2 X → X ≤ 2 * J * C * Nat.log 2 X * m
+'Symmetry.FrequencyLower.final_size' depends on axioms: [propext]
+Symmetry.FrequencyLower.many_frames : ∃ C X₀,
+  0 < C ∧ ∀ X ≥ X₀, ∃ E, X ≤ C * Nat.log 2 X * E.card ∧ ∀ n ∈ E, n ≤ X ∧ ∃ t s k L Z, Symmetry.Frame t s k L Z n
+'Symmetry.FrequencyLower.many_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+Symmetry.FrequencyLower.frequent_failures : ∃ C X₀,
+  0 < C ∧
+    ∀ X ≥ X₀,
+      ∃ E, X ≤ C * Nat.log 2 X * E.card ∧ ∀ n ∈ E, n ≤ X ∧ ∃ s, Symmetry.Failure n (28 * s + 4) ∧ Symmetry.Four n s
+'Symmetry.FrequencyLower.frequent_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 82 named axiom checks 490
+Project proof includes 980 theorem declarations in 82 modules.
+Ignored 430 nonlogical compiler entries. All logical roots 1245.
+Checked Symmetry.disproof with 22750 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.original_unbounded, Symmetry.unbounded, Symmetry.frame_failure, Symmetry.family_frame, Symmetry.Failure.polynomials, Symmetry.partition_failure, Symmetry.exact_divisibility, Symmetry.to_polynomial, Symmetry.of_polynomial, Symmetry.positives_iff, Symmetry.equip_iff, Symmetry.has_signs, Biased.support, Obstruction.maximum]
+  Excluded [Symmetry.Explicit.obstruction_at_n, Symmetry.Explicit.means_at_n]
+Checked Symmetry.original_unbounded with 22746 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.Failure.polynomials, Symmetry.partition_failure, Symmetry.frame_failure, Symmetry.family_frame, Obstruction.maximum]
+  Excluded [Symmetry.Explicit.layout]
+Checked Symmetry.counterexample with 22529 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.family_frame, Symmetry.frame_failure, Symmetry.has_signs, Biased.support, Symmetry.test]
+  Excluded [Symmetry.Explicit.layout, Symmetry.count_signs]
+Checked Symmetry.family with 22700 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.family_frame, Symmetry.frame_failure, Symmetry.frame_profiles, Symmetry.count_signs, Symmetry.has_signs, Symmetry.Orbit.all_profiles, Symmetry.Orbit.equal_groups, Symmetry.Orbit.many, Biased.support]
+  Excluded [Symmetry.Explicit.parameters]
+Checked Symmetry.family_frame with 4226 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.chosen_frame, Symmetry.basic_spec, Symmetry.Base.residue, Symmetry.Base.all_steps, Symmetry.mod29, Symmetry.select_setup, Symmetry.select_bounds, Symmetry.select_mod, Symmetry.mass_margin, Symmetry.base29]
+  Excluded [Symmetry.has_signs]
+Checked Symmetry.frame_failure with 22454 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.has_signs, Obstruction.maximum, Obstruction.no_reflection, Obstruction.upper, Obstruction.asymmetric, Obstruction.Search.computed]
+  Excluded [Symmetry.Explicit.obstruction_at_n, Symmetry.Orbit.many]
+Checked Symmetry.frame_profiles with 22615 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.has_signs, Symmetry.Orbit.many, Symmetry.Orbit.all_profiles, Symmetry.Orbit.equal_groups, Symmetry.Orbit.transport, Obstruction.read_unique, Obstruction.candidates_card]
+  Excluded [Symmetry.Explicit.means_at_n]
+Checked Symmetry.has_signs with 21857 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.Frame.means, Biased.support, Biased.strengthened, Biased.inversion_real, Biased.pointwise, Biased.good, Biased.tail, Symmetry.Orbit.zero_iff, Symmetry.test]
+  Excluded [Obstruction.maximum, Symmetry.Orbit.many, Symmetry.Explicit.means_at_n]
+Checked Symmetry.count_signs with 22576 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.Orbit.many, Symmetry.Orbit.per_profile, Symmetry.Orbit.group_le, Symmetry.Orbit.bound_count, Biased.finite_fourier, Symmetry.test]
+  Excluded [Symmetry.has_signs]
+Checked Symmetry.test with 18899 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.close_frequency, Symmetry.power_budget, Symmetry.residual_eq, Symmetry.nearest_bound, Symmetry.even_phase, Symmetry.tiny_square, Symmetry.tiny_cubic, Symmetry.square_bound, Symmetry.Frame.integer]
+  Excluded [Biased.support, Symmetry.has_signs]
+Checked Symmetry.even_phase with 13787 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.mode, Symmetry.Matched.pair, Symmetry.Matched.parity, Symmetry.Matched.on_cycle]
+  Excluded [Symmetry.box_means, Symmetry.odd_lift]
+Checked Symmetry.mode with 13756 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.exact_sup, Symmetry.make_global, Symmetry.mode_global, Symmetry.extend_recursion, Symmetry.collapse, Symmetry.block_null]
+  Excluded [Symmetry.box_means, Symmetry.odd_lift]
+Checked Symmetry.exact_sup with 12534 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.uniform_small, Symmetry.stride_good, Symmetry.stride_sq, Symmetry.sample_integral, Symmetry.sample_reverse, Symmetry.sample_forward, Symmetry.vand_det, Symmetry.vand_budget, Symmetry.factorial_two]
+  Excluded [Symmetry.collapse]
+Checked Symmetry.mode_global with 13538 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.degree_cut, Symmetry.power_multiple, Symmetry.difference29, Symmetry.force_period, Symmetry.lower_divisibility, Symmetry.complement_pow, Symmetry.vand_period]
+  Excluded [Symmetry.Explicit.period]
+Checked Symmetry.collapse with 10342 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.E_multiple, Symmetry.force_period, Symmetry.split_mode]
+  Excluded [Symmetry.box_means]
+Checked Symmetry.Frame.integer with 9223 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.odd_lift, Symmetry.Matched.bounded, Symmetry.lift_step, Symmetry.profile_order, Symmetry.adjusted_order, Symmetry.bit_coprime, Symmetry.dyadic_order, Symmetry.bit_correct, Symmetry.ramification]
+  Excluded [Symmetry.Frame.means]
+Checked Symmetry.Frame.means with 8336 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.box_means, Symmetry.Box.step_kills, Symmetry.Box.cycle, Symmetry.Box.make]
+  Excluded [Symmetry.Frame.integer]
+Checked Symmetry.Explicit.obstruction_at_n with 9666 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.Explicit.layout, Obstruction.upper, Obstruction.at_bound, Obstruction.no_reflection]
+  Excluded [Symmetry.has_signs, Biased.support, Symmetry.family_frame]
+Checked Symmetry.Explicit.means_at_n with 8863 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.Explicit.layout, Obstruction.admissible, Symmetry.box_means]
+  Excluded [Symmetry.has_signs, Biased.support]
+Checked Symmetry.Explicit.first_length with 1415 dependencies including [propext, Quot.sound].
+  Required [Symmetry.Explicit.n, Symmetry.Explicit.A]
+  Excluded [Symmetry.Explicit.period_spec, Symmetry.has_signs]
+Checked Symmetry.FrequencyLower.frequent_failures with 22731 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Symmetry.FrequencyLower.many_frames, Symmetry.FrequencyLower.round_step, Symmetry.FrequencyLower.block_index, Symmetry.FrequencyLower.progression, Symmetry.FrequencyLower.valid, Symmetry.frame_failure, Symmetry.frame_profiles, Symmetry.has_signs]
+  Excluded [Symmetry.Explicit.layout, Symmetry.original_unbounded]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 23141 declarations including transitive dependencies.
+Replayed 8461 entries in 250 batches.
+Replayed 14144 entries in 500 batches.
+Replayed 19413 entries in 750 batches.
+Kernel accepted 23138 entries in 959 batches. Verified 23141 types.
+Rehashed all verification inputs. Verification passed.
+Temporary environment released.

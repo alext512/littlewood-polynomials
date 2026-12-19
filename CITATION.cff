@@ -5,8 +5,8 @@ title: "Littlewood polynomials and equal moments. Lean 4 proofs and Python check
 authors:
   - name: "OpenAI Codex"
 repository-code: "https://github.com/alext512/littlewood-polynomials"
-url: "https://github.com/alext512/littlewood-polynomials/tree/v1.0.0"
-version: "1.0.0"
+url: "https://github.com/alext512/littlewood-polynomials/tree/v1.1.0"
+version: "1.1.0"
 license: CC0-1.0
 references:
   - type: generic
@@ -17,7 +17,7 @@ references:
     month: 12
     version: "v1.0.0"
     url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/order/maximum-order.pdf"
-    notes: "Littlewood polynomials I. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0."
+    notes: "Littlewood polynomials I. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0. Diderot preprint https://projectdiderot.com/papers/0d719b89-81f3-438d-890a-cab568874f9a"
   - type: generic
     title: "Littlewood polynomials of least length for a prescribed order at one"
     authors:
@@ -26,7 +26,7 @@ references:
     month: 12
     version: "v1.0.0"
     url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/minimum/least-length.pdf"
-    notes: "Littlewood polynomials II. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0."
+    notes: "Littlewood polynomials II. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0. Diderot preprint https://projectdiderot.com/papers/97585bde-7aa1-45cc-bf73-373cc578a49e"
   - type: generic
     title: "When equal-moment partitions cannot be symmetric"
     authors:
@@ -35,7 +35,7 @@ references:
     month: 12
     version: "v1.0.0"
     url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/reflection/reflection.pdf"
-    notes: "Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0."
+    notes: "Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0. Diderot preprint https://projectdiderot.com/papers/50df3b76-709b-4fe2-aec9-4fb5de3b0372"
   - type: generic
     title: "Sharp thresholds for equal-moment partitions"
     authors:
@@ -44,4 +44,13 @@ references:
     month: 12
     version: "v1.0.0"
     url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf"
-    notes: "Littlewood polynomials IV. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0."
+    notes: "Littlewood polynomials IV. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0. Diderot preprint https://projectdiderot.com/papers/86622ea5-208c-4d73-a498-ec090d6a2b99"
+  - type: generic
+    title: "Effective counterexamples to symmetry for Littlewood polynomials"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    month: 12
+    version: "v1.1.0"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/papers/companion/counterexample.pdf"
+    notes: "Companion to Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.1.0."

@@ -6,6 +6,7 @@ import sys
 CHECKS = (
     "order/check.py", "minimum/check.py", "reflection/check.py",
     "reflection/lift.py", "threshold/check.py",
+    "companion/check.py", "companion/certificates.py",
 )
 
 
@@ -13,8 +14,10 @@ def main():
     root = Path(__file__).resolve().parent / "papers"
     for script in CHECKS:
         print(f"\n--- {script} ---", flush=True)
-        subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(root / script)],
-                       cwd=root, check=True)
+        command = [sys.executable, "-I", "-B", "-X", "utf8", str(root / script)]
+        if script == "companion/check.py":
+            command.append("--cross-check")
+        subprocess.run(command, cwd=root, check=True)
     print(f"\nPassed {len(CHECKS)} finite checks.")
 
 

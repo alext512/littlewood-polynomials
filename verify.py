@@ -18,12 +18,14 @@ PROJECTS = {
     "ForcedLength": (17, 123, 10, 16162),
     "SymmetryObstruction": (21, 123, 10, 11450),
     "ProfileMinima": (24, 196, 12, 7587),
+    "SymmetryFailure": (82, 490, 21, 23141),
 }
 PAPERS = {
     "order": ("maximum-order", "orders"),
     "minimum": ("least-length", "graph"),
     "reflection": ("reflection", "pairs"),
     "threshold": ("thresholds", "costs"),
+    "companion": ("counterexample", None),
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -58,14 +60,52 @@ def coverage(inventory):
     needed = {".gitattributes", ".gitignore", "README.md", "GUIDE.md",
               "LICENSE", "CITATION.bib", "CITATION.cff",
               "REPRODUCE.md", "lean/README.md", "verify.py", "typeset.py",
-              "check.py", "examples.txt", "papers/reflection/lift.py"}
+              "check.py", "examples.txt", "papers/reflection/lift.py",
+              "CHANGES.md", "papers/companion/certificates.py"}
     for key, (title, drawing) in PAPERS.items():
         prefix = f"papers/{key}/"
-        needed.update(prefix + p for p in (drawing + ".svg", "check.py"))
+        needed.add(prefix + "check.py")
+        if drawing:
+            needed.add(prefix + drawing + ".svg")
         needed.update(prefix + title + ext for ext in (".pdf", ".md", ".tex"))
     needed.update(f"lean/{name}/SHA256SUMS" for name in PROJECTS)
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
+
+
+def companion(inventory):
+    # This project includes the old obstruction as actual Lean sources.
+    old = "lean/SymmetryObstruction/Obstruction/"
+    new = "lean/SymmetryFailure/Obstruction/"
+    source = {p[len(old):]: h for p, h in inventory.items()
+              if p.startswith(old) and p.endswith(".lean") and p != old + "Audit.lean"}
+    included = {p[len(new):]: h for p, h in inventory.items()
+                if p.startswith(new) and p.endswith(".lean")}
+    require(len(source) == 20 and source == included, "shared obstruction sources")
+    report = (ROOT / "lean/SymmetryFailure/logs/check.log").read_text("utf-8")
+    guide = (ROOT / "lean/README.md").read_text("utf-8")
+    stamp = "f627cdbdba50e12cde75adc39d228ce965f8943919ae75287ba7013040f9320f"
+    require(stamp in report and stamp in guide and "length bits 5265591" in report,
+            "first family length")
+    print("All 20 obstruction sources and the first family length fingerprint agree")
+
+
+def names_in_list(raw):
+    return [s.strip().removeprefix("`") for s in raw.split(",") if s.strip()]
+
+
+def boundaries(folder, name, log, checks):
+    # Compare both sides of each request against the recorded traversal.
+    src = (folder / "Replay.lean").read_text("utf-8")
+    tests = re.findall(r"^  boundary env `(\S+)\s*\[([^\]]*)\]\s*\[([^\]]*)\]", src, re.M)
+    rows = re.findall(r"^Checked (\S+) with \d+ dependencies including \[(.*)\]\.\n"
+                      r"  Required \[(.*)\]\n  Excluded \[(.*)\]$", log, re.M)
+    require(len(tests) == len(rows) == checks, f"{name} dependency records")
+    for (target, yes, no), (actual, axioms, required, excluded) in zip(tests, rows):
+        require(target == actual and set(names_in_list(axioms)) <= AXIOMS
+                and names_in_list(yes) == names_in_list(required)
+                and names_in_list(no) == names_in_list(excluded),
+                f"{name} dependency record for {target}")
 
 
 def evidence(name, counts, inventory):
@@ -86,6 +126,9 @@ def evidence(name, counts, inventory):
     proof = [p for p in inputs if p.endswith(".lean") and "/" in p]
     audit = [p for p in proof if p.endswith("/Audit.lean")]
     require(len(proof) == modules and len(audit) == 1, f"{name} module inventory")
+    built = re.findall(r"^Building (\S+)$", log, re.M)
+    require(len(built) == modules and {p + ".lean" for p in built} == set(proof),
+            f"{name} built modules")
     requested = re.findall(r"^#print axioms (\S+)$",
                            (folder / audit[0]).read_text("utf-8"), re.M)
     printed = re.findall(r"^'([^']+)' (?:depends on axioms:|does not depend on any axioms)",
@@ -97,10 +140,26 @@ def evidence(name, counts, inventory):
     clear = re.findall(r"'([^']+)' does not depend on any axioms", log)
     names = {decl for decl, _ in reports} | set(clear)
     require(len(names) == profiles == len(reports) + len(clear), name)
+    if name == "SymmetryFailure":
+        endpoints = {
+            "disproof", "original_unbounded", "counterexample", "family", "unbounded",
+            "FrequencyLower.frequent_failures", "frame_failure", "frame_profiles",
+            "has_signs", "count_signs", "test", "box_means", "even_phase", "mode",
+            "Orbit.all_profiles", "Orbit.many", "Orbit.equal_groups",
+            "Explicit.period_spec", "Explicit.parameters", "Explicit.first_length",
+            "Explicit.products", "Explicit.margins", "Explicit.obstruction_at_n",
+            "Explicit.means_at_n",
+        }
+        require({"Symmetry." + decl for decl in endpoints} <= names, "companion targets")
     for decl, axioms in reports:
         require(set(axioms.split(", ")) <= AXIOMS, f"{name} {decl}")
     deps = re.findall(r"^Checked (\S+) with \d+ dependencies including ", log, re.M)
     require(len(deps) == checks == len(set(deps)) and set(deps) <= names, f"{name} dependencies")
+    boundaries(folder, name, log, checks)
+    require(f"Rechecking {types} declarations including transitive dependencies." in log.splitlines(),
+            f"{name} replay inputs")
+    require(set(re.findall(r"^Axiom (\S+) agrees with the pinned Init\.$", log, re.M))
+            == AXIOMS, f"{name} replay axioms")
     print(f"{name} saved log: {profiles} axiom checks, {checks} dependency checks, "
           f"{types} types")
 
@@ -161,12 +220,13 @@ def main():
     print(f"SHA-256: {len(inventory)} indexed files")
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
+    companion(inventory)
     if not args.files_only:
         example()
         ninths()
         run(ROOT, "typeset.py")
         run(ROOT, "check.py", "examples.txt")
-        print("Five paper checks agree with examples.txt")
+        print("Seven paper checks agree with examples.txt")
         for name in PROJECTS:
             run(ROOT / "lean" / name, "check.py", "logs/check.log")
             print(f"{name}: independent examples agree with logs/check.log")

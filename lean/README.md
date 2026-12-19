@@ -2,7 +2,7 @@
 
 [Back to the papers](../README.md) · [Reproduction guide](../REPRODUCE.md)
 
-The companions prove particular statements used in the papers. Each directory has its own source inventory, pinned toolchain, build instructions, saved transcripts and independent examples. The main asymptotic results remain mathematical proofs in the papers.
+The companions prove particular statements used in the papers. Each directory has its own source inventory, pinned toolchain, build instructions, saved transcripts and independent examples. The new project for the [companion to Paper III](#iii-companion-a-formal-disproof) proves a family of counterexamples end to end and the lower bound on the number of lengths. It also checks parts of a smaller numerical example.
 
 ## Reading the evidence
 
@@ -45,6 +45,27 @@ For an even length congruent to 11 or 18 modulo 29, suppose each class size lies
 Two lengths from internal review illustrate the dependence on existence. With $s=2$ and $\delta=1/10$, the lengths $31\cdot1024=31744$ and $83\cdot512=42496$ have respective remainders $18$ and $11$ modulo 29. Both satisfy the finite margin and size conditions and allow all four profiles in the computation modulo 29. Neither can have order 60. Indeed $3\nmid n$ and $n^2<3^{60}$, violating the necessary norm bound at three. The lengths lack the extra divisor in (2). Theorem 1 of paper III requires that divisor and sufficiently large $s$.
 
 The recorded build checks 21 project modules, 123 named axiom profiles, 10 dependency lists and 11,450 types under replay.
+
+## III companion. A formal disproof
+
+[Proof guide](SymmetryFailure/README.md) · [Build](SymmetryFailure/REBUILD.md) · [Conjectures](SymmetryFailure/Symmetry/Original.lean) · [Transcript](SymmetryFailure/logs/verify.log)
+
+The [companion](../papers/companion/counterexample.pdf) presents two different constructions. The Lean project is self-contained relative to its pinned toolchain and libraries. It includes the 20 obstruction modules from Paper III unchanged, a finite Fourier argument and the proof connecting them. Its family proof has no hypothesis asserting the existence of a sign word.
+
+### From moment equations to actual words
+
+1. [The test](SymmetryFailure/Symmetry/Test.lean) uses independent biased signs. The bounds for every frequency give a positive probability of vanishing of the first $k$ moments at the chosen lengths. The result is a word with all $k$ moments zero over the integers.
+2. [The conclusion](SymmetryFailure/Symmetry/Conclusion.lean) combines existence with the obstruction. For each positive multiple $t$ of eight, set $s=135488t$ and $k=28s+4$. The even length [lengthAt](SymmetryFailure/Symmetry/Lengths.lean) is given by the formula in §13. The theorem `Symmetry.family` gives the attained maximum under both conventions and excludes every reflected witness of order at least $k$. The four possible profiles occur equally often, each for at least $2^{\lfloor n/8\rfloor}$ labelled sign words. Opposite and reversed words are counted individually.
+3. `Symmetry.counterexample` fixes $t=8$ and $k=30349316$. The length and the order in `Symmetry.original_unbounded` can simultaneously exceed any prescribed bound. The [polynomial](SymmetryFailure/Symmetry/Polynomial.lean) test uses integer divisibility by $(X-1)^k$ and degree $n-1$. The [partition](SymmetryFailure/Symmetry/Partition.lean) compares powers on complementary subsets of $\{0,\ldots,n-1\}$. In `Symmetry.disproof` even an exact witness need not have a reflected counterpart of order at least $k$.
+4. [Counting lengths](SymmetryFailure/Symmetry/Density.lean) uses a smaller power of two in the spacing. The theorem `Symmetry.FrequencyLower.frequent_failures` supplies positive $C$ and a threshold such that for every integer $X$ above the threshold there is a finite set $E$ of lengths through $X$ with $X\le C\lfloor\log_2 X\rfloor\,|E|$. Every member has the failure and the four profile counts. This proves the lower estimate in Paper III's Theorem 2. The strict constants of (30) are in the written argument. The matching upper estimate, the claim about a fixed sequence of doublings and the full realization theorem of Paper III lie outside this formalization.
+
+For $t=8$, the length itself has 5,265,591 binary digits. The [arithmetic check](SymmetryFailure/check.py) computes it. The SHA-256 of its unsigned shortest big-endian byte string is `f627cdbdba50e12cde75adc39d228ce965f8943919ae75287ba7013040f9320f`. This identifies the integer $n$. The formal proof certifies existence without listing the $n$ individual signs.
+
+### At the 87-digit length
+
+[Explicit](SymmetryFailure/Symmetry/Explicit.lean) checks the period, numerical parameters, least-multiple rule, exponent totals, degrees and inequalities on the displayed norm values. The theorem `Symmetry.Explicit.obstruction_at_n` rules out larger orders and symmetric words at 1,628. Any word at this bound must have one of four profiles. The theorem `Symmetry.Explicit.means_at_n` constructs bounded real means for each profile, using [29 shifts per round](SymmetryFailure/Symmetry/Box.lean) in steps of $L$.
+
+The proof of sign existence at this particular integer is in §§3–12 of the companion, including the two [exact norm calculations](../papers/companion/check.py). Those computations and the actual attainment at order 1,628 are outside the Lean claims.
 
 ## IV. Eventual threshold
 

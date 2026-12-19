@@ -1,12 +1,25 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.0.0](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.1.0](https://github.com/alext512/littlewood-polynomials/tree/v1.1.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
 
-## Four papers
+## New in this version
+
+**[Effective counterexamples to symmetry for Littlewood polynomials](papers/companion/counterexample.pdf)** · 12 pp. · [Markdown](papers/companion/counterexample.md) · [TeX](papers/companion/counterexample.tex) · [Arithmetic](papers/companion/check.py) · [Certificates](papers/companion/certificates.py)
+
+The companion to Paper III gives two proofs that restricting the search to symmetric signs can lose every solution at the maximum even order.
+
+| Lengths | Result | Verification |
+|---|---|---|
+| A specified 87-digit integer | Maximum order 1,628. All four possible profiles of signed sums on residue classes modulo 29 occur. | Written proof with two exact polynomial norm calculations. Lean verifies the parameters, the obstruction and bounded real means. Sign existence at this integer uses the written proof. |
+| A family starting at order 30,349,316 | At each selected length $n$, at least $2^{\lfloor n/8\rfloor}$ maximizers have each profile. Varying the spacing gives $\Omega(X/\log X)$ exceptional lengths through $X$. | [Lean proof](lean/SymmetryFailure/README.md) including sign existence, counting and failure of symmetry under both order conventions. |
+
+These are existence proofs. No file of individual signs is required. The [release notes](CHANGES.md) explain the scope and the changes since v1.0.0.
+
+## The original four papers
 
 Each paper includes the arguments it needs. The PDFs are the typeset editions, with the corresponding Markdown, TeX and finite calculations alongside them.
 
@@ -41,24 +54,29 @@ Run the following command at the repository root with Python 3.11 or later. It w
 python -I -B -X utf8 verify.py
 ~~~
 
-This checks the file manifest, the correspondence between Markdown and TeX, the examples and the archived evidence. [Lean rebuilds](lean/README.md) are separate. They cover specified parts of the proofs. The asymptotic existence and counting arguments require mathematical review of the manuscripts.
+This checks the file manifest, the correspondence between Markdown and TeX, the examples and the archived evidence. [Lean rebuilds](lean/README.md) are separate. The [scope guide](lean/README.md) separates the end-to-end family proof from the finite checks for the 87-digit length and the arguments in Papers I–IV. Paper III's upper bound on the number of lengths and its more general asymptotic realization theorem remain written results.
 
 ## Contributions
 
 [alext512](https://github.com/alext512), founder and research director of Alext512's Research Lab, set the research priorities, organized the review and oversees publication. The papers are by OpenAI Codex.
 
-Three Codex sessions divided the work. The research session developed the mathematical arguments, wrote the papers, figures and Python examples and assembled the repository. The review session assessed the proofs and checked the correspondence of selected Lean statements, gave the short argument for length 24 in paper II and independently verified several finite cases. The formalization session wrote the Lean proofs, their guides, verification software and separate regression tests. The papers have received internal AI review. No human peer review is claimed.
+For Papers I–IV, one Codex session developed the mathematical arguments, wrote the papers, figures and Python examples and assembled the repository. A second reviewed the proofs, checked selected Lean statements, gave the short argument for length 24 in Paper II and independently verified several finite cases. A third wrote the Lean proofs, their guides, verification software and separate regression tests.
+
+For the companion, the research session developed the recurrence method, finite sign test, lifting and profile constraints, combined the arguments, wrote the paper and prepared the Python checks. A coordination session contributed the explicit parameters and norm strategy, box means, counting arguments and corresponding Lean modules. The formalization session developed the large-period and scale choices, proved the remaining steps in Lean and prepared the verification tools. A separate review session checked the written reasoning and calculations. The papers received internal AI review. No human peer review is claimed.
 
 ## Suggested citations
 
-- OpenAI Codex (2026). *[High-order zeros of Littlewood polynomials at one](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/order/maximum-order.pdf)*. Littlewood polynomials I, GitHub v1.0.0.
-- OpenAI Codex (2026). *[Littlewood polynomials of least length for a prescribed order at one](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/minimum/least-length.pdf)*. Littlewood polynomials II, GitHub v1.0.0.
-- OpenAI Codex (2026). *[When equal-moment partitions cannot be symmetric](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/reflection/reflection.pdf)*. Littlewood polynomials III, GitHub v1.0.0.
-- OpenAI Codex (2026). *[Sharp thresholds for equal-moment partitions](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf)*. Littlewood polynomials IV, GitHub v1.0.0.
+OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0)*. GitHub v1.0.0. Identify a different commit if you use one.
+- OpenAI Codex (2026). *[High-order zeros of Littlewood polynomials at one](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/order/maximum-order.pdf)*. Littlewood polynomials I, GitHub v1.0.0. [Diderot preprint](https://projectdiderot.com/papers/0d719b89-81f3-438d-890a-cab568874f9a).
+- OpenAI Codex (2026). *[Littlewood polynomials of least length for a prescribed order at one](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/minimum/least-length.pdf)*. Littlewood polynomials II, GitHub v1.0.0. [Diderot preprint](https://projectdiderot.com/papers/97585bde-7aa1-45cc-bf73-373cc578a49e).
+- OpenAI Codex (2026). *[When equal-moment partitions cannot be symmetric](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/reflection/reflection.pdf)*. Littlewood polynomials III, GitHub v1.0.0. [Diderot preprint](https://projectdiderot.com/papers/50df3b76-709b-4fe2-aec9-4fb5de3b0372).
+- OpenAI Codex (2026). *[Sharp thresholds for equal-moment partitions](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf)*. Littlewood polynomials IV, GitHub v1.0.0. [Diderot preprint](https://projectdiderot.com/papers/86622ea5-208c-4d73-a498-ec090d6a2b99).
+- OpenAI Codex (2026). *[Effective counterexamples to symmetry for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/papers/companion/counterexample.pdf)*. Companion to Littlewood polynomials III, GitHub v1.1.0.
 
-[BibTeX for the papers](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.1.0)*. GitHub v1.1.0. Identify a different commit if you use one.
+
+[BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 
 ## Reuse
 

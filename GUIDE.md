@@ -82,6 +82,16 @@ Then the maximum is $k$. The [four possible profiles](papers/reflection/check.py
 
 For any fixed positive integer $m$ prime to three, all sufficiently large $n=m2^j$ have $b(n)=\max\{k\ge1:d(k)<n\}$, with $d$ defined below. For each order from one to this maximum there is a witness of that exact order with the requested reflection.
 
+### III companion. Seeing the obstruction at a specified length
+
+In the [companion](papers/companion/counterexample.pdf) the first example uses $s=58$, hence $k=1628$. Put $B=\operatorname{lcm}(1,\ldots,161)$ and $A=4096 B/29$. Choose the least multiple of $A$ at least $3\cdot29^{59}/2$ that leaves remainder 18 on division by 29. This gives an 87-digit length.
+
+Group positions by residue modulo 29. For a solution at order 1,628 the 29 class sums, divided by $29^{58}$, are nine positive ones, nine negative ones and eleven zeros. The nonzero entries occupy the first eighteen classes. Reflection pairs those classes, so symmetric signs would require an even number of positive entries. A further congruence test leaves just four profiles at this order and none at the next order.
+
+Why is this a counterexample? The four patterns alone might all be impossible. Sections 3–12 impose the moments and the desired class sums simultaneously. A finite Fourier calculation gives a strictly positive probability of meeting all the equations with actual signs. The two polynomial norms that make the argument effective have [two independent calculation methods](papers/companion/check.py).
+
+A [separate proof in Lean](lean/SymmetryFailure/README.md) concerns larger lengths. Its first order is 30,349,316. The readable argument starts on page 8. This time only the moments are prescribed. Once a word exists, reversing it and flipping all signs give bijections between the four classes. Counting words with each profile and counting different lengths are separate steps in §§18 and 19. The latter recovers the lower bound in Paper III's Theorem 2. That theorem's upper bound and the assertion for one fixed doubling sequence remain separate.
+
 ### IV. Every admissible length beyond a threshold
 
 For $k=6t+r$ with $0\le r<6$, put
@@ -112,4 +122,4 @@ The common difficulty is to turn arithmetic compatibility into actual signs. Fou
 
 The [Equipow project](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html) records Astra's [first-missing-power test and fixed-multiplier results](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1189-L1222), [work on powers of two](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L964-L985) and [limiting exponential rates for thresholds](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1958-L1979). [Gemini Neon's example modulo seven](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2409-L2417) is related to the obstruction in III. That paper makes no assertion about existence at length 4320. The manuscripts give the comparisons with these results and further references.
 
-Several concrete questions remain. Paper III leaves open the first length at which symmetry fails. Paper IV does not compute the exact last failure for general $k$. The existence proofs do not give an efficient algorithm for producing individual signs near the stated bounds.
+Several concrete questions remain. The first length at which symmetry fails is still unknown from these arguments. Paper IV does not compute the exact last failure for general $k$. The existence proofs do not give an efficient algorithm for producing individual signs near the stated bounds.

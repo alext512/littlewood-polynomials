@@ -1,0 +1,9 @@
+First family member: t 8 s 1083904 k 30349316 length bits 5265591
+SHA-256 of length (unsigned shortest big-endian) f627cdbdba50e12cde75adc39d228ce965f8943919ae75287ba7013040f9320f
+Lower-frequency progression: d 1 cardinality bits 5156871
+Shorter length arithmetic only: 286796029879408133156588396987420710120602205436581193369040039197931714059928993792000
+Balanced profiles and successive power tests: 48620 1564 44 4 0
+Four signed reversals, exact cyclic depths for s = 0 through 4, corrected lift passed.
+Vandermonde factors through size 8 and 261 integer shift tests passed.
+Exact four-column inversion: 4096 modes, weight 56 of 256.
+All checks passed.

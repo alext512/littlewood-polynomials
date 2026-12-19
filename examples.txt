@@ -39,4 +39,23 @@ alternating central absolute sum (6, 0, 6)
 r = 4 regular (3, 0, 3)
 r = 5 regular (6, 3, 3)
 
-Passed 5 finite checks.
+--- companion/check.py ---
+B 117671955487901874837890815641362681946988303003141220897970719568000
+n 286796029879408133156588396987420710120602205436581193369040039197931714059928993792000
+Positive sets at order 1628
+0 1 2 3 6 8 13 14 15
+0 1 5 6 7 8 10 12 13
+2 3 4 9 11 14 15 16 17
+4 5 7 9 10 11 12 16 17
+Counts 48620 1564 44 4 0
+V order 406 degree 4060 norm 8448006867730136622612
+R order 1628 degree 90645 norm 48177775801782125908080184
+Passed with direct multiplication.
+
+--- companion/certificates.py ---
+Cyclic lifts at order 1628: four exact products and parity adjustments
+Profile bijections and the four zero Taylor coefficients in §17
+Family: period bit lengths 3784 108683
+First family member: order 30349316 length mod 29 18
+
+Passed 7 finite checks.
