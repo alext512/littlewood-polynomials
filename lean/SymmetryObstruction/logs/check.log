@@ -1,0 +1,5 @@
+Centered half-table prefix counts [48620, 1564, 44, 4, 0]
+Positive indices surviving columns 0 through 3 [(0, 1, 2, 3, 6, 8, 13, 14, 15), (0, 1, 5, 6, 7, 8, 10, 12, 13), (2, 3, 4, 9, 11, 14, 15, 16, 17), (4, 5, 7, 9, 10, 11, 12, 16, 17)]
+Translated residue vectors with literal class-sum lifts 16
+Checks on signs and higher integer multiples 6730 220
+All checks passed.

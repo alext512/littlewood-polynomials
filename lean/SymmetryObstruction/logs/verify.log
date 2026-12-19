@@ -1,0 +1,646 @@
+Checked verification inventory d0caa26212259147bfce381258025afb302bae0fc80e37fef32b1095934f33d3
+Verified original archive digests and revision tags 11
+Verified original Mathlib cache files 1224 049be40257b8d1ad65a9546bc292534e0fdb6780a44dd8918e97bbae33414174
+Extracted lean.zip 4614
+Extracted leantar.zip 1
+Extracted mathlib.zip 6816
+Extracted plausible.zip 18
+Extracted LeanSearchClient.zip 16
+Extracted importGraph.zip 33
+Extracted proofwidgets.zip 76
+Extracted aesop.zip 249
+Extracted Qq.zip 34
+Extracted batteries.zip 252
+Extracted Cli.zip 12
+symmetry obstruction finite verification
+Checked project verification files 25 d0caa26212259147bfce381258025afb302bae0fc80e37fef32b1095934f33d3
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Obstruction/Moments
+Building Obstruction/Expansion
+Building Obstruction/Cyclic
+Building Obstruction/Reduction
+Building Obstruction/Fold
+Building Obstruction/Residues
+Building Obstruction/Interval
+Building Obstruction/Block
+Building Obstruction/Shift
+Building Obstruction/Pairs
+Building Obstruction/Search
+Building Obstruction/Computation
+Building Obstruction/Enumeration
+Building Obstruction/Profiles
+Building Obstruction/Vector
+Building Obstruction/Patterns
+Building Obstruction/Scale
+Building Obstruction/Translate
+Building Obstruction/Bound
+Building Obstruction/Obstruction
+Building Obstruction/Audit
+def Obstruction.Signs : ℕ → Obstruction.Word → Prop :=
+fun n u => ∀ j < n, u j = 1 ∨ u j = -1
+def Obstruction.moment : ℕ → Obstruction.Word → ℕ → ℤ :=
+fun n u t => ∑ j ∈ Finset.range n, u j * ↑j ^ t
+def Obstruction.Order : ℕ → Obstruction.Word → ℕ → Prop :=
+fun n u k => ∀ t < k, Obstruction.moment n u t = 0
+def Obstruction.Exact : ℕ → Obstruction.Word → ℕ → Prop :=
+fun n u k => Obstruction.Order n u k ∧ Obstruction.moment n u k ≠ 0
+def Obstruction.Symmetric : ℕ → Obstruction.Word → Prop :=
+fun n u => ∀ j < n, u (n - 1 - j) = u j
+def Obstruction.column : ℕ → Obstruction.Word → ℕ → ℤ :=
+fun n u t => ∑ j ∈ Finset.range n, u j * ↑(j.choose t)
+def Obstruction.polynomial : ℕ → Obstruction.Word → Polynomial ℤ :=
+fun n u => ∑ j ∈ Finset.range n, Polynomial.C (u j) * Polynomial.X ^ j
+def Obstruction.D : Polynomial ℤ :=
+Polynomial.X - 1
+def Obstruction.expandAtOne : Polynomial ℤ →+* Polynomial ℤ :=
+(Polynomial.X + 1).compRingHom
+def Obstruction.period : ℕ → Polynomial ℤ :=
+fun p => Polynomial.X ^ p - 1
+def Obstruction.red : (p : ℕ) → Polynomial ℤ →+* Polynomial (ZMod p) :=
+fun p => Polynomial.mapRingHom (Int.castRingHom (ZMod p))
+def Obstruction.fiber : ℕ → ℕ → ℕ → Finset ℕ :=
+fun p n i => {j ∈ Finset.range n | j % p = i}
+def Obstruction.size : ℕ → ℕ → ℕ → ℕ :=
+fun p n i => (Obstruction.fiber p n i).card
+def Obstruction.signed : ℕ → ℕ → Obstruction.Word → ℕ → ℤ :=
+fun p n u i => ∑ j ∈ Obstruction.fiber p n i, u j
+structure Obstruction.Allowed (p n s r : ℕ) (z : Obstruction.Word) : Prop
+number of parameters: 5
+fields:
+  Obstruction.Allowed.balance : ∑ i ∈ Finset.range p, z i = 0
+  Obstruction.Allowed.parity : ∀ i < p, 2 ∣ z i - ↑(Obstruction.size p n i)
+  Obstruction.Allowed.bound : ∀ i < p, ↑p ^ s * |z i| ≤ ↑(Obstruction.size p n i)
+  Obstruction.Allowed.vanish : ∀ t < r, ↑p ∣ Obstruction.column p z t
+constructor:
+  Obstruction.Allowed.mk {p n s r : ℕ} {z : Obstruction.Word} (balance : ∑ i ∈ Finset.range p, z i = 0)
+    (parity : ∀ i < p, 2 ∣ z i - ↑(Obstruction.size p n i))
+    (bound : ∀ i < p, ↑p ^ s * |z i| ≤ ↑(Obstruction.size p n i)) (vanish : ∀ t < r, ↑p ∣ Obstruction.column p z t) :
+    Obstruction.Allowed p n s r z
+def Obstruction.Reads : ℕ → ℕ → ℕ → Obstruction.Word → Obstruction.Word → Prop :=
+fun p n s u z => ∀ i < p, Obstruction.signed p n u i = ↑p ^ s * z i
+structure Obstruction.Layout (n s : ℕ) : Prop
+number of parameters: 2
+fields:
+  Obstruction.Layout.even : n % 2 = 0
+  Obstruction.Layout.residue : n % 29 = 18 ∨ n % 29 = 11
+  Obstruction.Layout.floor : ∀ i < 29, 29 ^ s ≤ ↑(Obstruction.size 29 n i)
+  Obstruction.Layout.ceiling : ∀ i < 29, ↑(Obstruction.size 29 n i) < 2 * 29 ^ s
+constructor:
+  Obstruction.Layout.mk {n s : ℕ} (even : n % 2 = 0) (residue : n % 29 = 18 ∨ n % 29 = 11)
+    (floor : ∀ i < 29, 29 ^ s ≤ ↑(Obstruction.size 29 n i))
+    (ceiling : ∀ i < 29, ↑(Obstruction.size 29 n i) < 2 * 29 ^ s) : Obstruction.Layout n s
+def Obstruction.offset : ℕ → ℕ :=
+fun n => if n % 29 = 18 then 0 else 11
+def Obstruction.Inside : ℕ → ℕ → Prop :=
+fun n i => Obstruction.offset n ≤ i ∧ i < Obstruction.offset n + 18
+def Obstruction.readBlock : ℕ → Obstruction.Word → ℕ → ℤ :=
+fun n z j => z (Obstruction.offset n + j)
+def Obstruction.fill : ℕ → Obstruction.Word → ℕ → ℤ :=
+fun n u i => if Obstruction.Inside n i then u (i - Obstruction.offset n) else 0
+def Obstruction.shifted : Obstruction.Word → ℕ → ℕ → ℤ :=
+fun u b t => ∑ j ∈ Finset.range 18, u j * ↑((b + j).choose t)
+def Obstruction.Prefix : Obstruction.Word → ℕ → ℕ → Prop :=
+fun u b r => ∀ t < r, 29 ∣ Obstruction.shifted u b t
+structure Obstruction.Pattern (u : Obstruction.Word) (r : ℕ) : Prop
+number of parameters: 2
+fields:
+  Obstruction.Pattern.signs : Obstruction.Signs 18 u
+  Obstruction.Pattern.balance : ∑ i ∈ Finset.range 18, u i = 0
+  Obstruction.Pattern.vanish : ∀ t < r, 29 ∣ Obstruction.column 18 u t
+constructor:
+  Obstruction.Pattern.mk {u : Obstruction.Word} {r : ℕ} (signs : Obstruction.Signs 18 u)
+    (balance : ∑ i ∈ Finset.range 18, u i = 0) (vanish : ∀ t < r, 29 ∣ Obstruction.column 18 u t) :
+    Obstruction.Pattern u r
+def Obstruction.Search.gen : ℕ → ℕ → ℕ → List (List ℕ) :=
+fun x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => ℕ → ℕ → List (List ℕ)) x
+    (fun x f x_3 x_4 =>
+      (match (motive := (x : ℕ) → ℕ → ℕ → Nat.below (motive := fun x => ℕ → ℕ → List (List ℕ)) x → List (List ℕ)) x,
+          x_3, x_4 with
+        | 0, c, t => fun x => if c = 0 ∧ t = 0 then [[]] else []
+        | n.succ, c, t => fun x =>
+          if n + 1 < c ∨ t < c * (c - 1) / 2 ∨ (n + 1) * c < t + c * (c + 1) / 2 then []
+          else if c = 0 ∨ t < n then x.1 c t else x.1 c t ++ List.map (fun x => n :: x) (x.1 (c - 1) (t - n)))
+        f)
+    x_1 x_2
+def Obstruction.Search.total : ℕ → List ℕ → ℕ :=
+fun t xs => (List.map (fun j => j.choose t) xs).sum
+def Obstruction.Search.check : ℕ → List ℕ → Bool :=
+fun t xs => decide (2 * Obstruction.Search.total t xs % 29 = Nat.choose 18 (t + 1) % 29)
+def Obstruction.Search.A : List ℕ :=
+[15, 14, 13, 8, 6, 3, 2, 1, 0]
+def Obstruction.Search.B : List ℕ :=
+[13, 12, 10, 8, 7, 6, 5, 1, 0]
+def Obstruction.Search.Ac : List ℕ :=
+[17, 16, 12, 11, 10, 9, 7, 5, 4]
+def Obstruction.Search.Bc : List ℕ :=
+[17, 16, 15, 14, 11, 9, 4, 3, 2]
+def Obstruction.Search.Fits : ℕ → ℕ → ℕ → Obstruction.Search.Choice → Prop :=
+fun n c t S => S ⊆ Finset.range n ∧ Finset.card S = c ∧ ∑ j ∈ S, j = t
+def Obstruction.Search.positive : Obstruction.Word → Obstruction.Search.Choice :=
+fun u => {j ∈ Finset.range 18 | u j = 1}
+def Obstruction.Search.word : Obstruction.Search.Choice → ℕ → ℤ :=
+fun S j => if j ∈ S then 1 else -1
+def Obstruction.Search.value : Obstruction.Search.Choice → ℕ → ℕ :=
+fun S t => ∑ j ∈ S, j.choose t
+def Obstruction.Search.score : Obstruction.Search.Choice → ℕ → ℤ :=
+fun S t => 2 * ↑(Obstruction.Search.value S t) - ↑(Nat.choose 18 (t + 1))
+def Obstruction.Search.pass : Obstruction.Search.Choice → ℕ → Prop :=
+fun S t => 2 * Obstruction.Search.value S t % 29 = Nat.choose 18 (t + 1) % 29
+def Obstruction.Search.survivors : ℕ → Finset Obstruction.Search.Choice :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → Finset Obstruction.Search.Choice) x with
+      | 0 => fun x => Finset.powersetCard 9 (Finset.range 18)
+      | t.succ => fun x => {S ∈ x.1 | Obstruction.Search.pass S (t + 1)})
+      f
+def Obstruction.candidates : Finset Obstruction.Search.Choice :=
+{Obstruction.Search.A.toFinset, Obstruction.Search.B.toFinset, Obstruction.Search.Ac.toFinset,
+  Obstruction.Search.Bc.toFinset}
+def Obstruction.vector : ℕ → Obstruction.Search.Choice → ℕ → ℤ :=
+fun n S => Obstruction.fill n (Obstruction.Search.word S)
+def Obstruction.Attainable : ℕ → ℕ → Prop :=
+fun n k => ∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u k
+def Obstruction.Precisely : ℕ → ℕ → Prop :=
+fun n k => ∃ u, Obstruction.Signs n u ∧ Obstruction.Exact n u k
+def Obstruction.Reflected : ℕ → ℕ → Obstruction.Word → Prop :=
+fun n k u => ∀ j < n, u (n - 1 - j) = (-1) ^ k * u j
+@Obstruction.Order.weaken : ∀ {n k h : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → h ≤ k → Obstruction.Order n u h
+'Obstruction.Order.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Order.balance : ∀ {n k : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → 0 < k → ∑ j ∈ Finset.range n, u j = 0
+'Obstruction.Order.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.falling : ∀ (j t : ℕ), ↑(j.choose (t + 1)) * (↑t + 1) = ↑(j.choose t) * (↑j - ↑t)
+'Obstruction.falling' depends on axioms: [propext, Quot.sound]
+@Obstruction.Order.mixed : ∀ {n k h t : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → h + t < k → ∑ j ∈ Finset.range n, u j * ↑j ^ h * ↑(j.choose t) = 0
+'Obstruction.Order.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Order.column_zero : ∀ {n k t : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → t < k → Obstruction.column n u t = 0
+'Obstruction.Order.column_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.expand_D : Obstruction.expandAtOne Obstruction.D = Polynomial.X
+'Obstruction.expand_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.expand_column : ∀ (n : ℕ) (u : Obstruction.Word) (t : ℕ),
+  (Obstruction.expandAtOne (Obstruction.polynomial n u)).coeff t = Obstruction.column n u t
+'Obstruction.expand_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.undo : ∀ (f : Polynomial ℤ), Obstruction.D.compRingHom (Obstruction.expandAtOne f) = f
+'Obstruction.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Order.dvd : ∀ {n k : ℕ} {u : Obstruction.Word},
+  Obstruction.Order n u k → Obstruction.D ^ k ∣ Obstruction.polynomial n u
+'Obstruction.Order.dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.polynomial_coeff : ∀ (n : ℕ) (u : Obstruction.Word), ∀ i < n, (Obstruction.polynomial n u).coeff i = u i
+'Obstruction.polynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.reduce_zero : ∀ (p : ℕ) (P : Polynomial ℤ), (Obstruction.red p) P = 0 ↔ Polynomial.C ↑p ∣ P
+'Obstruction.reduce_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.frob : ∀ {p : ℕ},
+  Nat.Prime p → (Obstruction.red p) (Obstruction.D ^ p) = (Obstruction.red p) (Obstruction.period p)
+'Obstruction.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.first_step : ∀ {p : ℕ},
+  Nat.Prime p → ∃ V, Obstruction.D ^ p = Obstruction.period p + Polynomial.C ↑p * (Obstruction.D * V)
+'Obstruction.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.iterate_step : ∀ {p r : ℕ},
+  Nat.Prime p →
+    0 < r →
+      ∀ (s : ℕ),
+        ∃ V, Obstruction.period p ∣ Obstruction.D ^ ((p - 1) * s + r) - Polynomial.C (↑p ^ s) * (Obstruction.D ^ r * V)
+'Obstruction.iterate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Order.cyclic : ∀ {p r s n : ℕ} {u : Obstruction.Word},
+  Nat.Prime p →
+    0 < r →
+      Obstruction.Order n u ((p - 1) * s + r) →
+        ∃ V, Obstruction.period p ∣ Obstruction.polynomial n u - Polynomial.C (↑p ^ s) * (Obstruction.D ^ r * V)
+'Obstruction.Order.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.period_monic : ∀ {p : ℕ}, 0 < p → (Obstruction.period p).Monic
+'Obstruction.period_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.period_degree : ∀ {p : ℕ}, 0 < p → (Obstruction.period p).degree = ↑p
+'Obstruction.period_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.deg_mul : ∀ (a : ℤ) (V : Polynomial ℤ), (Polynomial.C a * V).degree ≤ V.degree
+'Obstruction.deg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.deg_lt : ∀ (n : ℕ) (u : Obstruction.Word), (Obstruction.polynomial n u).degree < ↑n
+'Obstruction.deg_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.scale_mod : ∀ {p : ℕ},
+  0 < p →
+    ∀ (a : ℤ) (V : Polynomial ℤ),
+      Polynomial.C a * V %ₘ Obstruction.period p = Polynomial.C a * (V %ₘ Obstruction.period p)
+'Obstruction.scale_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.red_period : ∀ {p : ℕ},
+  Nat.Prime p → (Obstruction.red p) (Obstruction.expandAtOne (Obstruction.period p)) = Polynomial.X ^ p
+'Obstruction.red_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.low_remainder : ∀ {p r : ℕ},
+  Nat.Prime p →
+    r ≤ p →
+      ∀ (V : Polynomial ℤ),
+        Polynomial.X ^ r ∣ (Obstruction.red p) (Obstruction.expandAtOne (Obstruction.D ^ r * V %ₘ Obstruction.period p))
+'Obstruction.low_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.regroup : ∀ {p : ℕ} {M : Type u_1} [inst : AddCommMonoid M],
+  0 < p → ∀ (n : ℕ) (f : ℕ → M), ∑ i ∈ Finset.range p, ∑ j ∈ Obstruction.fiber p n i, f j = ∑ j ∈ Finset.range n, f j
+'Obstruction.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.mono_reduction : ∀ (p j : ℕ), Obstruction.period p ∣ Polynomial.X ^ j - Polynomial.X ^ (j % p)
+'Obstruction.mono_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.grouped : ∀ {p : ℕ},
+  0 < p →
+    ∀ (n : ℕ) (u : Obstruction.Word),
+      Obstruction.period p ∣ Obstruction.polynomial n u - Obstruction.polynomial p (Obstruction.signed p n u)
+'Obstruction.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.representative : ∀ {p : ℕ} {P : Polynomial ℤ}, P.degree < ↑p → Obstruction.polynomial p P.coeff = P
+'Obstruction.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.quotient : ∀ {p r s n : ℕ} {u : Obstruction.Word},
+  Nat.Prime p →
+    0 < r →
+      r ≤ p →
+        Obstruction.Order n u ((p - 1) * s + r) →
+          ∃ z, (∀ i < p, Obstruction.signed p n u i = ↑p ^ s * z i) ∧ ∀ t < r, ↑p ∣ Obstruction.column p z t
+'Obstruction.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.signed_parity : ∀ {n : ℕ} {u : Obstruction.Word},
+  Obstruction.Signs n u → ∀ (p i : ℕ), 2 ∣ Obstruction.signed p n u i - ↑(Obstruction.size p n i)
+'Obstruction.signed_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.signed_bound : ∀ {n : ℕ} {u : Obstruction.Word},
+  Obstruction.Signs n u → ∀ (p i : ℕ), |Obstruction.signed p n u i| ≤ ↑(Obstruction.size p n i)
+'Obstruction.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Reads.total : ∀ {p n s : ℕ} {u z : Obstruction.Word},
+  Obstruction.Reads p n s u z → 0 < p → ∑ i ∈ Finset.range n, u i = 0 → ∑ i ∈ Finset.range p, z i = 0
+'Obstruction.Reads.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Reads.parity : ∀ {p n s : ℕ} {u z : Obstruction.Word},
+  Obstruction.Reads p n s u z → Odd p → Obstruction.Signs n u → ∀ i < p, 2 ∣ z i - ↑(Obstruction.size p n i)
+'Obstruction.Reads.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Reads.bound : ∀ {p n s : ℕ} {u z : Obstruction.Word},
+  Obstruction.Reads p n s u z → Obstruction.Signs n u → ∀ i < p, ↑p ^ s * |z i| ≤ ↑(Obstruction.size p n i)
+'Obstruction.Reads.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.necessary : ∀ {p n s r : ℕ} {u : Obstruction.Word},
+  Nat.Prime p →
+    Odd p →
+      0 < r →
+        r ≤ p →
+          Obstruction.Signs n u →
+            Obstruction.Order n u ((p - 1) * s + r) → ∃ z, Obstruction.Reads p n s u z ∧ Obstruction.Allowed p n s r z
+'Obstruction.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.size_formula : ∀ {i : ℕ} (n : ℕ), i < 29 → Obstruction.size 29 n i = n / 29 + if i < n % 29 then 1 else 0
+'Obstruction.size_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.from_length : ∀ {n s : ℕ},
+  n % 2 = 0 → n % 29 = 18 ∨ n % 29 = 11 → 29 * 29 ^ s ≤ n → n + 29 ≤ 58 * 29 ^ s → Obstruction.Layout n s
+'Obstruction.from_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Layout.parity : ∀ {n s i : ℕ},
+  Obstruction.Layout n s → i < 29 → Obstruction.size 29 n i % 2 = if Obstruction.Inside n i then 1 else 0
+'Obstruction.Layout.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.offset_cases : ∀ (n : ℕ), Obstruction.offset n = 0 ∨ Obstruction.offset n = 11
+'Obstruction.offset_cases' depends on axioms: [propext]
+@Obstruction.slot : ∀ {j : ℕ} (n : ℕ), j < 18 → Obstruction.offset n + j < 29
+'Obstruction.slot' depends on axioms: [propext, Quot.sound]
+@Obstruction.mirrored : ∀ {n s j : ℕ},
+  Obstruction.Layout n s →
+    j < 18 →
+      ∀ a ∈ Obstruction.fiber 29 n (Obstruction.offset n + j),
+        n - 1 - a ∈ Obstruction.fiber 29 n (Obstruction.offset n + (17 - j))
+'Obstruction.mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.signed_mirror : ∀ {n s j : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    j < 18 →
+      Obstruction.Symmetric n u →
+        Obstruction.signed 29 n u (Obstruction.offset n + j) =
+          Obstruction.signed 29 n u (Obstruction.offset n + (17 - j))
+'Obstruction.signed_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.reads_mirror : ∀ {n s j : ℕ} {u z : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Reads 29 n s u z →
+      Obstruction.Symmetric n u → j < 18 → z (Obstruction.offset n + (17 - j)) = z (Obstruction.offset n + j)
+'Obstruction.reads_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.short_value : ∀ {n s r i : ℕ} {z : Obstruction.Word},
+  Obstruction.Allowed 29 n s r z → Obstruction.Layout n s → i < 29 → -1 ≤ z i ∧ z i ≤ 1
+'Obstruction.short_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.support : ∀ {n s r : ℕ} {z : Obstruction.Word},
+  Obstruction.Allowed 29 n s r z → Obstruction.Layout n s → Obstruction.Supported n z
+'Obstruction.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.block_signs : ∀ {n s r : ℕ} {z : Obstruction.Word},
+  Obstruction.Allowed 29 n s r z → Obstruction.Layout n s → Obstruction.Signs 18 (Obstruction.readBlock n z)
+'Obstruction.block_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.fill_read : ∀ {i : ℕ} (n : ℕ) (u : Obstruction.Word),
+  i < 18 → Obstruction.readBlock n (Obstruction.fill n u) i = u i
+'Obstruction.fill_read' depends on axioms: [propext, Quot.sound]
+Obstruction.fill_supported : ∀ (n : ℕ) (u : Obstruction.Word), Obstruction.Supported n (Obstruction.fill n u)
+'Obstruction.fill_supported' does not depend on any axioms
+@Obstruction.compress : ∀ {n : ℕ} {z : Obstruction.Word},
+  Obstruction.Supported n z →
+    ∀ (w : ℕ → ℤ),
+      ∑ i ∈ Finset.range 29, z i * w i =
+        ∑ j ∈ Finset.range 18, Obstruction.readBlock n z j * w (Obstruction.offset n + j)
+'Obstruction.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.compress_sum : ∀ {n : ℕ} {z : Obstruction.Word},
+  Obstruction.Supported n z → ∑ i ∈ Finset.range 29, z i = ∑ j ∈ Finset.range 18, Obstruction.readBlock n z j
+'Obstruction.compress_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.fill_constraints : ∀ {n s i : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs 18 u →
+      i < 29 →
+        2 ∣ Obstruction.fill n u i - ↑(Obstruction.size 29 n i) ∧
+          29 ^ s * |Obstruction.fill n u i| ≤ ↑(Obstruction.size 29 n i)
+'Obstruction.fill_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.shift_zero : ∀ (u : Obstruction.Word) (b : ℕ), Obstruction.shifted u b 0 = ∑ j ∈ Finset.range 18, u j
+'Obstruction.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.pascal : ∀ (u : Obstruction.Word) (b t : ℕ),
+  Obstruction.shifted u (b + 1) (t + 1) = Obstruction.shifted u b t + Obstruction.shifted u b (t + 1)
+'Obstruction.pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.unit_shift : ∀ {r b : ℕ} {u : Obstruction.Word}, Obstruction.Prefix u (b + 1) r ↔ Obstruction.Prefix u b r
+'Obstruction.unit_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.shift_iff : ∀ {r : ℕ} {u : Obstruction.Word} (b : ℕ),
+  Obstruction.Prefix u b r ↔ ∀ t < r, 29 ∣ Obstruction.column 18 u t
+'Obstruction.shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.projection : ∀ {n s r : ℕ} {z : Obstruction.Word},
+  Obstruction.Layout n s → Obstruction.Allowed 29 n s r z → Obstruction.Pattern (Obstruction.readBlock n z) r
+'Obstruction.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.realize_vector : ∀ {n s r : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s → Obstruction.Pattern u r → Obstruction.Allowed 29 n s r (Obstruction.fill n u)
+'Obstruction.realize_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.pairs : ∀ (u : Obstruction.Word), ∑ i ∈ Finset.range 18, u i = ∑ j ∈ Finset.range 9, (u j + u (17 - j))
+'Obstruction.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Pattern.no_pairs : ∀ {r : ℕ} {u : Obstruction.Word},
+  Obstruction.Pattern u r → (∀ i < 9, u (17 - i) = u i) → False
+'Obstruction.Pattern.no_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.prime29 : Nat.Prime 29
+'Obstruction.prime29' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.odd29 : Odd 29
+'Obstruction.odd29' depends on axioms: [propext]
+@Obstruction.read_order : ∀ {n s r : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs n u →
+      Obstruction.Order n u (28 * s + r) →
+        0 < r →
+          r ≤ 29 →
+            ∃ z,
+              Obstruction.Reads 29 n s u z ∧
+                Obstruction.Allowed 29 n s r z ∧ Obstruction.Pattern (Obstruction.readBlock n z) r
+'Obstruction.read_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.asymmetric : ∀ {n s : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s → Obstruction.Signs n u → Obstruction.Order n u (28 * s + 1) → ¬Obstruction.Symmetric n u
+'Obstruction.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.computed : Obstruction.Search.one.length = 1564 ∧
+  Obstruction.Search.two.length = 44 ∧
+    Obstruction.Search.three =
+        [Obstruction.Search.B, Obstruction.Search.A, Obstruction.Search.Ac, Obstruction.Search.Bc] ∧
+      Obstruction.Search.four = []
+'Obstruction.Search.computed' does not depend on any axioms
+Obstruction.Search.third_length : Obstruction.Search.three.length = 4
+'Obstruction.Search.third_length' does not depend on any axioms
+@Obstruction.Search.top_out : ∀ {n : ℕ} {S : Obstruction.Search.Choice}, S ⊆ Finset.range n → n ∉ S
+'Obstruction.Search.top_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.Fits.less : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t S → Obstruction.Search.Fits (n + 1) c t S
+'Obstruction.Search.Fits.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.Fits.split : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits (n + 1) c t S →
+    Obstruction.Search.Fits n c t S ∨
+      ∃ T, S = insert n T ∧ ∃ a b, Obstruction.Search.Fits n a b T ∧ c = a + 1 ∧ t = n + b
+'Obstruction.Search.Fits.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.Fits.bounds : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t S → c ≤ n ∧ c * c ≤ 2 * t + c ∧ 2 * t + c * c + c ≤ 2 * n * c
+'Obstruction.Search.Fits.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.Fits.keep : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t S → ¬(n < c ∨ t < c * (c - 1) / 2 ∨ n * c < t + c * (c + 1) / 2)
+'Obstruction.Search.Fits.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.complete : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t S → ∃ xs ∈ Obstruction.Search.gen n c t, xs.toFinset = S
+'Obstruction.Search.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.sound : ∀ {n c t : ℕ} {xs : List ℕ},
+  xs ∈ Obstruction.Search.gen n c t → xs.Nodup ∧ Obstruction.Search.Fits n c t xs.toFinset
+'Obstruction.Search.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.mem_sets : ∀ {S : Obstruction.Search.Choice} {L : Obstruction.Search.Rows},
+  S ∈ Obstruction.Search.sets L ↔ ∃ xs ∈ L, xs.toFinset = S
+'Obstruction.Search.mem_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.mem_gen : ∀ {n c t : ℕ} {S : Obstruction.Search.Choice},
+  S ∈ Obstruction.Search.sets (Obstruction.Search.gen n c t) ↔ Obstruction.Search.Fits n c t S
+'Obstruction.Search.mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.lift_sets : ∀ (n : ℕ) (L : Obstruction.Search.Rows),
+  Obstruction.Search.sets (List.map (fun x => n :: x) L) = List.map (fun S => insert n S) (Obstruction.Search.sets L)
+'Obstruction.Search.lift_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.cases_disjoint : ∀ (n c t a b : ℕ),
+  (Obstruction.Search.sets (Obstruction.Search.gen n c t)).Disjoint
+    (List.map (fun S => insert n S) (Obstruction.Search.sets (Obstruction.Search.gen n a b)))
+'Obstruction.Search.cases_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.inject_insert : ∀ {n c t : ℕ} {A B : Obstruction.Search.Choice},
+  Obstruction.Search.Fits n c t A → Obstruction.Search.Fits n c t B → insert n A = insert n B → A = B
+'Obstruction.Search.inject_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.distinct : ∀ (n c t : ℕ), (Obstruction.Search.sets (Obstruction.Search.gen n c t)).Nodup
+'Obstruction.Search.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.one_distinct : (Obstruction.Search.sets Obstruction.Search.one).Nodup
+'Obstruction.Search.one_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.filter_distinct : ∀ {L : Obstruction.Search.Rows} (f : List ℕ → Bool),
+  (Obstruction.Search.sets L).Nodup → (Obstruction.Search.sets (List.filter f L)).Nodup
+'Obstruction.Search.filter_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.family_card : ∀ {L : Obstruction.Search.Rows},
+  (Obstruction.Search.sets L).Nodup → (Obstruction.Search.family L).card = List.length L
+'Obstruction.Search.family_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.mem_family : ∀ {S : Obstruction.Search.Choice} {L : Obstruction.Search.Rows},
+  S ∈ Obstruction.Search.family L ↔ ∃ xs ∈ L, xs.toFinset = S
+'Obstruction.Search.mem_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.signs_word : ∀ (S : Obstruction.Search.Choice), Obstruction.Signs 18 (Obstruction.Search.word S)
+'Obstruction.Search.signs_word' depends on axioms: [propext, Quot.sound]
+@Obstruction.Search.word_positive : ∀ {u : Obstruction.Word},
+  Obstruction.Signs 18 u → ∀ {j : ℕ}, j < 18 → Obstruction.Search.word (Obstruction.Search.positive u) j = u j
+'Obstruction.Search.word_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.positive_word : ∀ {S : Obstruction.Search.Choice},
+  S ⊆ Finset.range 18 → Obstruction.Search.positive (Obstruction.Search.word S) = S
+'Obstruction.Search.positive_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.hockey : ∀ (n t : ℕ), ∑ j ∈ Finset.range n, j.choose t = n.choose (t + 1)
+'Obstruction.Search.hockey' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.word_score : ∀ {S : Obstruction.Search.Choice},
+  S ⊆ Finset.range 18 → ∀ (t : ℕ), Obstruction.column 18 (Obstruction.Search.word S) t = Obstruction.Search.score S t
+'Obstruction.Search.word_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.score_eq : ∀ {u : Obstruction.Word},
+  Obstruction.Signs 18 u →
+    ∀ (t : ℕ), Obstruction.column 18 u t = Obstruction.Search.score (Obstruction.Search.positive u) t
+'Obstruction.Search.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.pass_iff : ∀ (S : Obstruction.Search.Choice) (t : ℕ),
+  Obstruction.Search.pass S t ↔ 29 ∣ Obstruction.Search.score S t
+'Obstruction.Search.pass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.first_score : ∀ (S : Obstruction.Search.Choice),
+  Obstruction.Search.score S 0 = 2 * ↑(Finset.card S) - 18
+'Obstruction.Search.first_score' depends on axioms: [propext, Quot.sound]
+@Obstruction.Search.balanced : ∀ {u : Obstruction.Word},
+  Obstruction.Signs 18 u → (∑ i ∈ Finset.range 18, u i = 0 ↔ Finset.card (Obstruction.Search.positive u) = 9)
+'Obstruction.Search.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.survives : ∀ {S : Obstruction.Search.Choice} {t : ℕ},
+  S ∈ Obstruction.Search.survivors t ↔ S ⊆ Finset.range 18 ∧ Finset.card S = 9 ∧ ∀ j ≤ t, Obstruction.Search.pass S j
+'Obstruction.Search.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.pattern_iff : ∀ {u : Obstruction.Word} {t : ℕ},
+  Obstruction.Signs 18 u →
+    (Obstruction.Pattern u (t + 1) ↔ Obstruction.Search.positive u ∈ Obstruction.Search.survivors t)
+'Obstruction.Search.pattern_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.first_iff : ∀ (S : Obstruction.Search.Choice),
+  S ∈ Obstruction.Search.survivors 1 ↔ Obstruction.Search.Fits 18 9 62 S ∨ Obstruction.Search.Fits 18 9 91 S
+'Obstruction.Search.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.family_one : Obstruction.Search.family Obstruction.Search.one = Obstruction.Search.survivors 1
+'Obstruction.Search.family_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.check_iff : ∀ {xs : List ℕ},
+  xs.Nodup → ∀ (t : ℕ), Obstruction.Search.check t xs = true ↔ Obstruction.Search.pass xs.toFinset t
+'Obstruction.Search.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.clean : ∀ {L : Obstruction.Search.Rows},
+  (∀ xs ∈ L, xs.Nodup) → ∀ (t : ℕ), ∀ xs ∈ List.filter (Obstruction.Search.check t) L, xs.Nodup
+'Obstruction.Search.clean' depends on axioms: [propext]
+Obstruction.Search.clean_one : ∀ xs ∈ Obstruction.Search.one, xs.Nodup
+'Obstruction.Search.clean_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.Search.family_next : ∀ {L : Obstruction.Search.Rows},
+  (∀ xs ∈ L, xs.Nodup) →
+    ∀ {t : ℕ},
+      Obstruction.Search.family L = Obstruction.Search.survivors t →
+        Obstruction.Search.family (List.filter (Obstruction.Search.check (t + 1)) L) =
+          Obstruction.Search.survivors (t + 1)
+'Obstruction.Search.family_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.family_two : Obstruction.Search.family Obstruction.Search.two = Obstruction.Search.survivors 2
+'Obstruction.Search.family_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.family_three : Obstruction.Search.family Obstruction.Search.three = Obstruction.Search.survivors 3
+'Obstruction.Search.family_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.family_four : Obstruction.Search.family Obstruction.Search.four = Obstruction.Search.survivors 4
+'Obstruction.Search.family_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.four_sets : Obstruction.Search.survivors 3 =
+  {Obstruction.Search.A.toFinset, Obstruction.Search.B.toFinset, Obstruction.Search.Ac.toFinset,
+    Obstruction.Search.Bc.toFinset}
+'Obstruction.Search.four_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.none : Obstruction.Search.survivors 4 = ∅
+'Obstruction.Search.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.counts : (Obstruction.Search.survivors 0).card = 48620 ∧
+  (Obstruction.Search.survivors 1).card = 1564 ∧
+    (Obstruction.Search.survivors 2).card = 44 ∧
+      (Obstruction.Search.survivors 3).card = 4 ∧ (Obstruction.Search.survivors 4).card = 0
+'Obstruction.Search.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.Search.complements : Obstruction.Search.Ac.toFinset = Finset.range 18 \ Obstruction.Search.A.toFinset ∧
+  Obstruction.Search.Bc.toFinset = Finset.range 18 \ Obstruction.Search.B.toFinset
+'Obstruction.Search.complements' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.even_of_dyadic : ∀ {n s : ℕ}, 28 * s + 4 + 200 ≤ 2 ^ n.factorization 2 → n % 2 = 0
+'Obstruction.even_of_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.scale : ∀ {n s : ℕ} {δ : ℝ},
+  n % 2 = 0 →
+    n % 29 = 18 ∨ n % 29 = 11 →
+      29 ≤ δ * 29 ^ (s + 1) → (1 + δ) * 29 ^ (s + 1) ≤ ↑n → ↑n ≤ (2 - δ) * 29 ^ (s + 1) → Obstruction.Layout n s
+'Obstruction.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.candidates_card : Obstruction.candidates.card = 4
+'Obstruction.candidates_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.member_iff : ∀ (S : Obstruction.Search.Choice),
+  S ∈ Obstruction.candidates ↔ S ∈ Obstruction.Search.survivors 3
+'Obstruction.member_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.admissible : ∀ {n s : ℕ} {S : Obstruction.Search.Choice},
+  Obstruction.Layout n s → S ∈ Obstruction.candidates → Obstruction.Allowed 29 n s 4 (Obstruction.vector n S)
+'Obstruction.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.recover : ∀ {S : Obstruction.Search.Choice} (n : ℕ),
+  S ∈ Obstruction.candidates → Obstruction.Search.positive (Obstruction.readBlock n (Obstruction.vector n S)) = S
+'Obstruction.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.reconstruct : ∀ {n s : ℕ} {z : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Allowed 29 n s 4 z → ∃ S ∈ Obstruction.candidates, ∀ i < 29, z i = Obstruction.vector n S i
+'Obstruction.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.unique_vector : ∀ {n s : ℕ} {z : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Allowed 29 n s 4 z → ∃! S, S ∈ Obstruction.candidates ∧ ∀ i < 29, z i = Obstruction.vector n S i
+'Obstruction.unique_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.displayed : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    Obstruction.Allowed 29 n s 4 (Obstruction.vector n Obstruction.Search.A.toFinset) ∧
+      Obstruction.Allowed 29 n s 4 (Obstruction.vector n Obstruction.Search.B.toFinset)
+'Obstruction.displayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.scores : Obstruction.Search.score Obstruction.Search.A.toFinset 0 = 0 ∧
+  Obstruction.Search.score Obstruction.Search.A.toFinset 1 = -29 ∧
+    Obstruction.Search.score Obstruction.Search.A.toFinset 2 = -174 ∧
+      Obstruction.Search.score Obstruction.Search.A.toFinset 3 = -696 ∧
+        Obstruction.Search.score Obstruction.Search.A.toFinset 4 = -2236 ∧
+          Obstruction.Search.score Obstruction.Search.A.toFinset 4 % 29 = 26 ∧
+            Obstruction.Search.score Obstruction.Search.B.toFinset 4 % 29 = 3 ∧
+              Obstruction.Search.score Obstruction.Search.Ac.toFinset 4 % 29 = 3 ∧
+                Obstruction.Search.score Obstruction.Search.Bc.toFinset 4 % 29 = 26
+'Obstruction.scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.obstruction : ∀ {n s : ℕ} {z : Obstruction.Word}, Obstruction.Layout n s → ¬Obstruction.Allowed 29 n s 5 z
+'Obstruction.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.upper : ∀ {n s k : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s → Obstruction.Signs n u → Obstruction.Order n u k → k ≤ 28 * s + 4
+'Obstruction.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.exact_at : ∀ {n s : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs n u → Obstruction.Order n u (28 * s + 4) → Obstruction.Exact n u (28 * s + 4)
+'Obstruction.exact_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.read_unique : ∀ {n s : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs n u →
+      Obstruction.Order n u (28 * s + 4) →
+        ∃! S, S ∈ Obstruction.candidates ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S)
+'Obstruction.read_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.at_bound : ∀ {n s : ℕ} {u : Obstruction.Word},
+  Obstruction.Layout n s →
+    Obstruction.Signs n u →
+      Obstruction.Order n u (28 * s + 4) →
+        Obstruction.Exact n u (28 * s + 4) ∧
+          ¬Obstruction.Symmetric n u ∧
+            ∃! S, S ∈ Obstruction.candidates ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S)
+'Obstruction.at_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.reflection_rule : ∀ (s : ℕ), (-1) ^ (28 * s + 4) = 1
+'Obstruction.reflection_rule' depends on axioms: [propext]
+@Obstruction.no_reflection : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    ¬∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u (28 * s + 4) ∧ Obstruction.Reflected n (28 * s + 4) u
+'Obstruction.no_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.maximum : ∀ {n s : ℕ},
+  Obstruction.Layout n s →
+    Obstruction.Attainable n (28 * s + 4) →
+      IsGreatest {k | Obstruction.Attainable n k} (28 * s + 4) ∧
+        IsGreatest {k | Obstruction.Precisely n k} (28 * s + 4) ∧
+          (¬∃ u, Obstruction.Signs n u ∧ Obstruction.Order n u (28 * s + 4) ∧ Obstruction.Reflected n (28 * s + 4) u) ∧
+            ¬∃ u, Obstruction.Signs n u ∧ Obstruction.Exact n u (28 * s + 4) ∧ Obstruction.Reflected n (28 * s + 4) u
+'Obstruction.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Obstruction.finite_obstruction : ∀ {n s : ℕ} {δ : ℝ},
+  28 * s + 4 + 200 ≤ 2 ^ n.factorization 2 →
+    n % 29 = 18 ∨ n % 29 = 11 →
+      29 ≤ δ * 29 ^ (s + 1) →
+        (1 + δ) * 29 ^ (s + 1) ≤ ↑n →
+          ↑n ≤ (2 - δ) * 29 ^ (s + 1) →
+            (∀ (k : ℕ), Obstruction.Attainable n k → k ≤ 28 * s + 4) ∧
+              (∀ (u : Obstruction.Word),
+                  Obstruction.Signs n u →
+                    Obstruction.Order n u (28 * s + 4) →
+                      Obstruction.Exact n u (28 * s + 4) ∧
+                        ¬Obstruction.Symmetric n u ∧
+                          ∃! S, S ∈ Obstruction.candidates ∧ Obstruction.Reads 29 n s u (Obstruction.vector n S)) ∧
+                Obstruction.candidates.card = 4 ∧
+                  (∀ S ∈ Obstruction.candidates, Obstruction.Allowed 29 n s 4 (Obstruction.vector n S)) ∧
+                    ∀ (z : Obstruction.Word),
+                      Obstruction.Allowed 29 n s 4 z →
+                        ∃! S, S ∈ Obstruction.candidates ∧ ∀ i < 29, z i = Obstruction.vector n S i
+'Obstruction.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 21 named axiom checks 123
+Project proof includes 252 theorem declarations in 21 modules.
+Ignored 204 nonlogical compiler entries. All logical roots 337.
+Checked Obstruction.Order.dvd with 6194 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.Order.mixed, Obstruction.falling, Obstruction.expand_column, Obstruction.undo]
+  Excluded [Obstruction.frob, Obstruction.signed_mirror, Obstruction.Search.computed]
+Checked Obstruction.quotient with 8791 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.Order.cyclic, Obstruction.Order.dvd, Obstruction.iterate_step, Obstruction.first_step, Obstruction.reduce_zero, Obstruction.frob, Obstruction.low_remainder, Obstruction.red_period, Obstruction.mono_reduction, Obstruction.grouped, Obstruction.representative, Obstruction.scale_mod]
+  Excluded [Obstruction.Search.computed, Obstruction.size_formula]
+Checked Obstruction.necessary with 9000 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.quotient, Obstruction.signed_bound, Obstruction.signed_parity, Obstruction.Reads.total, Obstruction.Reads.parity, Obstruction.Reads.bound]
+  Excluded [Obstruction.Search.computed]
+Checked Obstruction.asymmetric with 9177 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.necessary, Obstruction.Layout.parity, Obstruction.size_formula, Obstruction.Pattern.no_pairs, Obstruction.reads_mirror, Obstruction.signed_mirror, Obstruction.projection, Obstruction.support, Obstruction.block_signs]
+  Excluded [Obstruction.Search.computed, Obstruction.Search.counts, Obstruction.obstruction]
+Checked Obstruction.Search.counts with 3910 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.Search.computed, Obstruction.Search.complete, Obstruction.Search.sound, Obstruction.Search.Fits.bounds, Obstruction.Search.distinct, Obstruction.Search.family_next, Obstruction.Search.first_iff]
+  Excluded [Obstruction.quotient, Obstruction.projection]
+Checked Obstruction.displayed with 4773 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.Search.computed, Obstruction.admissible, Obstruction.realize_vector, Obstruction.shift_iff, Obstruction.pascal, Obstruction.fill_constraints, Obstruction.Search.word_score]
+  Excluded [Obstruction.Search.counts, Obstruction.Search.distinct, Obstruction.necessary]
+Checked Obstruction.upper with 9569 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.obstruction, Obstruction.Search.none, Obstruction.read_order, Obstruction.Search.pattern_iff, Obstruction.Search.computed, Obstruction.projection, Obstruction.necessary, Obstruction.shift_iff, Obstruction.pascal]
+  Excluded [Obstruction.asymmetric, Obstruction.displayed]
+Checked Obstruction.at_bound with 9625 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.upper, Obstruction.asymmetric, Obstruction.read_unique, Obstruction.unique_vector, Obstruction.Search.four_sets]
+  Excluded [Obstruction.Search.counts, Obstruction.displayed]
+Checked Obstruction.maximum with 9631 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.no_reflection, Obstruction.exact_at, Obstruction.upper, Obstruction.asymmetric, Obstruction.reflection_rule]
+  Excluded [Obstruction.scale, Obstruction.displayed]
+Checked Obstruction.finite_obstruction with 11406 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Obstruction.scale, Obstruction.even_of_dyadic, Obstruction.upper, Obstruction.at_bound, Obstruction.candidates_card, Obstruction.admissible, Obstruction.unique_vector, Obstruction.Search.counts]
+  Excluded [Obstruction.maximum]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 11450 declarations including transitive dependencies.
+Replayed 6778 entries in 250 batches.
+Kernel accepted 11447 entries in 479 batches. Verified 11450 types.
+Rehashed all verification inputs. Verification passed.
+Temporary environment released.

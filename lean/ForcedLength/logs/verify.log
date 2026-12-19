@@ -1,0 +1,592 @@
+Checked verification inventory 89f6be281468c5a04de11da2d47f6149fe88c332d31ed9aa82293677cd77f5ac
+Verified original archive digests and revision tags 11
+Verified original Mathlib cache files 1744 0a2020a2d727a136939f1b5b2f4513b5e252f6b04b8f5a5252e285dc1d4a9984
+Extracted lean.zip 4614
+Extracted leantar.zip 1
+Extracted mathlib.zip 6816
+Extracted plausible.zip 18
+Extracted LeanSearchClient.zip 16
+Extracted importGraph.zip 33
+Extracted proofwidgets.zip 76
+Extracted aesop.zip 249
+Extracted Qq.zip 34
+Extracted batteries.zip 252
+Extracted Cli.zip 12
+forced least length finite verification
+Checked project verification files 21 89f6be281468c5a04de11da2d47f6149fe88c332d31ed9aa82293677cd77f5ac
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building LeastLength/Graph
+Building LeastLength/Rows
+Building LeastLength/Cutoff
+Building LeastLength/Cost
+Building LeastLength/Levels
+Building LeastLength/Complete
+Building LeastLength/Dyadic
+Building LeastLength/Products
+Building LeastLength/Compulsory
+Building LeastLength/Missing
+Building LeastLength/OddPart
+Building LeastLength/Signs
+Building LeastLength/Minimum
+Building LeastLength/Plateau
+Building LeastLength/Exact
+Building LeastLength/Consequences
+Building LeastLength/Audit
+def LeastLength.Valid : LeastLength.Row → Prop :=
+fun r => Nat.Prime r.1 ∧ 2 < r.1 ∧ 0 < r.2
+def LeastLength.power : LeastLength.Row → ℕ :=
+fun r => r.1 ^ r.2
+def LeastLength.ph : LeastLength.Row → ℕ :=
+fun r => (LeastLength.power r).totient
+def LeastLength.cutoff : ℕ → ℕ :=
+fun k => 16 * k ^ 2
+def LeastLength.box : ℕ → Finset LeastLength.Row :=
+fun k =>
+  {r ∈ Finset.range (LeastLength.cutoff k + 1) ×ˢ Finset.range (LeastLength.cutoff k + 1) |
+    LeastLength.Valid r ∧ LeastLength.power r ≤ LeastLength.cutoff k}
+structure LeastLength.Graph.{u_1} (ι : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  LeastLength.Graph.rows : Finset ι
+  LeastLength.Graph.jump : ι → ℝ
+  LeastLength.Graph.weight : ι → ℝ
+  LeastLength.Graph.active : self.rows.Nonempty
+  LeastLength.Graph.jump_pos : ∀ i ∈ self.rows, 0 < self.jump i
+  LeastLength.Graph.weight_pos : ∀ i ∈ self.rows, 0 < self.weight i
+constructor:
+  LeastLength.Graph.mk.{u_1} {ι : Type u_1} (rows : Finset ι) (jump weight : ι → ℝ) (active : rows.Nonempty)
+    (jump_pos : ∀ i ∈ rows, 0 < jump i) (weight_pos : ∀ i ∈ rows, 0 < weight i) : LeastLength.Graph ι
+def LeastLength.Graph.low.{u_1} : {ι : Type u_1} → LeastLength.Graph ι → ℝ → ℝ :=
+fun {ι} G x => ∑ i ∈ G.strict x, G.weight i
+def LeastLength.Graph.high.{u_1} : {ι : Type u_1} → LeastLength.Graph ι → ℝ → ℝ :=
+fun {ι} G x => ∑ i ∈ G.closed x, G.weight i
+def LeastLength.Graph.feasible.{u_1} : {ι : Type u_1} → LeastLength.Graph ι → Set ℝ :=
+fun {ι} G => {x | 0 < x ∧ G.low x ≤ x}
+def LeastLength.Graph.mu.{u_1} : {ι : Type u_1} → LeastLength.Graph ι → ℝ :=
+fun {ι} G => sInf G.feasible
+def LeastLength.price : ℕ → LeastLength.Row → ℝ :=
+fun k r => ↑k * LeastLength.weight r / ↑(LeastLength.ph r)
+def LeastLength.threshold : LeastLength.Row → ℝ :=
+fun r => ↑(LeastLength.ph r) / LeastLength.weight r
+def LeastLength.below : ℝ → Finset LeastLength.Row :=
+fun v => {r ∈ LeastLength.box (LeastLength.cap v) | LeastLength.threshold r < v}
+def LeastLength.through : ℝ → Finset LeastLength.Row :=
+fun v => {r ∈ LeastLength.box (LeastLength.cap v) | LeastLength.threshold r ≤ v}
+def LeastLength.minus : ℝ → ℝ :=
+fun v => ∑ r ∈ LeastLength.below v, LeastLength.weight r
+def LeastLength.plus : ℝ → ℝ :=
+fun v => ∑ r ∈ LeastLength.through v, LeastLength.weight r
+def LeastLength.feasible : ℕ → Set ℝ :=
+fun k => {x | 0 < x ∧ LeastLength.minus (↑k / x) ≤ x}
+def LeastLength.mu : ℕ → ℝ :=
+fun k => sInf (LeastLength.feasible k)
+def LeastLength.lower : ℕ → ℝ :=
+fun k => Real.exp (LeastLength.mu k)
+def LeastLength.basket : ℕ → ℕ → Finset LeastLength.Row :=
+fun k n => {r ∈ LeastLength.box k | n ^ LeastLength.ph r < r.1 ^ k}
+def LeastLength.factors : Finset LeastLength.Row → ℕ :=
+fun s => ∏ r ∈ s, r.1
+def LeastLength.forced : ℕ → ℕ → ℕ :=
+fun k n => LeastLength.factors (LeastLength.basket k n)
+def LeastLength.first : {k : ℕ} → 0 < k → ℕ :=
+fun {k} hk => Nat.find ⋯
+def LeastLength.U : ℕ → ℕ :=
+fun k => 2 ^ (Nat.log 2 k + 1)
+def LeastLength.candidate : ℕ → ℕ → ℕ :=
+fun k m => LeastLength.U k * m
+def LeastLength.twoPart : ℕ → ℕ :=
+fun n => 2 ^ n.factorization 2
+def LeastLength.OddLaw : ℕ → ℕ → Prop :=
+fun k z => ∀ (r : LeastLength.Row), LeastLength.Valid r → z ^ LeastLength.ph r < r.1 ^ k → LeastLength.power r ∣ z
+def LeastLength.Required : ℕ → ℕ → Prop :=
+fun k z => k < LeastLength.twoPart z ∧ LeastLength.OddLaw k z
+def LeastLength.missing : ℕ → ℕ → LeastLength.Row :=
+fun m p => (p, m.factorization p + 1)
+def LeastLength.rowTest : ℕ → ℕ → ℕ → LeastLength.Row → Prop :=
+fun k n B r => k ^ LeastLength.ph r * r.1 ^ k ≤ (B * n) ^ LeastLength.ph r
+def LeastLength.second : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun k m n B => ∀ (p : ℕ), Nat.Prime p → 2 < p → LeastLength.rowTest k n B (LeastLength.missing m p)
+def LeastLength.checked : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun k m n B => ∀ r ∈ LeastLength.box k, r = LeastLength.missing m r.1 → LeastLength.rowTest k n B r
+def LeastLength.ceilingLaw : ℕ → ℕ → ℝ → Prop :=
+fun k n x => ∀ (p : ℕ), Nat.Prime p → 2 < p → LeastLength.price k (LeastLength.missing n p) ≤ x
+def LeastLength.poly : ℕ → (ℕ → ℤ) → Polynomial ℤ :=
+fun n s => ∑ i ∈ Finset.range n, Polynomial.C (s i) * Polynomial.X ^ i
+def LeastLength.Signs : ℕ → (ℕ → ℤ) → Prop :=
+fun n s => ∀ j < n, s j = 1 ∨ s j = -1
+def LeastLength.AtLeast : ℕ → ℕ → (ℕ → ℤ) → Prop :=
+fun k n s => LeastLength.Signs n s ∧ (Polynomial.X - 1) ^ k ∣ LeastLength.poly n s
+def LeastLength.Ordinary : ℕ → ℕ → Prop :=
+fun k n => 0 < n ∧ ∃ s, LeastLength.AtLeast k n s
+def LeastLength.Reflected : ℕ → ℕ → Prop :=
+fun k n =>
+  0 < n ∧
+    ∃ s,
+      LeastLength.AtLeast k n s ∧
+        ¬(Polynomial.X - 1) ^ (k + 1) ∣ LeastLength.poly n s ∧ ∀ j < n, s (n - 1 - j) = (-1) ^ k * s j
+def LeastLength.ShortLaw : ℕ → ℕ → Prop :=
+fun k n => ∀ z < n, LeastLength.Ordinary k z → LeastLength.OddLaw k z
+def LeastLength.Minima : ℕ → ℕ → Prop :=
+fun k n => IsLeast {z | LeastLength.Ordinary k z} n ∧ IsLeast {z | LeastLength.Reflected k z} n
+def LeastLength.Fits : ℕ → ℕ → ℝ → Prop :=
+fun k n C =>
+  ↑k * (1 + 1 / √(Real.log ↑n)) ≤ ↑(LeastLength.twoPart n) ∧ LeastLength.ceilingLaw k n (Real.log ↑n - Real.log ↑k + C)
+def LeastLength.Supply : ℕ → ℕ → ℝ → Prop :=
+fun k n C => LeastLength.Fits k n C → LeastLength.Reflected k n
+@LeastLength.Graph.mono_sum : ∀ {ι : Type u_1} (G : LeastLength.Graph ι) {s t : Finset ι},
+  s ⊆ t → t ⊆ G.rows → ∑ i ∈ s, G.weight i ≤ ∑ i ∈ t, G.weight i
+'LeastLength.Graph.mono_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.low_mono : ∀ {ι : Type u_1} (G : LeastLength.Graph ι) {x y : ℝ}, x ≤ y → G.low y ≤ G.low x
+'LeastLength.Graph.low_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.below : ∀ {ι : Type u_1} (G : LeastLength.Graph ι) {x y : ℝ}, x < y → G.high y ≤ G.low x
+'LeastLength.Graph.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.bounded : ∀ {ι : Type u_1} (G : LeastLength.Graph ι), BddBelow G.feasible
+'LeastLength.Graph.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.exists_feasible : ∀ {ι : Type u_1} (G : LeastLength.Graph ι), G.feasible.Nonempty
+'LeastLength.Graph.exists_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.entry_le : ∀ {ι : Type u_1} (G : LeastLength.Graph ι) {i : ι},
+  i ∈ G.rows → min (G.jump i) (G.weight i) ≤ G.mu
+'LeastLength.Graph.entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.positive : ∀ {ι : Type u_1} (G : LeastLength.Graph ι), 0 < G.mu
+'LeastLength.Graph.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.right_gap : ∀ {ι : Type u_1} (G : LeastLength.Graph ι) {x y : ℝ} (s : Finset ι),
+  x < y → ∃ c, x < c ∧ c ≤ y ∧ ∀ i ∈ s, x < G.jump i → c ≤ G.jump i
+'LeastLength.Graph.right_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.left_gap : ∀ {ι : Type u_1} (G : LeastLength.Graph ι) {x y : ℝ} (s : Finset ι),
+  x < y → ∃ c, x ≤ c ∧ c < y ∧ ∀ i ∈ s, G.jump i < y → G.jump i ≤ c
+'LeastLength.Graph.left_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.attained : ∀ {ι : Type u_1} (G : LeastLength.Graph ι), G.low G.mu ≤ G.mu
+'LeastLength.Graph.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.ceiling : ∀ {ι : Type u_1} (G : LeastLength.Graph ι), G.mu ≤ G.high G.mu
+'LeastLength.Graph.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.test : ∀ {ι : Type u_1} (G : LeastLength.Graph ι) {x : ℝ}, 0 < x → (G.low x ≤ x ↔ G.mu ≤ x)
+'LeastLength.Graph.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Graph.characterize : ∀ {ι : Type u_1} (G : LeastLength.Graph ι) {x : ℝ},
+  0 < x → (G.mu = x ↔ G.low x ≤ x ∧ x ≤ G.high x)
+'LeastLength.Graph.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.base : ∀ {r : LeastLength.Row}, LeastLength.Valid r → 1 < r.1
+'LeastLength.Valid.base' depends on axioms: [propext]
+@LeastLength.Valid.pos : ∀ {r : LeastLength.Row}, LeastLength.Valid r → 0 < r.1
+'LeastLength.Valid.pos' depends on axioms: [propext]
+@LeastLength.Valid.pos_real : ∀ {r : LeastLength.Row}, LeastLength.Valid r → 0 < ↑r.1
+'LeastLength.Valid.pos_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.le_power : ∀ {r : LeastLength.Row}, LeastLength.Valid r → r.1 ≤ LeastLength.power r
+'LeastLength.Valid.le_power' depends on axioms: [propext]
+@LeastLength.Valid.ph_pos : ∀ {r : LeastLength.Row}, LeastLength.Valid r → 0 < LeastLength.ph r
+'LeastLength.Valid.ph_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.real_ph : ∀ {r : LeastLength.Row}, LeastLength.Valid r → 0 < ↑(LeastLength.ph r)
+'LeastLength.Valid.real_ph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.ph_eq : ∀ {r : LeastLength.Row}, LeastLength.Valid r → LeastLength.ph r = r.1 ^ (r.2 - 1) * (r.1 - 1)
+'LeastLength.Valid.ph_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.le_ph : ∀ {r : LeastLength.Row}, LeastLength.Valid r → r.1 - 1 ≤ LeastLength.ph r
+'LeastLength.Valid.le_ph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.ph_bound : ∀ {r : LeastLength.Row},
+  LeastLength.Valid r → 2 * LeastLength.power r ≤ 3 * LeastLength.ph r
+'LeastLength.Valid.ph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.pow_ph : ∀ {r : LeastLength.Row}, LeastLength.Valid r → r.1 ≤ 2 ^ LeastLength.ph r
+'LeastLength.Valid.pow_ph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.mem_box : ∀ {r : LeastLength.Row} {k : ℕ},
+  r ∈ LeastLength.box k ↔ LeastLength.Valid r ∧ LeastLength.power r ≤ LeastLength.cutoff k
+'LeastLength.mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.anchor : ∀ {k : ℕ}, 0 < k → (3, 1) ∈ LeastLength.box k
+'LeastLength.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.weight_pos : ∀ {r : LeastLength.Row}, LeastLength.Valid r → 0 < LeastLength.weight r
+'LeastLength.Valid.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Valid.price_pos : ∀ {r : LeastLength.Row} {k : ℕ}, LeastLength.Valid r → 0 < k → 0 < LeastLength.price k r
+'LeastLength.Valid.price_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.strict_cross : ∀ {r : LeastLength.Row} (k : ℕ),
+  LeastLength.Valid r → ∀ {x : ℝ}, 0 < x → (x < LeastLength.price k r ↔ LeastLength.threshold r < ↑k / x)
+'LeastLength.strict_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.closed_cross : ∀ {r : LeastLength.Row} (k : ℕ),
+  LeastLength.Valid r → ∀ {x : ℝ}, 0 < x → (x ≤ LeastLength.price k r ↔ LeastLength.threshold r ≤ ↑k / x)
+'LeastLength.closed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.square_le_pow : ∀ {u : ℕ}, 4 ≤ u → u ^ 2 ≤ 2 ^ u
+'LeastLength.square_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.past_cutoff : ∀ {k u : ℕ}, 0 < k → LeastLength.cutoff k < u → u < 2 ^ (u / (3 * k))
+'LeastLength.past_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.excluded : ∀ {k : ℕ} {r : LeastLength.Row},
+  0 < k → LeastLength.Valid r → LeastLength.cutoff k < LeastLength.power r → r.1 ^ (2 * k) < 2 ^ LeastLength.ph r
+'LeastLength.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.excluded_at_two : ∀ {k : ℕ} {r : LeastLength.Row},
+  0 < k → LeastLength.Valid r → LeastLength.cutoff k < LeastLength.power r → r.1 ^ k < 2 ^ LeastLength.ph r
+'LeastLength.excluded_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.second_automatic : ∀ {k : ℕ} {r : LeastLength.Row} {n B : ℕ},
+  0 < k →
+    LeastLength.Valid r →
+      LeastLength.cutoff k < LeastLength.power r →
+        2 * k ≤ B * n → k ^ LeastLength.ph r * r.1 ^ k ≤ (B * n) ^ LeastLength.ph r
+'LeastLength.second_automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.basket_valid : ∀ {k n : ℕ} {r : LeastLength.Row}, r ∈ LeastLength.basket k n → LeastLength.Valid r
+'LeastLength.basket_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.factors_pos : ∀ {s : Finset LeastLength.Row}, (∀ i ∈ s, LeastLength.Valid i) → 0 < LeastLength.factors s
+'LeastLength.factors_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastLength.forced_pos : ∀ (k n : ℕ), 0 < LeastLength.forced k n
+'LeastLength.forced_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.log_factors : ∀ {s : Finset LeastLength.Row},
+  (∀ i ∈ s, LeastLength.Valid i) → Real.log ↑(LeastLength.factors s) = ∑ r ∈ s, LeastLength.weight r
+'LeastLength.log_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.first_iff : ∀ {n : ℕ} {r : LeastLength.Row} (k : ℕ),
+  0 < n → LeastLength.Valid r → (n ^ LeastLength.ph r < r.1 ^ k ↔ Real.log ↑n < LeastLength.price k r)
+'LeastLength.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.flip_iff : ∀ {n : ℕ} {r : LeastLength.Row} (k : ℕ),
+  0 < n → LeastLength.Valid r → (r.1 ^ k < n ^ LeastLength.ph r ↔ LeastLength.price k r < Real.log ↑n)
+'LeastLength.flip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.second_iff : ∀ {k n B : ℕ} {r : LeastLength.Row},
+  0 < k →
+    0 < n →
+      0 < B →
+        LeastLength.Valid r →
+          (k ^ LeastLength.ph r * r.1 ^ k ≤ (B * n) ^ LeastLength.ph r ↔
+            LeastLength.price k r ≤ Real.log ↑n - Real.log ↑k + Real.log ↑B)
+'LeastLength.second_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.basket_eq : ∀ {k n : ℕ} (hk : 0 < k),
+  0 < n → LeastLength.basket k n = (LeastLength.chart hk).strict (Real.log ↑n)
+'LeastLength.basket_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.log_forced : ∀ {k n : ℕ} (hk : 0 < k),
+  0 < n → Real.log ↑(LeastLength.forced k n) = (LeastLength.chart hk).low (Real.log ↑n)
+'LeastLength.log_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastLength.log_two_pos : 0 < Real.log 2 / 2
+'LeastLength.log_two_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.outside : ∀ {k : ℕ} {r : LeastLength.Row},
+  0 < k → LeastLength.Valid r → LeastLength.cutoff k < LeastLength.power r → LeastLength.price k r < Real.log 2 / 2
+'LeastLength.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.floor_bound : ∀ {k : ℕ} (hk : 0 < k), Real.log 2 / 2 < (LeastLength.chart hk).mu
+'LeastLength.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastLength.cap_exists : ∀ (v : ℝ), ∃ K, 0 < K ∧ v < ↑K / (Real.log 2 / 2)
+'LeastLength.cap_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.covered : ∀ {r : LeastLength.Row} {v : ℝ},
+  LeastLength.Valid r → LeastLength.threshold r ≤ v → r ∈ LeastLength.box (LeastLength.cap v)
+'LeastLength.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.mem_below : ∀ {r : LeastLength.Row} {v : ℝ},
+  r ∈ LeastLength.below v ↔ LeastLength.Valid r ∧ LeastLength.threshold r < v
+'LeastLength.mem_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.mem_through : ∀ {r : LeastLength.Row} {v : ℝ},
+  r ∈ LeastLength.through v ↔ LeastLength.Valid r ∧ LeastLength.threshold r ≤ v
+'LeastLength.mem_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.before : ∀ {v w : ℝ}, v < w → LeastLength.plus v ≤ LeastLength.minus w
+'LeastLength.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.ordered : ∀ {v w : ℝ}, v ≤ w → LeastLength.minus v ≤ LeastLength.minus w
+'LeastLength.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.strict_full : ∀ {k : ℕ} {x : ℝ} (hk : 0 < k),
+  Real.log 2 / 2 ≤ x → (LeastLength.chart hk).strict x = LeastLength.below (↑k / x)
+'LeastLength.strict_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.closed_full : ∀ {k : ℕ} {x : ℝ} (hk : 0 < k),
+  Real.log 2 / 2 ≤ x → (LeastLength.chart hk).closed x = LeastLength.through (↑k / x)
+'LeastLength.closed_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.finite_at : ∀ {k : ℕ} {x : ℝ} (hk : 0 < k),
+  Real.log 2 / 2 ≤ x →
+    (LeastLength.chart hk).low x = LeastLength.minus (↑k / x) ∧
+      (LeastLength.chart hk).high x = LeastLength.plus (↑k / x)
+'LeastLength.finite_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.crossing_least : ∀ {k : ℕ} {x : ℝ},
+  0 < k → 0 < x → LeastLength.minus (↑k / x) ≤ x ∧ x ≤ LeastLength.plus (↑k / x) → IsLeast (LeastLength.feasible k) x
+'LeastLength.crossing_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.identify : ∀ {k : ℕ} (hk : 0 < k), LeastLength.mu k = (LeastLength.chart hk).mu
+'LeastLength.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.mu_pos : ∀ {k : ℕ}, 0 < k → 0 < LeastLength.mu k
+'LeastLength.mu_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.completed : ∀ {k : ℕ},
+  0 < k →
+    LeastLength.minus (↑k / LeastLength.mu k) ≤ LeastLength.mu k ∧
+      LeastLength.mu k ≤ LeastLength.plus (↑k / LeastLength.mu k)
+'LeastLength.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.characterize : ∀ {k : ℕ} {x v : ℝ},
+  0 < k → 0 < x → ↑k = v * x → (LeastLength.mu k = x ↔ LeastLength.minus v ≤ x ∧ x ≤ LeastLength.plus v)
+'LeastLength.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.criterion : ∀ {k : ℕ} {x : ℝ}, 0 < k → 0 < x → (LeastLength.mu k ≤ x ↔ LeastLength.minus (↑k / x) ≤ x)
+'LeastLength.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.log_floor : ∀ {n : ℕ}, 1 < n → Real.log 2 / 2 ≤ Real.log ↑n
+'LeastLength.log_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.all_basket : ∀ {k n : ℕ}, 0 < k → 1 < n → LeastLength.basket k n = LeastLength.below (↑k / Real.log ↑n)
+'LeastLength.all_basket' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.all_test : ∀ {k n : ℕ},
+  0 < k →
+    1 < n → ∀ {r : LeastLength.Row}, r ∈ LeastLength.basket k n ↔ LeastLength.Valid r ∧ n ^ LeastLength.ph r < r.1 ^ k
+'LeastLength.all_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.full_cost : ∀ {k n : ℕ},
+  0 < k → 1 < n → Real.log ↑(LeastLength.forced k n) = LeastLength.minus (↑k / Real.log ↑n)
+'LeastLength.full_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.lower_test : ∀ {k n : ℕ}, 0 < k → 1 < n → (LeastLength.lower k ≤ ↑n ↔ LeastLength.forced k n ≤ n)
+'LeastLength.lower_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastLength.empty_at : ∀ (k : ℕ), LeastLength.basket k (2 ^ k) = ∅
+'LeastLength.empty_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.search_exists : ∀ {k : ℕ}, 0 < k → ∃ b, 0 < b ∧ LeastLength.forced k (2 ^ b) ≤ 2 ^ b
+'LeastLength.search_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.first_bounds : ∀ {k : ℕ} (hk : 0 < k), 0 < LeastLength.first hk ∧ LeastLength.first hk ≤ k
+'LeastLength.first_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.bracket : ∀ {k : ℕ} (hk : 0 < k),
+  2 ^ (LeastLength.first hk - 1) < LeastLength.lower k ∧ LeastLength.lower k ≤ 2 ^ LeastLength.first hk
+'LeastLength.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.integer_bracket : ∀ {k : ℕ},
+  0 < k →
+    ∃ b,
+      0 < b ∧
+        b ≤ k ∧
+          LeastLength.forced k (2 ^ b) ≤ 2 ^ b ∧
+            (∀ (j : ℕ), 0 < j → j < b → 2 ^ j < LeastLength.forced k (2 ^ j)) ∧
+              2 ^ (b - 1) < LeastLength.lower k ∧ LeastLength.lower k ≤ 2 ^ b
+'LeastLength.integer_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.factor_count : ∀ {s : Finset LeastLength.Row},
+  (∀ i ∈ s, LeastLength.Valid i) → ∀ (p : ℕ), (LeastLength.factors s).factorization p = (LeastLength.fiber s p).card
+'LeastLength.factor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.factors_dvd : ∀ {s : Finset LeastLength.Row} {n : ℕ},
+  0 < n → (∀ i ∈ s, LeastLength.Valid i) → (∀ i ∈ s, LeastLength.power i ∣ n) → LeastLength.factors s ∣ n
+'LeastLength.factors_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.factors_odd : ∀ {s : Finset LeastLength.Row}, (∀ i ∈ s, LeastLength.Valid i) → Odd (LeastLength.factors s)
+'LeastLength.factors_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.whole_power : ∀ {s : Finset LeastLength.Row} {p a : ℕ},
+  (∀ i ∈ s, LeastLength.Valid i) → Nat.Prime p → (∀ (b : ℕ), 0 < b → b ≤ a → (p, b) ∈ s) → p ^ a ∣ LeastLength.factors s
+'LeastLength.whole_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastLength.U_gt : ∀ (k : ℕ), k < LeastLength.U k
+'LeastLength.U_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastLength.U_pos : ∀ (k : ℕ), 0 < LeastLength.U k
+'LeastLength.U_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.U_dvd : ∀ {k : ℕ}, 0 < k → ∀ {a : ℕ}, k < 2 ^ a → LeastLength.U k ∣ 2 ^ a
+'LeastLength.U_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.least_two : ∀ {k : ℕ}, 0 < k → IsLeast {x | k < x ∧ ∃ a, x = 2 ^ a} (LeastLength.U k)
+'LeastLength.least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.candidate_gt : ∀ {k m : ℕ}, 0 < k → 0 < m → 1 < LeastLength.candidate k m
+'LeastLength.candidate_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.forced_dvd : ∀ {k n z : ℕ}, 0 < z → z ≤ n → LeastLength.OddLaw k z → LeastLength.forced k n ∣ z
+'LeastLength.forced_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.compulsory : ∀ {k n z : ℕ},
+  0 < k → 0 < z → z ≤ n → LeastLength.Required k z → LeastLength.U k * LeastLength.forced k n ∣ z
+'LeastLength.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.all_shorter : ∀ {k m z : ℕ},
+  0 < k →
+    0 < z →
+      z ≤ LeastLength.candidate k m →
+        m = LeastLength.forced k (LeastLength.candidate k m) → LeastLength.Required k z → LeastLength.candidate k m ∣ z
+'LeastLength.all_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.arithmetic_lower : ∀ {k z : ℕ}, 0 < k → 0 < z → LeastLength.Required k z → LeastLength.lower k ≤ ↑z
+'LeastLength.arithmetic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.missing_valid : ∀ {p : ℕ} (m : ℕ), Nat.Prime p → 2 < p → LeastLength.Valid (LeastLength.missing m p)
+'LeastLength.missing_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.first_missing : ∀ {m p : ℕ},
+  0 < m →
+    Nat.Prime p →
+      ¬LeastLength.power (LeastLength.missing m p) ∣ m ∧ ∀ (a : ℕ), p ^ a ∣ m ↔ a < (LeastLength.missing m p).2
+'LeastLength.first_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.cut_second : ∀ {k m n B : ℕ},
+  0 < k → 2 * k ≤ B * n → (LeastLength.checked k m n B ↔ LeastLength.second k m n B)
+'LeastLength.cut_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.convert_second : ∀ {k m n B : ℕ},
+  0 < k →
+    0 < n → 0 < B → (LeastLength.second k m n B ↔ LeastLength.ceilingLaw k m (Real.log ↑n - Real.log ↑k + Real.log ↑B))
+'LeastLength.convert_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.tower : ∀ {p a b : ℕ}, Nat.Prime p → 0 < a → a ≤ b → LeastLength.ph (p, a) ≤ LeastLength.ph (p, b)
+'LeastLength.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.dyadic_part : ∀ {m a : ℕ}, 0 < m → Odd m → LeastLength.twoPart (2 ^ a * m) = 2 ^ a
+'LeastLength.dyadic_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.unchanged : ∀ {m p a : ℕ},
+  0 < m → Nat.Prime p → 2 < p → LeastLength.missing (2 ^ a * m) p = LeastLength.missing m p
+'LeastLength.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.scaling : ∀ {m a : ℕ} (k : ℕ),
+  0 < m → ∀ (x : ℝ), LeastLength.ceilingLaw k (2 ^ a * m) x ↔ LeastLength.ceilingLaw k m x
+'LeastLength.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.exact_second : ∀ {k m B : ℕ},
+  0 < k →
+    0 < m →
+      0 < B →
+        (LeastLength.second k m (LeastLength.candidate k m) B ↔
+          LeastLength.ceilingLaw k (LeastLength.candidate k m)
+            (Real.log ↑(LeastLength.candidate k m) - Real.log ↑k + Real.log ↑B))
+'LeastLength.exact_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.three_big : ∀ {k : ℕ}, 3 ≤ k → (2 * k - 1) ^ 2 < 3 ^ k
+'LeastLength.three_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.twice : ∀ {k m : ℕ},
+  0 < k → 0 < m → m = LeastLength.forced k (LeastLength.candidate k m) → 2 * k ≤ LeastLength.candidate k m
+'LeastLength.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.finite_exact : ∀ {k m B : ℕ},
+  0 < k →
+    0 < m →
+      0 < B →
+        m = LeastLength.forced k (LeastLength.candidate k m) →
+          (LeastLength.checked k m (LeastLength.candidate k m) B ↔
+            LeastLength.ceilingLaw k (LeastLength.candidate k m)
+              (Real.log ↑(LeastLength.candidate k m) - Real.log ↑k + Real.log ↑B))
+'LeastLength.finite_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.Reflected.ordinary : ∀ {k n : ℕ}, LeastLength.Reflected k n → LeastLength.Ordinary k n
+'LeastLength.Reflected.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.signs_reduce : ∀ {n : ℕ} {s : ℕ → ℤ},
+  LeastLength.Signs n s → LeastLength.red (LeastLength.poly n s) = LeastLength.series n
+'LeastLength.signs_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.series_dvd : ∀ {k n : ℕ} {s : ℕ → ℤ},
+  LeastLength.AtLeast k n s → (Polynomial.X - 1) ^ k ∣ LeastLength.series n
+'LeastLength.series_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeastLength.frobenius : ∀ (n : ℕ),
+  LeastLength.series n * (Polynomial.X - 1) =
+    (Polynomial.X - 1) ^ LeastLength.twoPart n * LeastLength.series (n / LeastLength.twoPart n) ^ LeastLength.twoPart n
+'LeastLength.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.odd_quotient : ∀ {n : ℕ},
+  0 < n → (Polynomial.evalRingHom 1) (LeastLength.series (n / LeastLength.twoPart n)) ≠ 0
+'LeastLength.odd_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.two_necessary : ∀ {k n : ℕ}, LeastLength.Ordinary k n → k < LeastLength.twoPart n
+'LeastLength.two_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.necessity : ∀ {k n : ℕ}, LeastLength.Ordinary k n → LeastLength.OddLaw k n → LeastLength.Required k n
+'LeastLength.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.first_odd : ∀ {k m : ℕ}, m = LeastLength.forced k (LeastLength.candidate k m) → Odd m
+'LeastLength.first_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.first_pos : ∀ {k m : ℕ}, m = LeastLength.forced k (LeastLength.candidate k m) → 0 < m
+'LeastLength.first_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.no_shorter : ∀ {k m : ℕ},
+  0 < k →
+    m = LeastLength.forced k (LeastLength.candidate k m) →
+      LeastLength.ShortLaw k (LeastLength.candidate k m) →
+        ∀ {z : ℕ}, LeastLength.Ordinary k z → LeastLength.candidate k m ≤ z
+'LeastLength.no_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.attained_minimum : ∀ {k m : ℕ},
+  0 < k →
+    m = LeastLength.forced k (LeastLength.candidate k m) →
+      LeastLength.ShortLaw k (LeastLength.candidate k m) →
+        LeastLength.Reflected k (LeastLength.candidate k m) → LeastLength.Minima k (LeastLength.candidate k m)
+'LeastLength.attained_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.dyadic_fit : ∀ {k m : ℕ} {δ : ℝ},
+  0 < m →
+    Odd m →
+      (1 + δ) * ↑k ≤ ↑(LeastLength.U k) →
+        1 / √(Real.log ↑(LeastLength.candidate k m)) ≤ δ →
+          ↑k * (1 + 1 / √(Real.log ↑(LeastLength.candidate k m))) ≤ ↑(LeastLength.twoPart (LeastLength.candidate k m))
+'LeastLength.dyadic_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.with_supply : ∀ {k m : ℕ} {C δ : ℝ},
+  0 < k →
+    m = LeastLength.forced k (LeastLength.candidate k m) →
+      LeastLength.ceilingLaw k (LeastLength.candidate k m) (Real.log ↑(LeastLength.candidate k m) - Real.log ↑k + C) →
+        (1 + δ) * ↑k ≤ ↑(LeastLength.U k) →
+          1 / √(Real.log ↑(LeastLength.candidate k m)) ≤ δ →
+            LeastLength.ShortLaw k (LeastLength.candidate k m) →
+              LeastLength.Supply k (LeastLength.candidate k m) C → LeastLength.Minima k (LeastLength.candidate k m)
+'LeastLength.with_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.downward : ∀ {x : ℝ} {r : LeastLength.Row},
+  r ∈ LeastLength.below x → ∀ {b : ℕ}, 0 < b → b ≤ r.2 → (r.1, b) ∈ LeastLength.below x
+'LeastLength.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.divides_product : ∀ {x : ℝ} {r : LeastLength.Row},
+  r ∈ LeastLength.below x → LeastLength.power r ∣ LeastLength.factors (LeastLength.below x)
+'LeastLength.divides_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.read_equal : ∀ {m : ℕ} {x : ℝ},
+  0 < m → Real.log ↑m = LeastLength.minus x → m = LeastLength.factors (LeastLength.below x)
+'LeastLength.read_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.read_first : ∀ {k m n : ℕ},
+  0 < k → 0 < m → 1 < n → (Real.log ↑m = LeastLength.minus (↑k / Real.log ↑n) ↔ m = LeastLength.forced k n)
+'LeastLength.read_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.missing_bound : ∀ {m : ℕ} {x : ℝ} (k : ℕ),
+  0 < m → 0 < x → Real.log ↑m = LeastLength.minus (↑k / x) → LeastLength.ceilingLaw k m x
+'LeastLength.missing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.graph_bounds : ∀ {k m : ℕ},
+  0 < k →
+    0 < m →
+      m = LeastLength.forced k (LeastLength.candidate k m) →
+        LeastLength.mu k ≤ Real.log ↑(LeastLength.candidate k m) ∧ Real.log ↑m ≤ LeastLength.mu k
+'LeastLength.graph_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.plateau : ∀ {k m : ℕ},
+  0 < k →
+    0 < m →
+      ∀ {C : ℝ},
+        LeastLength.mu k ≤ Real.log ↑(LeastLength.candidate k m) - Real.log ↑k + C →
+          Real.log ↑m = LeastLength.minus (↑k / Real.log ↑(LeastLength.candidate k m)) →
+            Real.log ↑m = LeastLength.minus (↑k / LeastLength.mu k) →
+              m = LeastLength.forced k (LeastLength.candidate k m) ∧
+                LeastLength.ceilingLaw k (LeastLength.candidate k m)
+                  (Real.log ↑(LeastLength.candidate k m) - Real.log ↑k + C)
+'LeastLength.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.count_below : ∀ {x : ℝ} {r : LeastLength.Row},
+  LeastLength.Valid r → r ∉ LeastLength.below x → (LeastLength.fiber (LeastLength.below x) r.1).card < r.2
+'LeastLength.count_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.present_iff : ∀ {x : ℝ} {r : LeastLength.Row},
+  LeastLength.Valid r → (LeastLength.power r ∣ LeastLength.factors (LeastLength.below x) ↔ r ∈ LeastLength.below x)
+'LeastLength.present_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.forced_iff : ∀ {k n : ℕ} {r : LeastLength.Row},
+  0 < k → 1 < n → LeastLength.Valid r → (LeastLength.power r ∣ LeastLength.forced k n ↔ n ^ LeastLength.ph r < r.1 ^ k)
+'LeastLength.forced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.exact_threshold : ∀ {k m : ℕ} {r : LeastLength.Row},
+  0 < k →
+    0 < m →
+      m = LeastLength.forced k (LeastLength.candidate k m) →
+        LeastLength.Valid r → (LeastLength.power r ∣ m ↔ LeastLength.candidate k m ^ LeastLength.ph r < r.1 ^ k)
+'LeastLength.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.integer_minimum : ∀ {k m B : ℕ} {δ : ℝ},
+  0 < k →
+    0 < B →
+      m = LeastLength.forced k (LeastLength.candidate k m) →
+        LeastLength.checked k m (LeastLength.candidate k m) B →
+          (1 + δ) * ↑k ≤ ↑(LeastLength.U k) →
+            1 / √(Real.log ↑(LeastLength.candidate k m)) ≤ δ →
+              LeastLength.ShortLaw k (LeastLength.candidate k m) →
+                LeastLength.Supply k (LeastLength.candidate k m) (Real.log ↑B) →
+                  LeastLength.Minima k (LeastLength.candidate k m)
+'LeastLength.integer_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.graph_minimum : ∀ {k m : ℕ} {C δ : ℝ},
+  0 < k →
+    0 < m →
+      (1 + δ) * ↑k ≤ ↑(LeastLength.U k) →
+        1 / √(Real.log ↑(LeastLength.candidate k m)) ≤ δ →
+          LeastLength.mu k ≤ Real.log ↑(LeastLength.candidate k m) - Real.log ↑k + C →
+            Real.log ↑m = LeastLength.minus (↑k / Real.log ↑(LeastLength.candidate k m)) →
+              Real.log ↑m = LeastLength.minus (↑k / LeastLength.mu k) →
+                LeastLength.ShortLaw k (LeastLength.candidate k m) →
+                  LeastLength.Supply k (LeastLength.candidate k m) C → LeastLength.Minima k (LeastLength.candidate k m)
+'LeastLength.graph_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeastLength.certificate : ∀ {k m B : ℕ},
+  0 < k →
+    0 < B →
+      m = LeastLength.forced k (LeastLength.candidate k m) →
+        Odd m ∧
+          2 * k ≤ LeastLength.candidate k m ∧
+            LeastLength.twoPart (LeastLength.candidate k m) = LeastLength.U k ∧
+              (∀ (r : LeastLength.Row),
+                  LeastLength.Valid r →
+                    (LeastLength.power r ∣ m ↔ LeastLength.candidate k m ^ LeastLength.ph r < r.1 ^ k)) ∧
+                (∀ (p : ℕ),
+                    Nat.Prime p →
+                      2 < p →
+                        LeastLength.missing (LeastLength.candidate k m) p = LeastLength.missing m p ∧
+                          ¬LeastLength.power (LeastLength.missing m p) ∣ m ∧
+                            ∀ (a : ℕ), p ^ a ∣ m ↔ a < (LeastLength.missing m p).2) ∧
+                  (LeastLength.checked k m (LeastLength.candidate k m) B ↔
+                      LeastLength.ceilingLaw k (LeastLength.candidate k m)
+                        (Real.log ↑(LeastLength.candidate k m) - Real.log ↑k + Real.log ↑B)) ∧
+                    LeastLength.mu k ≤ Real.log ↑(LeastLength.candidate k m) ∧ Real.log ↑m ≤ LeastLength.mu k
+'LeastLength.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 17 named axiom checks 123
+Project proof includes 165 theorem declarations in 17 modules.
+Ignored 57 nonlogical compiler entries. All logical roots 230.
+Checked LeastLength.Graph.characterize with 6799 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.Graph.attained, LeastLength.Graph.ceiling, LeastLength.Graph.entry_le, LeastLength.Graph.left_gap, LeastLength.Graph.right_gap]
+  Excluded [LeastLength.anchor, LeastLength.closed_cross]
+Checked LeastLength.characterize with 13916 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.mem_below, LeastLength.mem_through, LeastLength.covered, LeastLength.outside, LeastLength.excluded, LeastLength.past_cutoff, LeastLength.Graph.attained, LeastLength.Graph.ceiling, LeastLength.completed, LeastLength.crossing_least, LeastLength.identify]
+  Excluded [LeastLength.integer_bracket, LeastLength.two_necessary]
+Checked LeastLength.integer_bracket with 13998 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.lower_test, LeastLength.criterion, LeastLength.first_bounds, LeastLength.empty_at, LeastLength.Valid.pow_ph, LeastLength.full_cost, LeastLength.strict_full, LeastLength.identify]
+  Excluded [LeastLength.compulsory, LeastLength.two_necessary]
+Checked LeastLength.compulsory with 5946 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.factors_dvd, LeastLength.factor_count, LeastLength.factors_odd, LeastLength.U_dvd, LeastLength.forced_dvd]
+  Excluded [LeastLength.graph_bounds, LeastLength.first_missing, LeastLength.two_necessary]
+Checked LeastLength.two_necessary with 8276 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.signs_reduce, LeastLength.series_dvd, LeastLength.frobenius, LeastLength.odd_quotient]
+  Excluded [LeastLength.compulsory, LeastLength.graph_bounds]
+Checked LeastLength.finite_exact with 14209 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.twice, LeastLength.three_big, LeastLength.cut_second, LeastLength.second_automatic, LeastLength.exact_second, LeastLength.unchanged, LeastLength.second_iff]
+  Excluded [LeastLength.read_first, LeastLength.graph_bounds, LeastLength.two_necessary]
+Checked LeastLength.certificate with 14704 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.finite_exact, LeastLength.first_missing, LeastLength.exact_threshold, LeastLength.downward, LeastLength.count_below, LeastLength.graph_bounds]
+  Excluded [LeastLength.two_necessary, LeastLength.attained_minimum]
+Checked LeastLength.attained_minimum with 8515 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.no_shorter, LeastLength.necessity, LeastLength.two_necessary, LeastLength.all_shorter, LeastLength.compulsory]
+  Excluded [LeastLength.finite_exact, LeastLength.plateau, LeastLength.dyadic_fit]
+Checked LeastLength.integer_minimum with 15963 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.with_supply, LeastLength.attained_minimum, LeastLength.dyadic_fit, LeastLength.dyadic_part, LeastLength.two_necessary, LeastLength.compulsory, LeastLength.finite_exact]
+  Excluded [LeastLength.plateau, LeastLength.graph_bounds, LeastLength.crossing_least]
+Checked LeastLength.graph_minimum with 16055 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [LeastLength.with_supply, LeastLength.attained_minimum, LeastLength.dyadic_fit, LeastLength.two_necessary, LeastLength.compulsory, LeastLength.plateau, LeastLength.read_first, LeastLength.missing_bound, LeastLength.downward, LeastLength.whole_power]
+  Excluded [LeastLength.finite_exact, LeastLength.three_big]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 16162 declarations including transitive dependencies.
+Replayed 7900 entries in 250 batches.
+Replayed 12492 entries in 500 batches.
+Kernel accepted 16159 entries in 678 batches. Verified 16162 types.
+Rehashed all verification inputs. Verification passed.
+Temporary environment released.

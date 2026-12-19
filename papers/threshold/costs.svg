@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="668.6" height="201.2" viewBox="0 0 495.28 149">
+<polygon stroke="#B3C9C9" stroke-width="0" fill="#F3F8F9" points="0.000,0.000 495.276,0.000 495.276,149.000 0.000,149.000"/>
+<text x="21" y="18" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">r</text>
+<text x="89" y="18" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">n ≡ ±1</text>
+<text x="198" y="18" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">n ≡ ±2</text>
+<text x="308" y="18" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">n ≡ ±4</text>
+<text x="418" y="18" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">C by column</text>
+<polyline stroke="#B3C9C9" stroke-width="0.75" fill="none" points="6.000,24.000 489.276,24.000"/>
+<text x="21" y="39" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">0</text>
+<text x="89" y="39" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−1, 0, 2)</text>
+<text x="198" y="39" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(0, 0, 1)</text>
+<text x="308" y="39" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−1, 0, −1)</text>
+<text x="418" y="39" text-anchor="middle" font-size="11.7" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">(1, 0, 1)</text>
+<polygon stroke="#B3C9C9" stroke-width="0" fill="#E7F1F1" points="5.000,45.000 490.276,45.000 490.276,64.000 5.000,64.000"/>
+<text x="21" y="59" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">1</text>
+<text x="89" y="59" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−1, −2, 0)</text>
+<text x="198" y="59" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(0, 0, 1)</text>
+<text x="308" y="59" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−1, 0, 1)</text>
+<text x="418" y="59" text-anchor="middle" font-size="11.7" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">(2, 2, 2)</text>
+<text x="21" y="79" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">2</text>
+<text x="89" y="79" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−1, −2, 0)</text>
+<text x="198" y="79" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(2, 0, 1)</text>
+<text x="308" y="79" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−1, 0, 1)</text>
+<text x="418" y="79" text-anchor="middle" font-size="11.7" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">(1, 4, 1)</text>
+<polygon stroke="#B3C9C9" stroke-width="0" fill="#E7F1F1" points="5.000,85.000 490.276,85.000 490.276,104.000 5.000,104.000"/>
+<text x="21" y="99" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">3</text>
+<text x="89" y="99" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−1, 0, 0)</text>
+<text x="198" y="99" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(0, −2, −1)</text>
+<text x="308" y="99" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−1, 0, −3)</text>
+<text x="418" y="99" text-anchor="middle" font-size="11.7" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">(0, 3, 3)</text>
+<text x="21" y="119" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">4</text>
+<text x="89" y="119" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−3, 2, −2)</text>
+<text x="198" y="119" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(0, 2, 1)</text>
+<text x="308" y="119" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−3, 2, 1)</text>
+<text x="418" y="119" text-anchor="middle" font-size="11.7" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">(3, 0, 3)</text>
+<polygon stroke="#B3C9C9" stroke-width="0" fill="#E7F1F1" points="5.000,125.000 490.276,125.000 490.276,144.000 5.000,144.000"/>
+<text x="21" y="139" text-anchor="middle" font-size="11.3" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">5</text>
+<text x="89" y="139" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(1, −2, 2)</text>
+<text x="198" y="139" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(−2, −2, −1)</text>
+<text x="308" y="139" text-anchor="middle" font-size="11.6" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">(1, −2, −1)</text>
+<text x="418" y="139" text-anchor="middle" font-size="11.7" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">(6, 3, 3)</text>
+<polyline stroke="#B3C9C9" stroke-width="0.75" fill="none" points="357.000,5.000 357.000,145.000"/>
+</svg>

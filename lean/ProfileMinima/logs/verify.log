@@ -1,0 +1,807 @@
+Checked verification inventory 15415a5bd6a07ab3d36f79eece94531768c0955f942deff35b75230d6957333e
+Verified original archive digests and revision tags 11
+Verified original Mathlib cache files 1073 b7c1e2c2358f81ffee115d86cc24373912d37dc77d295c86fa1ce78820834c93
+Extracted lean.zip 4614
+Extracted leantar.zip 1
+Extracted mathlib.zip 6816
+Extracted plausible.zip 18
+Extracted LeanSearchClient.zip 16
+Extracted importGraph.zip 33
+Extracted proofwidgets.zip 76
+Extracted aesop.zip 249
+Extracted Qq.zip 34
+Extracted batteries.zip 252
+Extracted Cli.zip 12
+profile minima finite verification
+Checked project verification files 28 15415a5bd6a07ab3d36f79eece94531768c0955f942deff35b75230d6957333e
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Nine/Rows
+Building Nine/Differences
+Building Nine/Thirds
+Building Nine/Lattice
+Building Nine/Exchange
+Building Nine/Projection
+Building Nine/Caps
+Building Nine/Parities
+Building Nine/Gain
+Building Nine/Arithmetic
+Building Nine/Witness
+Building Nine/Constraints
+Building Nine/Exclusion
+Building Nine/Lower
+Building Nine/Table
+Building Nine/Bottleneck
+Building Nine/Profiles
+Building Nine/Maxima
+Building Nine/Polynomial
+Building Nine/Rotate
+Building Nine/Interpretation
+Building Nine/Formula
+Building Nine/Thresholds
+Building Nine/Audit
+def Nine.diff : {n : ℕ} → [inst : NeZero n] → Nine.Row n → Nine.Row n :=
+fun {n} [NeZero n] x i => x (i - 1) - x i
+def Nine.delta : {n : ℕ} → [inst : NeZero n] → ℕ → Nine.Row n → Nine.Row n :=
+fun {n} [NeZero n] x x_1 =>
+  Nat.brecOn (motive := fun x => Nine.Row n → Nine.Row n) x
+    (fun x f x_2 =>
+      (match (motive := (x : ℕ) → Nine.Row n → Nat.below (motive := fun x => Nine.Row n → Nine.Row n) x → Nine.Row n) x,
+          x_2 with
+        | 0, x => fun x_3 => x
+        | d.succ, x => fun x_3 => Nine.diff (x_3.1 x))
+        f)
+    x_1
+def Nine.Cyclic : {n : ℕ} → [inst : NeZero n] → ℕ → Nine.Row n → Prop :=
+fun {n} [NeZero n] k x => ∃ y, Nine.delta k y = x
+def Nine.proj : Nine.Vec → Nine.Triple :=
+fun x => ![x 0 + x 3 + x 6, x 1 + x 4 + x 7, x 2 + x 5 + x 8]
+def Nine.Flat : Nine.Vec → Prop :=
+fun x => Nine.proj x = 0
+def Nine.Layer : ℕ → Nine.Vec → Prop :=
+fun a x => ∃ z, Nine.Flat z ∧ Nine.delta a z = x
+def Nine.power : ℕ → ℤ :=
+fun g => 3 ^ g
+def Nine.order : ℕ → Nine.Remainder → ℕ :=
+fun g r => 6 * (g + 1) + ↑r
+def Nine.forward : Nine.Vec → Nine.Vec :=
+fun x =>
+  Nine.pack (7 * x 0 - 5 * x 1 + 2 * x 2 + 7 * x 3 - 7 * x 4 + 7 * x 5)
+    (-7 * x 0 + 7 * x 1 - 5 * x 2 - 5 * x 3 + 7 * x 4 - 7 * x 5)
+    (7 * x 0 - 7 * x 1 + 7 * x 2 + 2 * x 3 - 5 * x 4 + 7 * x 5) (-7 * x 0 + 7 * x 1 - 7 * x 2 + 2 * x 4 - 5 * x 5)
+    (5 * x 0 - 7 * x 1 + 7 * x 2 - 2 * x 3 + 2 * x 5) (-2 * x 0 + 5 * x 1 - 7 * x 2 + 5 * x 3 - 2 * x 4)
+def Nine.inverse : Nine.Vec → Nine.Vec :=
+fun x =>
+  Nine.pack (-7 * x 1 - 11 * x 2 - 10 * x 3 - 11 * x 4 - 7 * x 5) (7 * x 0 - 7 * x 2 - 4 * x 3 - 10 * x 4 - 11 * x 5)
+    (11 * x 0 + 7 * x 1 + 4 * x 3 - 4 * x 4 - 10 * x 5) (10 * x 0 + 11 * x 1 + 7 * x 2 + 10 * x 3 + 4 * x 4 - 4 * x 5)
+    (4 * x 0 + 10 * x 1 + 11 * x 2 + 11 * x 3 + 10 * x 4 + 4 * x 5)
+    (-4 * x 0 + 4 * x 1 + 10 * x 2 + 7 * x 3 + 11 * x 4 + 10 * x 5)
+def Nine.height : Nine.Remainder → ℤ :=
+fun r => if Nine.oddRow r then 1 else 2
+def Nine.shape : Nine.Remainder → Nine.Triple :=
+fun r => if Nine.oddRow r then ![0, 1, -1] else ![-2, 1, 1]
+def Nine.band : Nine.Remainder → Nine.Vec :=
+fun r => if Nine.oddRow r then ![0, 1, -1, 0, 1, -1, 0, 1, -1] else ![-2, 1, 1, -2, 1, 1, -2, 1, 1]
+def Nine.unitCost : ℕ → Nine.Remainder → ℤ :=
+fun g r => 3 ^ (2 * g + 1 + ↑r / 2 + ↑r % 2)
+def Nine.scale : ℕ → Nine.Remainder → ℤ :=
+fun g r => Nine.power g * Nine.unitCost g r
+def Nine.target : ℕ → Nine.Remainder → Nine.Triple :=
+fun g r => (3 * Nine.scale g r) • Nine.shape r
+def Nine.build : ℕ → Nine.Remainder → Nine.Vec → Nine.Vec :=
+fun g r v => Nine.power g • (Nine.unitCost g r • Nine.band r + v)
+def Nine.size : ℕ → Fin 9 → ℕ :=
+fun n i => {j ∈ Finset.range n | j % 9 = ↑i}.card
+def Nine.res : ℕ → Fin 9 :=
+fun n => ⟨n % 9, ⋯⟩
+def Nine.center : Fin 9 → Fin 9 :=
+fun d => 5 * (d - 1)
+def Nine.wanted : Fin 9 → Fin 9 → ℤ :=
+fun d i => (↑↑d + if ↑(Nine.center d + i) < ↑d then 1 else 0) % 2
+def Nine.member : Nine.Column → Fin 9 → Prop :=
+fun c d => d = Nine.res (2 ^ ↑c) ∨ d = -Nine.res (2 ^ ↑c)
+def Nine.Mirror : Nine.Remainder → Nine.Vec → Prop :=
+fun r x => ∀ (i : Fin 9), x (-i) = Nine.sgn r * x i
+structure Nine.Profile (g : ℕ) (r : Nine.Remainder) (d : Fin 9) (x : Nine.Vec) : Prop
+number of parameters: 4
+fields:
+  Nine.Profile.power : Nine.Cyclic (Nine.order g r) x
+  Nine.Profile.parity : Nine.Parities d x
+constructor:
+  Nine.Profile.mk {g : ℕ} {r : Nine.Remainder} {d : Fin 9} {x : Nine.Vec} (power : Nine.Cyclic (Nine.order g r) x)
+    (parity : Nine.Parities d x) : Nine.Profile g r d x
+def Nine.first : Nine.Vec → ℤ :=
+fun x => 9 * Nine.peak x
+def Nine.mass : Nine.Vec → ℤ :=
+fun x => ∑ i, |x i|
+def Nine.central : Nine.Vec → ℤ :=
+fun x => |x 0| + |x 3| + |x 6|
+def Nine.params : Nine.Remainder → Nine.Column → Nine.Triple :=
+![![![-1, 0, 2], ![0, 0, 1], ![-1, 0, -1]], ![![-1, -2, 0], ![0, 0, 1], ![-1, 0, 1]],
+  ![![-1, -2, 0], ![2, 0, 1], ![-1, 0, 1]], ![![-1, 0, 0], ![0, -2, -1], ![-1, 0, -3]],
+  ![![-3, 2, -2], ![0, 2, 1], ![-3, 2, 1]], ![![1, -2, 2], ![-2, -2, -1], ![1, -2, -1]]]
+def Nine.adjust : Nine.Remainder → Nine.Triple → Nine.Vec :=
+fun r p =>
+  let a := p 1;
+  let b := p 2;
+  let x := if Nine.oddRow r then 3 * p 0 else p 0;
+  let s := Nine.sgn r;
+  let u := 2 * a - b;
+  let v := 2 * b - a;
+  let w := -a - b;
+  ![-x - s * x, u, s * w, x, v, s * v, s * x, w, s * u]
+def Nine.C : Nine.Remainder → Nine.Column → ℤ :=
+![![1, 0, 1], ![2, 2, 2], ![1, 4, 1], ![0, 3, 3], ![3, 0, 3], ![6, 3, 3]]
+def Nine.D : Nine.Column → ℤ :=
+![6, 0, 6]
+def Nine.worst : Nine.Remainder → ℤ :=
+![1, 2, 4, 3, 3, 6]
+def Nine.corr : Nine.Remainder → Nine.Vec → ℤ :=
+fun r v =>
+  if Nine.oddRow r then max (max (max (v 1) (v 4)) (v 7)) (max (max (-v 8) (-v 5)) (-v 2))
+  else max (max (-v 0) (-v 3)) (-v 6)
+def Nine.relevant : Nine.Remainder → Prop :=
+fun r => r = 1 ∨ r = 3
+structure Nine.Tests (r : Nine.Remainder) (c : Nine.Column) (v : Nine.Vec) : Prop
+number of parameters: 3
+fields:
+  Nine.Tests.flat : Nine.Flat v
+  Nine.Tests.parity : ∀ (i : Fin 9), v i % 2 = Nine.row r c i % 2
+  Nine.Tests.thirds : r ≠ 0 → ∀ (i : Fin 9), v i % 3 = Nine.row r c i % 3
+  Nine.Tests.extra : r = 5 → (v 4 - v 1) % 9 = (Nine.row r c 4 - Nine.row r c 1) % 9
+constructor:
+  Nine.Tests.mk {r : Nine.Remainder} {c : Nine.Column} {v : Nine.Vec} (flat : Nine.Flat v)
+    (parity : ∀ (i : Fin 9), v i % 2 = Nine.row r c i % 2)
+    (thirds : r ≠ 0 → ∀ (i : Fin 9), v i % 3 = Nine.row r c i % 3)
+    (extra : r = 5 → (v 4 - v 1) % 9 = (Nine.row r c 4 - Nine.row r c 1) % 9) : Nine.Tests r c v
+def Nine.Usable : ℕ → Nine.Remainder → Fin 9 → Bool → Nine.Vec → Prop :=
+fun g r d reflect x => Nine.Profile g r d x ∧ (reflect = true → Nine.Mirror r x)
+def Nine.costs : ℕ → Nine.Remainder → Fin 9 → Bool → (Nine.Vec → ℤ) → Set ℤ :=
+fun g r d reflect f => {a | ∃ x, Nine.Usable g r d reflect x ∧ f x = a}
+def Nine.minimaSet : ℕ → Nine.Remainder → Bool → (Nine.Vec → ℤ) → Set ℤ :=
+fun g r reflect f => {a | ∃ d, IsLeast (Nine.costs g r d reflect f) a}
+def Nine.encode : Nine.Vec → Polynomial ℤ :=
+fun x => ∑ i, Polynomial.C (x i) * Polynomial.X ^ ↑i
+def Nine.period : Polynomial ℤ :=
+Polynomial.X ^ 9 - 1
+def Nine.factor : Polynomial ℤ :=
+Polynomial.X - 1
+def Nine.Condition : ℕ → Nine.Vec → Prop :=
+fun k x => ∃ G, Nine.period ∣ Nine.encode x - Nine.factor ^ k * G
+def Nine.Original : ℕ → ℕ → Bool → Nine.Vec → Prop :=
+fun k n reflect x =>
+  Nine.Condition k x ∧
+    (∀ (i : Fin 9), x i % 2 = ↑(Nine.size n i) % 2) ∧
+      (reflect = true → ∀ (i : Fin 9), x (Nine.res n - 1 - i) = (-1) ^ k * x i)
+def Nine.objectives : ℕ → ℕ → Bool → (Nine.Vec → ℤ) → Set ℤ :=
+fun k n reflect f => {a | ∃ x, Nine.Original k n reflect x ∧ f x = a}
+def Nine.localMinima : ℕ → Bool → (Nine.Vec → ℤ) → Set ℤ :=
+fun k reflect f => {a | ∃ n, 0 < n ∧ n % 2 = 0 ∧ IsLeast (Nine.objectives k n reflect f) a}
+def Nine.leading : ℕ → ℤ :=
+fun k => if k % 2 = 1 then 3 ^ (k / 2 + 1) else 2 * 3 ^ (k / 2)
+def Nine.firstFormula : ℕ → ℤ → ℤ :=
+fun k a => Nine.leading k + 3 * a * 3 ^ (k / 6)
+def Nine.massFormula : ℕ → ℤ → ℤ :=
+fun k b => 2 * 3 ^ (k / 2) + 3 ^ (k / 6 - 1) * b
+@Nine.delta_add : ∀ {n : ℕ} [inst : NeZero n] (a b : ℕ) (x : Nine.Row n),
+  Nine.delta (a + b) x = Nine.delta a (Nine.delta b x)
+'Nine.delta_add' depends on axioms: [propext]
+@Nine.delta_succ : ∀ {n : ℕ} [inst : NeZero n] (a : ℕ) (x : Nine.Row n),
+  Nine.delta (a + 1) x = Nine.delta a (Nine.diff x)
+'Nine.delta_succ' depends on axioms: [propext]
+@Nine.diff_sub : ∀ {n : ℕ} [inst : NeZero n] (x y : Nine.Row n), Nine.diff (x - y) = Nine.diff x - Nine.diff y
+'Nine.diff_sub' depends on axioms: [propext, Quot.sound]
+@Nine.diff_smul : ∀ {n : ℕ} [inst : NeZero n] (t : ℤ) (x : Nine.Row n), Nine.diff (t • x) = t • Nine.diff x
+'Nine.diff_smul' depends on axioms: [propext, Quot.sound]
+@Nine.delta_sub : ∀ {n : ℕ} [inst : NeZero n] (a : ℕ) (x y : Nine.Row n),
+  Nine.delta a (x - y) = Nine.delta a x - Nine.delta a y
+'Nine.delta_sub' depends on axioms: [propext, Quot.sound]
+@Nine.delta_smul : ∀ {n : ℕ} [inst : NeZero n] (a : ℕ) (t : ℤ) (x : Nine.Row n),
+  Nine.delta a (t • x) = t • Nine.delta a x
+'Nine.delta_smul' depends on axioms: [propext, Quot.sound]
+@Nine.delta_neg : ∀ {n : ℕ} [inst : NeZero n] (a : ℕ) (x : Nine.Row n), Nine.delta a (-x) = -Nine.delta a x
+'Nine.delta_neg' depends on axioms: [propext, Quot.sound]
+@Nine.delta_sum : ∀ {n : ℕ} [inst : NeZero n] (a : ℕ) (x y : Nine.Row n),
+  Nine.delta a (x + y) = Nine.delta a x + Nine.delta a y
+'Nine.delta_sum' depends on axioms: [propext, Quot.sound]
+@Nine.Cyclic.sub : ∀ {n : ℕ} [inst : NeZero n] {x y : Nine.Row n} {a : ℕ},
+  Nine.Cyclic a x → Nine.Cyclic a y → Nine.Cyclic a (x - y)
+'Nine.Cyclic.sub' depends on axioms: [propext, Quot.sound]
+@Nine.Cyclic.add : ∀ {n : ℕ} [inst : NeZero n] {x y : Nine.Row n} {a : ℕ},
+  Nine.Cyclic a x → Nine.Cyclic a y → Nine.Cyclic a (x + y)
+'Nine.Cyclic.add' depends on axioms: [propext, Quot.sound]
+@Nine.Cyclic.smul : ∀ {n : ℕ} [inst : NeZero n] {x : Nine.Row n} {a : ℕ},
+  Nine.Cyclic a x → ∀ (t : ℤ), Nine.Cyclic a (t • x)
+'Nine.Cyclic.smul' depends on axioms: [propext, Quot.sound]
+@Nine.Cyclic.more : ∀ {n : ℕ} [inst : NeZero n] {x : Nine.Row n} {a : ℕ},
+  Nine.Cyclic a x → ∀ (b : ℕ), Nine.Cyclic (b + a) (Nine.delta b x)
+'Nine.Cyclic.more' depends on axioms: [propext]
+@Nine.Cyclic.less : ∀ {n : ℕ} [inst : NeZero n] {x : Nine.Row n} {a : ℕ},
+  Nine.Cyclic a x → ∀ {b : ℕ}, b ≤ a → Nine.Cyclic b x
+'Nine.Cyclic.less' depends on axioms: [propext]
+@Nine.Cyclic.neg : ∀ {n : ℕ} [inst : NeZero n] {x : Nine.Row n} {a : ℕ}, Nine.Cyclic a x → Nine.Cyclic a (-x)
+'Nine.Cyclic.neg' depends on axioms: [propext, Quot.sound]
+@Nine.cyclic_zero : ∀ {n : ℕ} [inst : NeZero n] (a : ℕ), Nine.Cyclic a 0
+'Nine.cyclic_zero' depends on axioms: [propext, Quot.sound]
+Nine.proj_diff : ∀ (x : Nine.Vec), Nine.proj (Nine.diff x) = Nine.diff (Nine.proj x)
+'Nine.proj_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.proj_delta : ∀ (k : ℕ) (x : Nine.Vec), Nine.proj (Nine.delta k x) = Nine.delta k (Nine.proj x)
+'Nine.proj_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.proj_sub : ∀ (x y : Nine.Vec), Nine.proj (x - y) = Nine.proj x - Nine.proj y
+'Nine.proj_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.proj_sum : ∀ (x y : Nine.Vec), Nine.proj (x + y) = Nine.proj x + Nine.proj y
+'Nine.proj_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.proj_smul : ∀ (t : ℤ) (x : Nine.Vec), Nine.proj (t • x) = t • Nine.proj x
+'Nine.proj_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.proj_neg : ∀ (x : Nine.Vec), Nine.proj (-x) = -Nine.proj x
+'Nine.proj_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.flat_iff : ∀ (x : Nine.Vec), Nine.Flat x ↔ x 0 + x 3 + x 6 = 0 ∧ x 1 + x 4 + x 7 = 0 ∧ x 2 + x 5 + x 8 = 0
+'Nine.flat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.Flat.delta : ∀ {x : Nine.Vec}, Nine.Flat x → ∀ (a : ℕ), Nine.Flat (Nine.delta a x)
+'Nine.Flat.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.sum3_diff : ∀ (x : Nine.Triple), Nine.sum3 (Nine.diff x) = 0
+'Nine.sum3_diff' depends on axioms: [propext]
+Nine.diff_inj : ∀ (x : Nine.Triple), Nine.sum3 x = 0 → Nine.diff x = 0 → x = 0
+'Nine.diff_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.inject : ∀ (x : Nine.Triple), Nine.sum3 x = 0 → ∀ (d : ℕ), Nine.delta d x = 0 → x = 0
+'Nine.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.antidifference : ∀ {x : Nine.Vec}, Nine.Flat x → Nine.diff (Nine.integral x) = x
+'Nine.antidifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.flat_power : ∀ {x : Nine.Vec},
+  Nine.Flat x → ∀ (k : ℕ), Nine.Cyclic (k + 1) x ↔ ∃ z, Nine.Flat z ∧ Nine.delta k z = x
+'Nine.flat_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.pack_flat : ∀ (a b c d e f : ℤ), Nine.Flat (Nine.pack a b c d e f)
+'Nine.pack_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.forward_flat : ∀ (x : Nine.Vec), Nine.Flat (Nine.forward x)
+'Nine.forward_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.inverse_flat : ∀ (x : Nine.Vec), Nine.Flat (Nine.inverse x)
+'Nine.inverse_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.six : ∀ {x : Nine.Vec}, Nine.Flat x → Nine.delta 6 x = 3 • Nine.forward x
+'Nine.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.back : ∀ {x : Nine.Vec}, Nine.Flat x → Nine.forward (Nine.inverse x) = x
+'Nine.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.undo_six : ∀ {x : Nine.Vec}, Nine.Flat x → Nine.delta 6 (Nine.inverse x) = 3 • x
+'Nine.undo_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.power_pos : ∀ (g : ℕ), 0 < Nine.power g
+'Nine.power_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.power_step : ∀ (g : ℕ), Nine.power (g + 1) = Nine.power g * 3
+'Nine.power_step' depends on axioms: [propext]
+Nine.order_step : ∀ (g : ℕ) (r : Nine.Remainder), Nine.order (g + 1) r = 6 + Nine.order g r
+'Nine.order_step' depends on axioms: [propext, Quot.sound]
+@Nine.Layer.flat : ∀ {a : ℕ} {x : Nine.Vec}, Nine.Layer a x → Nine.Flat x
+'Nine.Layer.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.Layer.cyclic : ∀ {a : ℕ} {x : Nine.Vec}, Nine.Layer a x → Nine.Cyclic (a + 1) x
+'Nine.Layer.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.Layer.less : ∀ {a b : ℕ} {x : Nine.Vec}, Nine.Layer a x → b ≤ a → Nine.Layer b x
+'Nine.Layer.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.layer_step : ∀ (a : ℕ) (x : Nine.Vec), Nine.Layer (a + 6) x ↔ ∃ z, Nine.Layer a z ∧ 3 • z = x
+'Nine.layer_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.layer_many : ∀ (g a : ℕ) (x : Nine.Vec), Nine.Layer (a + 6 * g) x ↔ ∃ z, Nine.Layer a z ∧ Nine.power g • z = x
+'Nine.layer_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.cyclic_flat : ∀ {x : Nine.Vec} (g : ℕ) (r : Nine.Remainder),
+  Nine.Flat x → (Nine.Cyclic (Nine.order g r) x ↔ ∃ z, Nine.Layer (5 + ↑r) z ∧ Nine.power g • z = x)
+'Nine.cyclic_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.same_projection : ∀ {g : ℕ} {r : Nine.Remainder} {x y : Nine.Vec},
+  Nine.Cyclic (Nine.order g r) x →
+    Nine.Cyclic (Nine.order g r) y → Nine.proj x = Nine.proj y → ∃ z, Nine.Layer (5 + ↑r) z ∧ x = y + Nine.power g • z
+'Nine.same_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.scale_layer : ∀ {x : Nine.Vec} (g : ℕ) (r : Nine.Remainder),
+  Nine.Layer (5 + ↑r) x → Nine.Cyclic (Nine.order g r) (Nine.power g • x)
+'Nine.scale_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.sgn_order : ∀ (g : ℕ) (r : Nine.Remainder), (-1) ^ Nine.order g r = Nine.sgn r
+'Nine.sgn_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.unit_step : ∀ (g : ℕ) (r : Nine.Remainder), Nine.unitCost (g + 1) r = Nine.unitCost g r * 9
+'Nine.unit_step' depends on axioms: [propext, Quot.sound]
+Nine.scale_step : ∀ (g : ℕ) (r : Nine.Remainder), Nine.scale (g + 1) r = Nine.scale g r * 27
+'Nine.scale_step' depends on axioms: [propext, Quot.sound]
+Nine.unit_pos : ∀ (g : ℕ) (r : Nine.Remainder), 0 < Nine.unitCost g r
+'Nine.unit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.scale_pos : ∀ (g : ℕ) (r : Nine.Remainder), 0 < Nine.scale g r
+'Nine.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.unit_large : ∀ {g : ℕ}, 1 ≤ g → ∀ (r : Nine.Remainder), 27 ≤ Nine.unitCost g r
+'Nine.unit_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.proj_band : ∀ (r : Nine.Remainder), Nine.proj (Nine.band r) = 3 • Nine.shape r
+'Nine.proj_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.band_six : ∀ (r : Nine.Remainder), Nine.delta 6 (Nine.band r) = -27 • Nine.band r
+'Nine.band_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.build_proj : ∀ (g : ℕ) (r : Nine.Remainder) {v : Nine.Vec},
+  Nine.Flat v → Nine.proj (Nine.build g r v) = Nine.target g r
+'Nine.build_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.exchange : ∀ (g : ℕ) (r : Nine.Remainder) {v : Nine.Vec},
+  Nine.Flat v → Nine.build (g + 1) r v + Nine.delta 6 (Nine.build g r v) = Nine.power (g + 1) • (v + Nine.forward v)
+'Nine.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.propagate : ∀ {r : Nine.Remainder} {v : Nine.Vec},
+  Nine.Flat v →
+    Nine.Cyclic (Nine.order 0 r) (Nine.build 0 r v) →
+      Nine.Layer (5 + ↑r) (v + Nine.forward v) → ∀ (g : ℕ), Nine.Cyclic (Nine.order g r) (Nine.build g r v)
+'Nine.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.all_lifts : ∀ {g : ℕ} {r : Nine.Remainder} {v x : Nine.Vec},
+  Nine.Flat v →
+    Nine.Cyclic (Nine.order g r) (Nine.build g r v) →
+      Nine.proj x = Nine.target g r →
+        (Nine.Cyclic (Nine.order g r) x ↔ ∃ z, Nine.Layer (5 + ↑r) z ∧ x = Nine.build g r (v + z))
+'Nine.all_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.turn_sum : ∀ {z : Nine.Triple}, Nine.sum3 z = 0 → Nine.sum3 (Nine.turn z) = 0
+'Nine.turn_sum' depends on axioms: [propext, Quot.sound]
+@Nine.turn_mod : ∀ {z : Nine.Triple}, Nine.SameThree z → Nine.SameThree (Nine.turn z)
+'Nine.turn_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.two_diff : ∀ {z : Nine.Triple}, Nine.sum3 z = 0 → Nine.delta 2 z = 3 • Nine.turn z
+'Nine.two_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.norm_three : ∀ (x : Nine.Triple) (s e : ℕ),
+  e ≤ 1 → ∃ z, Nine.sum3 z = 0 ∧ (e = 0 → Nine.SameThree z) ∧ Nine.delta (2 * (s + 1) + e) x = 3 ^ (s + e) • z
+'Nine.norm_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.scale_eq : ∀ (g : ℕ) (r : Nine.Remainder), 3 * Nine.scale g r = 3 ^ (3 * g + 2 + ↑r / 2 + ↑r % 2)
+'Nine.scale_eq' depends on axioms: [propext, Quot.sound]
+@Nine.projection : ∀ {g : ℕ} {r : Nine.Remainder} {x : Nine.Vec},
+  Nine.Cyclic (Nine.order g r) x →
+    ∃ z, Nine.sum3 z = 0 ∧ (¬Nine.oddRow r → Nine.SameThree z) ∧ Nine.proj x = (3 * Nine.scale g r) • z
+'Nine.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.peak_le : ∀ {x : Nine.Vec} {a : ℤ}, Nine.peak x ≤ a ↔ ∀ (i : Fin 9), |x i| ≤ a
+'Nine.peak_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.le_peak : ∀ (x : Nine.Vec) (i : Fin 9), |x i| ≤ Nine.peak x
+'Nine.le_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.peak_neg : ∀ (x : Nine.Vec), Nine.peak (-x) = Nine.peak x
+'Nine.peak_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.first_neg : ∀ (x : Nine.Vec), Nine.first (-x) = Nine.first x
+'Nine.first_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.mass_neg : ∀ (x : Nine.Vec), Nine.mass (-x) = Nine.mass x
+'Nine.mass_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.mass_parts : ∀ (x : Nine.Vec), Nine.mass x = Nine.central x + Nine.rightSide x + Nine.leftSide x
+'Nine.mass_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.sum_abs3 : ∀ (a b c : ℤ), |a + b + c| ≤ |a| + |b| + |c|
+'Nine.sum_abs3' depends on axioms: [propext, Quot.sound]
+Nine.right_lower : ∀ (x : Nine.Vec), |Nine.proj x 1| ≤ Nine.rightSide x
+'Nine.right_lower' depends on axioms: [propext, Quot.sound]
+Nine.left_lower : ∀ (x : Nine.Vec), |Nine.proj x 2| ≤ Nine.leftSide x
+'Nine.left_lower' depends on axioms: [propext, Quot.sound]
+Nine.center_lower : ∀ (x : Nine.Vec), |Nine.proj x 0| ≤ Nine.central x
+'Nine.center_lower' depends on axioms: [propext, Quot.sound]
+Nine.proj_total : ∀ (x : Nine.Vec), Nine.total (Nine.proj x) ≤ Nine.mass x
+'Nine.proj_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.proj_peak : ∀ (x : Nine.Vec) (j : Fin 3), |Nine.proj x j| ≤ 3 * Nine.peak x
+'Nine.proj_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.total_scaled : ∀ {a : ℤ}, 0 ≤ a → ∀ (z : Nine.Triple), Nine.total (a • z) = a * Nine.total z
+'Nine.total_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.proj_first : ∀ {x : Nine.Vec} {z : Nine.Triple} {a : ℤ},
+  0 ≤ a → Nine.proj x = (3 * a) • z → ∀ (j : Fin 3), a * |z j| ≤ Nine.peak x
+'Nine.proj_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.proj_mass : ∀ {x : Nine.Vec} {z : Nine.Triple} {a : ℤ},
+  0 ≤ a → Nine.proj x = (3 * a) • z → 3 * a * Nine.total z ≤ Nine.mass x
+'Nine.proj_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.size_formula : ∀ (n : ℕ) (i : Fin 9), Nine.size n i = n / 9 + if ↑i < n % 9 then 1 else 0
+'Nine.size_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.center_twice : ∀ (d : Fin 9), Nine.center d + Nine.center d = d - 1
+'Nine.center_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.literal : ∀ (n : ℕ),
+  n % 2 = 0 → ∀ (i : Fin 9), ↑(Nine.size n (Nine.center (Nine.res n) + i)) % 2 = Nine.wanted (Nine.res n) i
+'Nine.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.three_odd : ∀ (g : ℕ), 3 ^ g % 2 = 1
+'Nine.three_odd' depends on axioms: [propext]
+@Nine.odd_mul : ∀ {a : ℤ}, a % 2 = 1 → ∀ (b : ℤ), a * b % 2 = b % 2
+'Nine.odd_mul' depends on axioms: [propext]
+Nine.scale_odd : ∀ (g : ℕ) (r : Nine.Remainder), 3 * Nine.scale g r % 2 = 1
+'Nine.scale_odd' depends on axioms: [propext, Quot.sound]
+Nine.build_mod : ∀ (g : ℕ) (r : Nine.Remainder) (v : Nine.Vec) (i : Fin 9),
+  Nine.build g r v i % 2 = (Nine.band r i + v i) % 2
+'Nine.build_mod' depends on axioms: [propext, Quot.sound]
+@Nine.Profile.neg : ∀ {x : Nine.Vec} {g : ℕ} {r : Nine.Remainder} {d : Fin 9},
+  Nine.Profile g r d x → Nine.Profile g r d (-x)
+'Nine.Profile.neg' depends on axioms: [propext, Quot.sound]
+@Nine.unit_parity : ∀ {c : Nine.Column} {d : Fin 9},
+  Nine.member c d →
+    (Nine.wanted d 0 + Nine.wanted d 3 + Nine.wanted d 6) % 2 = 0 ∧
+      (Nine.wanted d 1 + Nine.wanted d 4 + Nine.wanted d 7) % 2 = 1 ∧
+        (Nine.wanted d 2 + Nine.wanted d 5 + Nine.wanted d 8) % 2 = 1
+'Nine.unit_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.Profile.project_odd : ∀ {x : Nine.Vec} {g : ℕ} {r : Nine.Remainder} {c : Nine.Column} {d : Fin 9},
+  Nine.Profile g r d x →
+    Nine.member c d →
+      ∀ {z : Nine.Triple}, Nine.proj x = (3 * Nine.scale g r) • z → z 0 % 2 = 0 ∧ z 1 % 2 = 1 ∧ z 2 % 2 = 1
+'Nine.Profile.project_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.initial_unit : ∀ (g : ℕ) (r : Nine.Remainder), Nine.unitCost 0 r ≤ Nine.unitCost g r
+'Nine.initial_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.cheaper : ∀ {C : ℤ} (g : ℕ) (r : Nine.Remainder), C < Nine.unitCost 0 r → Nine.power g * C < Nine.scale g r
+'Nine.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.signs_odd : ∀ {z : Nine.Triple},
+  Nine.sum3 z = 0 →
+    z 0 % 2 = 0 ∧ z 1 % 2 = 1 ∧ z 2 % 2 = 1 → |z 0| ≤ 1 ∧ |z 1| ≤ 1 ∧ |z 2| ≤ 1 → z = ![0, 1, -1] ∨ z = -![0, 1, -1]
+'Nine.signs_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.signs_even : ∀ {z : Nine.Triple},
+  Nine.sum3 z = 0 →
+    z 0 % 2 = 0 ∧ z 1 % 2 = 1 ∧ z 2 % 2 = 1 →
+      |z 0| ≤ 2 ∧ |z 1| ≤ 2 ∧ |z 2| ≤ 2 → Nine.SameThree z → z = ![-2, 1, 1] ∨ z = -![-2, 1, 1]
+'Nine.signs_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.close_first : ∀ {g : ℕ} {r : Nine.Remainder} {c : Nine.Column} {d : Fin 9} {x : Nine.Vec} {C : ℤ},
+  Nine.member c d →
+    Nine.Profile g r d x →
+      C < Nine.unitCost 0 r →
+        Nine.first x ≤ Nine.firstValue g r C → Nine.proj x = Nine.target g r ∨ Nine.proj x = -Nine.target g r
+'Nine.close_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.close_mass : ∀ {g : ℕ} {r : Nine.Remainder} {c : Nine.Column} {d : Fin 9} {x : Nine.Vec} {C : ℤ},
+  Nine.member c d →
+    Nine.Profile g r d x →
+      Nine.oddRow r →
+        C < Nine.unitCost 0 r →
+          Nine.mass x ≤ Nine.massValue g r C → Nine.proj x = Nine.target g r ∨ Nine.proj x = -Nine.target g r
+'Nine.close_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.adjust_flat : ∀ (r : Nine.Remainder) (p : Nine.Triple), Nine.Flat (Nine.adjust r p)
+'Nine.adjust_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.row_flat : ∀ (r : Nine.Remainder) (c : Nine.Column), Nine.Flat (Nine.row r c)
+'Nine.row_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.relevant_odd : ∀ {r : Nine.Remainder}, Nine.relevant r → Nine.oddRow r
+'Nine.relevant_odd' depends on axioms: [propext]
+Nine.small_cost : ∀ (r : Nine.Remainder) (c : Nine.Column),
+  0 ≤ Nine.C r c ∧ Nine.C r c ≤ Nine.worst r ∧ Nine.worst r ≤ 6
+'Nine.small_cost' depends on axioms: [propext]
+Nine.central_cost : ∀ (c : Nine.Column), 0 ≤ Nine.D c ∧ Nine.D c ≤ 6
+'Nine.central_cost' depends on axioms: [propext]
+Nine.table_costs : ∀ (r : Nine.Remainder) (c : Nine.Column),
+  Nine.corr r (Nine.row r c) = Nine.C r c ∧ (Nine.relevant r → Nine.central (Nine.row r c) = Nine.D c)
+'Nine.table_costs' depends on axioms: [propext]
+Nine.small_row : ∀ (r : Nine.Remainder) (c : Nine.Column) (i : Fin 9), |Nine.row r c i| ≤ 6
+'Nine.small_row' depends on axioms: [propext]
+Nine.row_reflect : ∀ (r : Nine.Remainder) (c : Nine.Column) (i : Fin 9), Nine.row r c (-i) = Nine.sgn r * Nine.row r c i
+'Nine.row_reflect' depends on axioms: [propext]
+Nine.band_reflect : ∀ (r : Nine.Remainder) (i : Fin 9), Nine.band r (-i) = Nine.sgn r * Nine.band r i
+'Nine.band_reflect' depends on axioms: [propext]
+Nine.row_parity : ∀ (r : Nine.Remainder) (c : Nine.Column) (i : Fin 9),
+  (Nine.band r i + Nine.row r c i) % 2 = Nine.wanted (Nine.res (2 ^ ↑c)) i ∧
+    (Nine.band r i + Nine.row r c i) % 2 = Nine.wanted (-Nine.res (2 ^ ↑c)) i
+'Nine.row_parity' depends on axioms: [propext, Quot.sound]
+Nine.seeds : ∀ (r : Nine.Remainder) (c : Nine.Column) (i : Fin 9),
+  Nine.delta (Nine.order 0 r) (Nine.seed r c) i = Nine.build 0 r (Nine.row r c) i
+'Nine.seeds' depends on axioms: [propext, Quot.sound]
+Nine.corrections : ∀ (r : Nine.Remainder) (c : Nine.Column) (i : Fin 9),
+  Nine.delta (5 + ↑r) (Nine.expand (Nine.carrySeed r c)) i = (Nine.row r c + Nine.forward (Nine.row r c)) i
+'Nine.corrections' depends on axioms: [propext]
+Nine.table_cyclic : ∀ (g : ℕ) (r : Nine.Remainder) (c : Nine.Column),
+  Nine.Cyclic (Nine.order g r) (Nine.build g r (Nine.row r c))
+'Nine.table_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.table_profile : ∀ (g : ℕ) (r : Nine.Remainder) {c : Nine.Column} {d : Fin 9},
+  Nine.member c d → Nine.Profile g r d (Nine.build g r (Nine.row r c))
+'Nine.table_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.table_mirror : ∀ (g : ℕ) (r : Nine.Remainder) (c : Nine.Column), Nine.Mirror r (Nine.build g r (Nine.row r c))
+'Nine.table_mirror' depends on axioms: [propext, Quot.sound]
+@Nine.layer_three : ∀ {r : Nine.Remainder} {z : Nine.Vec}, Nine.Layer (5 + ↑r) z → r ≠ 0 → ∀ (i : Fin 9), z i % 3 = 0
+'Nine.layer_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.four_difference : ∀ {z : Nine.Vec}, Nine.Flat z → (Nine.delta 4 z 4 - Nine.delta 4 z 1) % 3 = 0
+'Nine.four_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.layer_nine : ∀ {z : Nine.Vec}, Nine.Layer 10 z → (z 4 - z 1) % 9 = 0
+'Nine.layer_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.with_tests : ∀ {g : ℕ} {r : Nine.Remainder} {c : Nine.Column} {d : Fin 9} {x : Nine.Vec},
+  Nine.Profile g r d x → Nine.member c d → Nine.proj x = Nine.target g r → ∃ v, Nine.Tests r c v ∧ x = Nine.build g r v
+'Nine.with_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.even_data : ∀ (r : Nine.Remainder) (c : Nine.Column),
+  ¬Nine.oddRow r →
+    Nine.C r c = 0 ∨
+      Nine.C r c = 1 ∧ Nine.row r c 3 % 2 = 1 ∨
+        Nine.C r c = 3 ∧
+            Nine.row r c 3 % 2 = 1 ∧ r ≠ 0 ∧ Nine.row r c 0 % 3 = 0 ∧ Nine.row r c 3 % 3 = 0 ∧ Nine.row r c 6 % 3 = 0 ∨
+          Nine.C r c = 4 ∧
+            r ≠ 0 ∧
+              Nine.row r c 0 % 3 = 2 ∧
+                Nine.row r c 3 % 3 = 2 ∧
+                  Nine.row r c 6 % 3 = 2 ∧ Nine.row r c 0 % 2 = 0 ∧ Nine.row r c 3 % 2 = 0 ∧ Nine.row r c 6 % 2 = 0
+'Nine.even_data' depends on axioms: [propext]
+Nine.odd_data : ∀ (r : Nine.Remainder) (c : Nine.Column),
+  Nine.oddRow r →
+    Nine.C r c = 0 ∨
+      Nine.C r c = 2 ∧ Nine.row r c 1 % 3 = 2 ∧ Nine.row r c 4 % 3 = 2 ∧ Nine.row r c 7 % 3 = 2 ∨
+        Nine.C r c = 3 ∧
+            Nine.row r c 1 % 2 = 1 ∧ Nine.row r c 1 % 3 = 0 ∧ Nine.row r c 4 % 3 = 0 ∧ Nine.row r c 7 % 3 = 0 ∨
+          Nine.C r c = 6 ∧
+            r = 5 ∧
+              (Nine.row r c 4 - Nine.row r c 1) % 9 = 3 ∧
+                Nine.row r c 1 % 3 = 0 ∧
+                  Nine.row r c 4 % 3 = 0 ∧
+                    Nine.row r c 7 % 3 = 0 ∧ Nine.row r c 1 % 2 = 0 ∧ Nine.row r c 4 % 2 = 0 ∧ Nine.row r c 7 % 2 = 0
+'Nine.odd_data' depends on axioms: [propext]
+Nine.central_data : ∀ (r : Nine.Remainder) (c : Nine.Column),
+  Nine.relevant r →
+    Nine.D c = 0 ∨
+      Nine.D c = 6 ∧ Nine.row r c 3 % 2 = 1 ∧ Nine.row r c 6 % 2 = 1 ∧ Nine.row r c 3 % 3 = 0 ∧ Nine.row r c 6 % 3 = 0
+'Nine.central_data' depends on axioms: [propext]
+@Nine.even_exclusion : ∀ {r : Nine.Remainder} {c : Nine.Column} {v : Nine.Vec},
+  Nine.Tests r c v → ¬Nine.oddRow r → Nine.C r c ≤ Nine.corr r v
+'Nine.even_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.nonpositive : ∀ {x : ℤ}, x % 2 = 0 → x % 3 = 0 → x < 6 → x ≤ 0
+'Nine.nonpositive' depends on axioms: [propext, Quot.sound]
+@Nine.six_needed : ∀ {x y z : ℤ},
+  x + y + z = 0 →
+    (y - x) % 9 = 3 → x % 3 = 0 → y % 3 = 0 → z % 3 = 0 → x % 2 = 0 → y % 2 = 0 → z % 2 = 0 → 6 ≤ max (max x y) z
+'Nine.six_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.odd_exclusion : ∀ {r : Nine.Remainder} {c : Nine.Column} {v : Nine.Vec},
+  Nine.Tests r c v → Nine.oddRow r → Nine.C r c ≤ Nine.corr r v
+'Nine.odd_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.correction_min : ∀ {r : Nine.Remainder} {c : Nine.Column} {v : Nine.Vec},
+  Nine.Tests r c v → Nine.C r c ≤ Nine.corr r v
+'Nine.correction_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.central_min : ∀ {r : Nine.Remainder} {c : Nine.Column} {v : Nine.Vec},
+  Nine.Tests r c v → Nine.relevant r → Nine.D c ≤ Nine.central v
+'Nine.central_min' depends on axioms: [propext, Quot.sound]
+Nine.first_mono : ∀ (g : ℕ) (r : Nine.Remainder) {a b : ℤ}, a ≤ b → Nine.firstValue g r a ≤ Nine.firstValue g r b
+'Nine.first_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.mass_mono : ∀ (g : ℕ) (r : Nine.Remainder) {a b : ℤ}, a ≤ b → Nine.massValue g r a ≤ Nine.massValue g r b
+'Nine.mass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.slot_value : ∀ (g : ℕ) (r : Nine.Remainder) (v : Nine.Vec) (i : Fin 9),
+  Nine.build g r v i = Nine.scale g r * Nine.band r i + Nine.power g * v i
+'Nine.slot_value' depends on axioms: [propext, Quot.sound]
+Nine.first_lower : ∀ (g : ℕ) (r : Nine.Remainder) (v : Nine.Vec),
+  Nine.firstValue g r (Nine.corr r v) ≤ Nine.first (Nine.build g r v)
+'Nine.first_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.central_build : ∀ {r : Nine.Remainder} (g : ℕ),
+  Nine.oddRow r → ∀ (v : Nine.Vec), Nine.central (Nine.build g r v) = Nine.power g * Nine.central v
+'Nine.central_build' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.mass_lower : ∀ {r : Nine.Remainder} {v : Nine.Vec} (g : ℕ),
+  Nine.oddRow r → Nine.Flat v → Nine.massValue g r (Nine.central v) ≤ Nine.mass (Nine.build g r v)
+'Nine.mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.slopes : ∀ (r : Nine.Remainder) (i : Fin 9), |Nine.band r i| ≤ Nine.height r
+'Nine.slopes' depends on axioms: [propext]
+Nine.at_three : ∀ (r : Nine.Remainder) (c : Nine.Column) (i : Fin 9),
+  |3 * Nine.band r i + Nine.row r c i| ≤ 3 * Nine.height r + Nine.C r c
+'Nine.at_three' depends on axioms: [propext]
+@Nine.raise_bound : ∀ {u b v h a : ℤ}, 3 ≤ u → |b| ≤ h → |3 * b + v| ≤ 3 * h + a → |u * b + v| ≤ u * h + a
+'Nine.raise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.table_first : ∀ (g : ℕ) (r : Nine.Remainder) (c : Nine.Column),
+  Nine.first (Nine.build g r (Nine.row r c)) = Nine.firstValue g r (Nine.C r c)
+'Nine.table_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.side_costs : ∀ {r : Nine.Remainder} (g : ℕ),
+  Nine.oddRow r →
+    ∀ (c : Nine.Column),
+      Nine.rightSide (Nine.build g r (Nine.row r c)) = 3 * Nine.scale g r ∧
+        Nine.leftSide (Nine.build g r (Nine.row r c)) = 3 * Nine.scale g r
+'Nine.side_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.table_mass : ∀ {r : Nine.Remainder} (g : ℕ),
+  Nine.relevant r → ∀ (c : Nine.Column), Nine.mass (Nine.build g r (Nine.row r c)) = Nine.massValue g r (Nine.D c)
+'Nine.table_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.first_room : ∀ (r : Nine.Remainder) (c : Nine.Column), Nine.C r c < Nine.unitCost 0 r
+'Nine.first_room' depends on axioms: [propext]
+Nine.mass_room : ∀ (r : Nine.Remainder) (c : Nine.Column), Nine.relevant r → Nine.D c < Nine.unitCost 0 r
+'Nine.mass_room' depends on axioms: [propext]
+@Nine.first_at_target : ∀ {g : ℕ} {r : Nine.Remainder} {c : Nine.Column} {d : Fin 9} {x : Nine.Vec},
+  Nine.member c d →
+    Nine.Profile g r d x → Nine.proj x = Nine.target g r → Nine.firstValue g r (Nine.C r c) ≤ Nine.first x
+'Nine.first_at_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.mass_at_target : ∀ {g : ℕ} {r : Nine.Remainder} {c : Nine.Column} {d : Fin 9} {x : Nine.Vec},
+  Nine.member c d →
+    Nine.Profile g r d x → Nine.relevant r → Nine.proj x = Nine.target g r → Nine.massValue g r (Nine.D c) ≤ Nine.mass x
+'Nine.mass_at_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.first_bound : ∀ {g : ℕ} {r : Nine.Remainder} {c : Nine.Column} {d : Fin 9} {x : Nine.Vec},
+  Nine.member c d → Nine.Profile g r d x → Nine.firstValue g r (Nine.C r c) ≤ Nine.first x
+'Nine.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.mass_bound : ∀ {g : ℕ} {r : Nine.Remainder} {c : Nine.Column} {d : Fin 9} {x : Nine.Vec},
+  Nine.member c d → Nine.Profile g r d x → Nine.relevant r → Nine.massValue g r (Nine.D c) ≤ Nine.mass x
+'Nine.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.minima : ∀ {c : Nine.Column} {d : Fin 9} (g : ℕ) (r : Nine.Remainder),
+  Nine.member c d →
+    ∀ (reflect : Bool),
+      IsLeast (Nine.costs g r d reflect Nine.first) (Nine.firstValue g r (Nine.C r c)) ∧
+        (Nine.relevant r → IsLeast (Nine.costs g r d reflect Nine.mass) (Nine.massValue g r (Nine.D c)))
+'Nine.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.same_attainer : ∀ {c : Nine.Column} {d : Fin 9} (g : ℕ) (r : Nine.Remainder),
+  Nine.member c d →
+    ∃ x,
+      Nine.Profile g r d x ∧
+        Nine.Mirror r x ∧
+          Nine.proj x = Nine.target g r ∧
+            Nine.first x = Nine.firstValue g r (Nine.C r c) ∧
+              (∀ (y : Nine.Vec), Nine.Profile g r d y → Nine.first x ≤ Nine.first y) ∧
+                (Nine.relevant r →
+                  Nine.central x = Nine.power g * Nine.D c ∧
+                    Nine.mass x = Nine.massValue g r (Nine.D c) ∧
+                      ∀ (y : Nine.Vec), Nine.Profile g r d y → Nine.mass x ≤ Nine.mass y)
+'Nine.same_attainer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.low_flat : ∀ (r : Nine.Remainder), Nine.Flat (Nine.small r)
+'Nine.low_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.low_cyclic : ∀ (g : ℕ) (r : Nine.Remainder) (d : Fin 9), Nine.Cyclic (Nine.order g r) (Nine.low g r d)
+'Nine.low_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.low_mirror : ∀ (g : ℕ) (r : Nine.Remainder) (d : Fin 9), Nine.Mirror r (Nine.low g r d)
+'Nine.low_mirror' depends on axioms: [propext, Quot.sound]
+@Nine.low_profile : ∀ {d : Fin 9} (g : ℕ) (r : Nine.Remainder),
+  d = 0 ∨ d = 3 ∨ d = 6 → Nine.Profile g r d (Nine.low g r d)
+'Nine.low_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.low_peak : ∀ (g : ℕ) (r : Nine.Remainder) (d : Fin 9), Nine.peak (Nine.low g r d) ≤ Nine.power g * Nine.cap r
+'Nine.low_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.mass_first : ∀ (x : Nine.Vec), Nine.mass x ≤ Nine.first x
+'Nine.mass_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.low_costs : ∀ (g : ℕ) (r : Nine.Remainder) (d : Fin 9),
+  Nine.first (Nine.low g r d) ≤ Nine.firstValue g r 0 ∧
+    (Nine.relevant r → Nine.mass (Nine.low g r d) ≤ Nine.massValue g r 0)
+'Nine.low_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.columns : ∀ (d : Fin 9), (d = 0 ∨ d = 3 ∨ d = 6) ∨ ∃ c, Nine.member c d
+'Nine.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.critical : ∀ (r : Nine.Remainder), ∃ c, Nine.C r c = Nine.worst r
+'Nine.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.cover : ∀ (g : ℕ) (r : Nine.Remainder) (d : Fin 9) (reflect : Bool),
+  ∃ x,
+    Nine.Usable g r d reflect x ∧
+      Nine.first x ≤ Nine.firstValue g r (Nine.worst r) ∧ (Nine.relevant r → Nine.mass x ≤ Nine.massValue g r 6)
+'Nine.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.well_founded_costs : ∀ {f : Nine.Vec → ℤ} (g : ℕ) (r : Nine.Remainder) (d : Fin 9) (reflect : Bool),
+  (∀ (x : Nine.Vec), 0 ≤ f x) → ∃ a, IsLeast (Nine.costs g r d reflect f) a
+'Nine.well_founded_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.both_exist : ∀ (g : ℕ) (r : Nine.Remainder) (d : Fin 9) (reflect : Bool),
+  (∃ a, IsLeast (Nine.costs g r d reflect Nine.first) a) ∧ ∃ a, IsLeast (Nine.costs g r d reflect Nine.mass) a
+'Nine.both_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.maximum_first : ∀ (g : ℕ) (r : Nine.Remainder) (reflect : Bool),
+  IsGreatest (Nine.minimaSet g r reflect Nine.first) (Nine.firstValue g r (Nine.worst r))
+'Nine.maximum_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.maximum_mass : ∀ {r : Nine.Remainder} (g : ℕ),
+  Nine.relevant r → ∀ (reflect : Bool), IsGreatest (Nine.minimaSet g r reflect Nine.mass) (Nine.massValue g r 6)
+'Nine.maximum_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.monic_period : Nine.period.Monic
+'Nine.monic_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.deg_period : Nine.period.degree = ↑9
+'Nine.deg_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.encode_degree : ∀ (x : Nine.Vec), (Nine.encode x).degree < Nine.period.degree
+'Nine.encode_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.encode_coeff : ∀ (x : Nine.Vec) (i : Fin 9), (Nine.encode x).coeff ↑i = x i
+'Nine.encode_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.unique_mod : ∀ {x y : Nine.Vec}, Nine.period ∣ Nine.encode x - Nine.encode y → x = y
+'Nine.unique_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.polynomial_row : ∀ (G : Polynomial ℤ), ∃ v, Nine.period ∣ G - Nine.encode v
+'Nine.polynomial_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.multiply_diff : ∀ (v : Nine.Vec), Nine.period ∣ Nine.factor * Nine.encode v - Nine.encode (Nine.diff v)
+'Nine.multiply_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.power_diff : ∀ (v : Nine.Vec) (k : ℕ), Nine.period ∣ Nine.factor ^ k * Nine.encode v - Nine.encode (Nine.delta k v)
+'Nine.power_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.condition_iff : ∀ (k : ℕ) (x : Nine.Vec), Nine.Condition k x ↔ Nine.Cyclic k x
+'Nine.condition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.shift_diff : ∀ (a i : Fin 9), a + (i - 1) = a + i - 1
+'Nine.shift_diff' depends on axioms: [propext]
+Nine.shift_undo : ∀ (a i : Fin 9), a + (-a + i) = i
+'Nine.shift_undo' depends on axioms: [propext]
+Nine.shift_back : ∀ (a i : Fin 9), -a + (a + i) = i
+'Nine.shift_back' depends on axioms: [propext]
+Nine.shift_reflect : ∀ (d i : Fin 9), d - 1 - (Nine.center d + i) = Nine.center d + -i
+'Nine.shift_reflect' depends on axioms: [propext]
+Nine.rotate_inverse : ∀ (a : Fin 9) (x : Nine.Vec), Nine.rotate (-a) (Nine.rotate a x) = x
+'Nine.rotate_inverse' depends on axioms: [propext, Quot.sound]
+Nine.rotate_return : ∀ (a : Fin 9) (x : Nine.Vec), Nine.rotate a (Nine.rotate (-a) x) = x
+'Nine.rotate_return' depends on axioms: [propext, Quot.sound]
+Nine.rotate_delta : ∀ (a : Fin 9) (k : ℕ) (x : Nine.Vec),
+  Nine.delta k (Nine.rotate a x) = Nine.rotate a (Nine.delta k x)
+'Nine.rotate_delta' depends on axioms: [propext, Quot.sound]
+@Nine.Cyclic.rotate : ∀ {x : Nine.Vec} {k : ℕ}, Nine.Cyclic k x → ∀ (a : Fin 9), Nine.Cyclic k (Nine.rotate a x)
+'Nine.Cyclic.rotate' depends on axioms: [propext, Quot.sound]
+Nine.rotate_iff : ∀ (a : Fin 9) (k : ℕ) (x : Nine.Vec), Nine.Cyclic k (Nine.rotate a x) ↔ Nine.Cyclic k x
+'Nine.rotate_iff' depends on axioms: [propext, Quot.sound]
+Nine.rotate_peak_le : ∀ (a : Fin 9) (x : Nine.Vec), Nine.peak (Nine.rotate a x) ≤ Nine.peak x
+'Nine.rotate_peak_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.rotate_first : ∀ (a : Fin 9) (x : Nine.Vec), Nine.first (Nine.rotate a x) = Nine.first x
+'Nine.rotate_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.rotate_mass : ∀ (a : Fin 9) (x : Nine.Vec), Nine.mass (Nine.rotate a x) = Nine.mass x
+'Nine.rotate_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.forall_shift : ∀ (a : Fin 9) (p : Fin 9 → Prop), (∀ (i : Fin 9), p i) ↔ ∀ (i : Fin 9), p (a + i)
+'Nine.forall_shift' depends on axioms: [propext]
+@Nine.centered_parity : ∀ {n : ℕ},
+  n % 2 = 0 →
+    ∀ (x : Nine.Vec),
+      (∀ (i : Fin 9), x i % 2 = ↑(Nine.size n i) % 2) ↔
+        Nine.Parities (Nine.res n) (Nine.rotate (Nine.center (Nine.res n)) x)
+'Nine.centered_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.centered_mirror : ∀ (g n : ℕ) (r : Nine.Remainder) (x : Nine.Vec),
+  (∀ (i : Fin 9), x (Nine.res n - 1 - i) = (-1) ^ Nine.order g r * x i) ↔
+    Nine.Mirror r (Nine.rotate (Nine.center (Nine.res n)) x)
+'Nine.centered_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.original_iff : ∀ {n : ℕ} (g : ℕ) (r : Nine.Remainder),
+  n % 2 = 0 →
+    ∀ (reflect : Bool) (x : Nine.Vec),
+      Nine.Original (Nine.order g r) n reflect x ↔
+        Nine.Usable g r (Nine.res n) reflect (Nine.rotate (Nine.center (Nine.res n)) x)
+'Nine.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.cost_equiv : ∀ {n : ℕ} {f : Nine.Vec → ℤ} (g : ℕ) (r : Nine.Remainder),
+  n % 2 = 0 →
+    ∀ (reflect : Bool),
+      Nine.Invariant f → Nine.objectives (Nine.order g r) n reflect f = Nine.costs g r (Nine.res n) reflect f
+'Nine.cost_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.represents : ∀ (d : Fin 9), ∃ n, 0 < n ∧ n % 2 = 0 ∧ Nine.res n = d
+'Nine.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.maxima_equiv : ∀ {f : Nine.Vec → ℤ} (g : ℕ) (r : Nine.Remainder) (reflect : Bool),
+  Nine.Invariant f → Nine.localMinima (Nine.order g r) reflect f = Nine.minimaSet g r reflect f
+'Nine.maxima_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.all_costs : ∀ {n : ℕ} (g : ℕ) (r : Nine.Remainder),
+  n % 2 = 0 →
+    ∀ (reflect : Bool),
+      (∃ a, IsLeast (Nine.objectives (Nine.order g r) n reflect Nine.first) a) ∧
+        ∃ a, IsLeast (Nine.objectives (Nine.order g r) n reflect Nine.mass) a
+'Nine.all_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.parsed : ∀ {k : ℕ}, 6 ≤ k → Nine.order (Nine.steps k) (Nine.idx k) = k
+'Nine.parsed' depends on axioms: [propext, Quot.sound]
+Nine.first_expanded : ∀ (g : ℕ) (r : Nine.Remainder) (a : ℤ),
+  Nine.firstValue g r a = Nine.firstFormula (Nine.order g r) a
+'Nine.first_expanded' depends on axioms: [propext, Quot.sound]
+Nine.mass_expanded : ∀ (g : ℕ) {r : Nine.Remainder},
+  Nine.oddRow r → ∀ (b : ℤ), Nine.massValue g r b = Nine.massFormula (Nine.order g r) b
+'Nine.mass_expanded' depends on axioms: [propext, Quot.sound]
+@Nine.mass_six : ∀ {k : ℕ}, 6 ≤ k → Nine.massFormula k 6 = 2 * 3 ^ (k / 2) + 2 * 3 ^ (k / 6)
+'Nine.mass_six' depends on axioms: [propext, Quot.sound]
+Nine.powers_mod_six : ∀ (a : ℕ), 2 ^ (a + 1) % 6 = 2 ∨ 2 ^ (a + 1) % 6 = 4
+'Nine.powers_mod_six' depends on axioms: [propext, Quot.sound]
+@Nine.special_case : ∀ {k : ℕ}, 6 ≤ k → (∃ a, k + 1 = 2 ^ a) → Nine.relevant (Nine.idx k)
+'Nine.special_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.per_residue : ∀ {k n : ℕ} {c : Nine.Column},
+  6 ≤ k →
+    n % 2 = 0 →
+      Nine.member c (Nine.res n) →
+        ∀ (reflect : Bool),
+          IsLeast (Nine.objectives k n reflect Nine.first) (Nine.firstFormula k (Nine.C (Nine.idx k) c)) ∧
+            (Nine.relevant (Nine.idx k) →
+              IsLeast (Nine.objectives k n reflect Nine.mass) (Nine.massFormula k (Nine.D c)))
+'Nine.per_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.attained : ∀ {k n : ℕ},
+  6 ≤ k →
+    n % 2 = 0 →
+      ∀ (reflect : Bool),
+        (∃ a, IsLeast (Nine.objectives k n reflect Nine.first) a) ∧
+          ∃ a, IsLeast (Nine.objectives k n reflect Nine.mass) a
+'Nine.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.A9 : ∀ {k : ℕ},
+  6 ≤ k →
+    ∀ (reflect : Bool),
+      IsGreatest (Nine.localMinima k reflect Nine.first) (Nine.leading k + 3 * Nine.worst (Nine.idx k) * 3 ^ (k / 6))
+'Nine.A9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.B9 : ∀ {k : ℕ},
+  6 ≤ k →
+    Nine.relevant (Nine.idx k) →
+      ∀ (reflect : Bool), IsGreatest (Nine.localMinima k reflect Nine.mass) (2 * 3 ^ (k / 2) + 2 * 3 ^ (k / 6))
+'Nine.B9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Nine.finite_terms : ∀ {k : ℕ},
+  6 ≤ k →
+    ∀ (reflect : Bool),
+      (∀ (n : ℕ),
+          n % 2 = 0 →
+            (∃ a, IsLeast (Nine.objectives k n reflect Nine.first) a) ∧
+              ∃ a, IsLeast (Nine.objectives k n reflect Nine.mass) a) ∧
+        IsGreatest (Nine.localMinima k reflect Nine.first)
+            (Nine.leading k + 3 * Nine.worst (Nine.idx k) * 3 ^ (k / 6)) ∧
+          ((∃ a, k + 1 = 2 ^ a) →
+            IsGreatest (Nine.localMinima k reflect Nine.mass) (2 * 3 ^ ((k - 1) / 2) + 2 * 3 ^ (k / 6)))
+'Nine.finite_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 24 named axiom checks 196
+Project proof includes 421 theorem declarations in 24 modules.
+Ignored 714 nonlogical compiler entries. All logical roots 519.
+Checked Nine.condition_iff with 6619 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.power_diff, Nine.multiply_diff, Nine.polynomial_row, Nine.encode_coeff, Nine.encode_degree, Nine.unique_mod]
+  Excluded [Nine.table_cyclic, Nine.projection]
+Checked Nine.all_lifts with 2609 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.same_projection, Nine.cyclic_flat, Nine.layer_many, Nine.layer_step, Nine.six, Nine.undo_six, Nine.flat_power, Nine.integral, Nine.antidifference, Nine.inject]
+  Excluded [Nine.table_profile, Nine.table_cyclic]
+Checked Nine.table_cyclic with 2658 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.seeds, Nine.corrections, Nine.propagate, Nine.exchange, Nine.band_six, Nine.six, Nine.scale_layer]
+  Excluded [Nine.projection, Nine.close_first]
+Checked Nine.with_tests with 2764 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.all_lifts, Nine.table_profile, Nine.table_cyclic, Nine.layer_three, Nine.layer_nine, Nine.four_difference, Nine.build_mod]
+  Excluded [Nine.table_costs, Nine.minima]
+Checked Nine.correction_min with 2201 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.even_exclusion, Nine.odd_exclusion, Nine.even_data, Nine.odd_data, Nine.six_needed]
+  Excluded [Nine.table_costs, Nine.central_min, Nine.table_profile]
+Checked Nine.first_bound with 3979 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.first_at_target, Nine.close_first, Nine.projection, Nine.norm_three, Nine.Profile.project_odd, Nine.first_lower, Nine.with_tests, Nine.correction_min]
+  Excluded [Nine.table_first, Nine.table_mass, Nine.table_costs]
+Checked Nine.mass_bound with 4666 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.mass_at_target, Nine.close_mass, Nine.projection, Nine.mass_lower, Nine.with_tests, Nine.central_min]
+  Excluded [Nine.table_first, Nine.table_mass, Nine.table_costs, Nine.correction_min]
+Checked Nine.same_attainer with 4887 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.first_bound, Nine.mass_bound, Nine.table_mirror, Nine.table_first, Nine.table_mass, Nine.table_profile, Nine.table_costs]
+  Excluded [Nine.low_costs]
+Checked Nine.per_residue with 7438 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.minima, Nine.first_bound, Nine.mass_bound, Nine.table_first, Nine.table_mass, Nine.cost_equiv, Nine.original_iff, Nine.literal, Nine.size_formula, Nine.condition_iff, Nine.rotate_first, Nine.rotate_mass]
+  Excluded [Nine.cover, Nine.maximum_mass]
+Checked Nine.A9 with 7490 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.maxima_equiv, Nine.first_expanded, Nine.maximum_first, Nine.first_bound, Nine.cover, Nine.low_cyclic, Nine.low_profile, Nine.low_costs, Nine.condition_iff, Nine.literal]
+  Excluded [Nine.maximum_mass]
+Checked Nine.B9 with 7470 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.maxima_equiv, Nine.mass_expanded, Nine.maximum_mass, Nine.mass_bound, Nine.cover, Nine.low_cyclic, Nine.low_profile, Nine.low_costs, Nine.condition_iff, Nine.literal]
+  Excluded [Nine.maximum_first]
+Checked Nine.finite_terms with 7543 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Nine.attained, Nine.well_founded_costs, Nine.A9, Nine.B9, Nine.special_case, Nine.powers_mod_six]
+  Excluded [Nine.same_attainer]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 7587 declarations including transitive dependencies.
+Replayed 5997 entries in 250 batches.
+Kernel accepted 7584 entries in 343 batches. Verified 7587 types.
+Rehashed all verification inputs. Verification passed.
+Temporary environment released.

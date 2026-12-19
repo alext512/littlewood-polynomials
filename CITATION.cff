@@ -1,0 +1,47 @@
+cff-version: "1.2.0"
+message: "Citation is optional. For an individual paper see CITATION.bib. For proofs and computations give the release or commit you used."
+type: software
+title: "Littlewood polynomials and equal moments. Lean 4 proofs and Python checks"
+authors:
+  - name: "OpenAI Codex"
+repository-code: "https://github.com/alext512/littlewood-polynomials"
+url: "https://github.com/alext512/littlewood-polynomials/tree/v1.0.0"
+version: "1.0.0"
+license: CC0-1.0
+references:
+  - type: generic
+    title: "High-order zeros of Littlewood polynomials at one"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    month: 12
+    version: "v1.0.0"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/order/maximum-order.pdf"
+    notes: "Littlewood polynomials I. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0."
+  - type: generic
+    title: "Littlewood polynomials of least length for a prescribed order at one"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    month: 12
+    version: "v1.0.0"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/minimum/least-length.pdf"
+    notes: "Littlewood polynomials II. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0."
+  - type: generic
+    title: "When equal-moment partitions cannot be symmetric"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    month: 12
+    version: "v1.0.0"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/reflection/reflection.pdf"
+    notes: "Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0."
+  - type: generic
+    title: "Sharp thresholds for equal-moment partitions"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    month: 12
+    version: "v1.0.0"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf"
+    notes: "Littlewood polynomials IV. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0."

@@ -1,0 +1,424 @@
+Checked verification inventory 58079cb7d2b1dca1b04d34183fbcd5b231e98a4d90f8539d6896b24cfd628a18
+Verified original archive digests and revision tags 11
+Verified original Mathlib cache files 2233 b42b65243ee6e6c9a9bdcde42c5924622029f2b1341f87a665aec519f965e340
+Extracted lean.zip 4614
+Extracted leantar.zip 1
+Extracted mathlib.zip 6816
+Extracted plausible.zip 18
+Extracted LeanSearchClient.zip 16
+Extracted importGraph.zip 33
+Extracted proofwidgets.zip 76
+Extracted aesop.zip 249
+Extracted Qq.zip 34
+Extracted batteries.zip 252
+Extracted Cli.zip 12
+cyclotomic interpolation and exact phase finite verification
+Checked project verification files 18 58079cb7d2b1dca1b04d34183fbcd5b231e98a4d90f8539d6896b24cfd628a18
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Interpolation/Dyadic
+Building Interpolation/Parity
+Building Interpolation/Roots
+Building Interpolation/Units
+Building Interpolation/Local
+Building Interpolation/Profile
+Building Interpolation/Power
+Building Interpolation/Residue
+Building Interpolation/Combine
+Building Interpolation/Phase
+Building Interpolation/Moments
+Building Interpolation/Span
+Building Interpolation/Conclusion
+Building Interpolation/Audit
+def Interpolation.phi : ℕ → Polynomial ℤ :=
+fun d => Polynomial.cyclotomic d ℤ
+def Interpolation.J : ℕ → Polynomial ℤ :=
+fun n => ∑ j ∈ Finset.range n, Polynomial.X ^ j
+def Interpolation.red : Polynomial ℤ →+* Polynomial Interpolation.Binary :=
+Polynomial.mapRingHom (Int.castRingHom Interpolation.Binary)
+structure Interpolation.Plan : Type
+number of parameters: 0
+fields:
+  Interpolation.Plan.t : ℕ
+  Interpolation.Plan.m : ℕ
+  Interpolation.Plan.odd : ¬2 ∣ self.m
+  Interpolation.Plan.top : ℕ
+  Interpolation.Plan.a : ℕ → ℕ
+constructor:
+  Interpolation.Plan.mk (t m : ℕ) (odd : ¬2 ∣ m) (top : ℕ) (a : ℕ → ℕ) : Interpolation.Plan
+def Interpolation.Plan.n : Interpolation.Plan → ℕ :=
+fun S => 2 ^ S.t * S.m
+def Interpolation.Plan.Q : Interpolation.Plan → Polynomial ℤ :=
+fun S => ∏ h ∈ S.m.divisors, ∏ i ∈ Finset.range (S.top + 1), Interpolation.phi (2 ^ i * h) ^ S.a (2 ^ i * h)
+def Interpolation.Plan.weight : Interpolation.Plan → ℕ → ℕ :=
+fun S h => ∑ i ∈ Finset.range (S.top + 1), (2 ^ i).totient * S.a (2 ^ i * h)
+def Interpolation.Plan.Fits : Interpolation.Plan → Prop :=
+fun S => ∀ h ∈ S.m.divisors, (S.weight h + if h = 1 then 1 else 0) ≤ 2 ^ S.t
+@[reducible] def Interpolation.Modulus : ℕ → Ideal (Polynomial ℤ) :=
+fun q => Ideal.span {Interpolation.phi q}
+@[reducible] def Interpolation.Res : ℕ → Type :=
+fun q => Polynomial ℤ ⧸ Interpolation.Modulus q
+def Interpolation.reduce : (q : ℕ) → Polynomial ℤ →+* Interpolation.Res q :=
+fun q => Ideal.Quotient.mk (Interpolation.Modulus q)
+def Interpolation.root : (q : ℕ) → Interpolation.Res q :=
+fun q => (Interpolation.reduce q) Polynomial.X
+def Interpolation.Plan.q : Interpolation.Plan → ℕ → ℕ :=
+fun S p => p ^ (S.v p + 1)
+def Interpolation.Plan.b : Interpolation.Plan → ℕ → ℕ :=
+fun S p => ∑ j ∈ Finset.range (S.v p + 1), (p ^ j).totient * S.a (p ^ j)
+def Interpolation.ceiling : ℕ → ℕ → ℕ :=
+fun b d => if b = 0 then 0 else (b - 1) / d + 1
+def Interpolation.Plan.exponent : Interpolation.Plan → ℕ → ℕ :=
+fun S p => Interpolation.ceiling (S.b p) (S.q p).totient
+def Interpolation.Plan.Y : Interpolation.Plan → ℕ → Polynomial ℤ :=
+fun S p => ↑p ^ S.exponent p * Interpolation.J (S.n % S.q p)
+def Interpolation.External : Finset ℕ → Prop :=
+fun E => ∀ p ∈ E, Nat.Prime p ∧ p ≠ 2
+def Interpolation.Plan.Good : Interpolation.Plan → Finset ℕ → Polynomial ℤ → Prop :=
+fun S E H => 2 ∣ H - Interpolation.J S.n ∧ S.Q ∣ H ∧ ∀ p ∈ E, Interpolation.phi (S.q p) ∣ H - S.Y p
+def Interpolation.pair.{u_1} : {R : Type u_1} → [inst : CommRing R] → (ℕ → R) → Polynomial ℤ →+ R :=
+fun {R} [CommRing R] g => { toFun := fun P => P.sum fun j a => ↑a * g j, map_zero' := ⋯, map_add' := ⋯ }
+def Interpolation.Phase : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → (ℕ → ℤ) → Prop :=
+fun n w u g => ∃ b, ∑ j ∈ Finset.range n, w j * u j - ↑(∑ j ∈ Finset.range n, g j) = 2 * ↑b
+def Interpolation.Matches.{u_1} : {R : Type u_1} → [inst : CommRing R] → ℕ → (ℕ → R) → Polynomial ℤ → (ℕ → R) → Prop :=
+fun {R} [CommRing R] n w H u => ∑ j ∈ Finset.range n, w j * u j = (Interpolation.pair u) H
+def Interpolation.weighted.{u_1} : {R : Type u_1} → [inst : CommRing R] → R → Polynomial R → ℕ → R :=
+fun {R} [CommRing R] z P j => z ^ j * Polynomial.eval (↑j) P
+def Interpolation.Represented.{u_1} : {ι : Type u_1} → [inst : Fintype ι] → (ι → ℕ → ℂ) → (ℕ → ℝ) → Prop :=
+fun {ι} [Fintype ι] F u => ∃ a, ∀ (j : ℕ), ↑(u j) = ∑ i, a i * F i j
+def Interpolation.Plan.Column : Interpolation.Plan → Finset ℕ → (ℕ → ℂ) → ℂ → Prop :=
+fun S E f y =>
+  (∃ h ∈ S.m.divisors,
+      ∃ i ≤ S.top,
+        ∃ z P, IsPrimitiveRoot z (2 ^ i * h) ∧ P.degree < ↑(S.a (2 ^ i * h)) ∧ f = Interpolation.weighted z P ∧ y = 0) ∨
+    ∃ p ∈ E,
+      ∃ z,
+        IsPrimitiveRoot z (S.q p) ∧
+          (f = fun j => z ^ j) ∧ y = ↑p ^ S.exponent p * ∑ j ∈ Finset.range (S.n % S.q p), z ^ j
+def Interpolation.Plan.Test.{u_1} : Interpolation.Plan → {ι : Type u_1} → (ι → ℕ → ℂ) → (ι → ℂ) → (ℕ → ℝ) → Prop :=
+fun S {ι} F Y w => ∀ (i : ι), ∑ j ∈ Finset.range S.n, ↑(w j) * F i j = Y i
+@Interpolation.odd_pos : ∀ {m : ℕ}, ¬2 ∣ m → 0 < m
+'Interpolation.odd_pos' depends on axioms: [propext]
+@Interpolation.odd_of_factor : ∀ {m h : ℕ}, ¬2 ∣ m → h ∈ m.divisors → ¬2 ∣ h
+'Interpolation.odd_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.split : ∀ {m : ℕ},
+  ¬2 ∣ m →
+    ∀ (i : ℕ), (2 ^ (i + 1) * m).divisors = (2 ^ i * m).divisors ∪ Finset.image (fun d => 2 ^ (i + 1) * d) m.divisors
+'Interpolation.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.separate : ∀ {m : ℕ},
+  ¬2 ∣ m → ∀ (i : ℕ), Disjoint (2 ^ i * m).divisors (Finset.image (fun d => 2 ^ (i + 1) * d) m.divisors)
+'Interpolation.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.layer : ∀ {m : ℕ},
+  ¬2 ∣ m →
+    ∀ (i : ℕ),
+      ∏ d ∈ m.divisors, Polynomial.cyclotomic (2 ^ (i + 1) * d) Interpolation.Binary = (Polynomial.X ^ m - 1) ^ 2 ^ i
+'Interpolation.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.power_two : ∀ {m : ℕ},
+  ¬2 ∣ m →
+    ∀ (i : ℕ),
+      Polynomial.cyclotomic (2 ^ i * m) Interpolation.Binary =
+        Polynomial.cyclotomic m Interpolation.Binary ^ (2 ^ i).totient
+'Interpolation.power_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.red_phi : ∀ (d : ℕ),
+  Interpolation.red (Interpolation.phi d) = Polynomial.cyclotomic d Interpolation.Binary
+'Interpolation.red_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.red_J : ∀ (n : ℕ), Interpolation.red (Interpolation.J n) = ∑ j ∈ Finset.range n, Polynomial.X ^ j
+'Interpolation.red_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.red_zero : ∀ (P : Polynomial ℤ), Interpolation.red P = 0 ↔ 2 ∣ P
+'Interpolation.red_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.red_eq : ∀ (P Q : Polynomial ℤ), Interpolation.red P = Interpolation.red Q ↔ 2 ∣ P - Q
+'Interpolation.red_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.red_surjective : Function.Surjective ⇑Interpolation.red
+'Interpolation.red_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.has_one : ∀ (S : Interpolation.Plan), 1 ∈ S.m.divisors
+'Interpolation.Plan.has_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.red_Q : ∀ (S : Interpolation.Plan),
+  Interpolation.red S.Q = ∏ h ∈ S.m.divisors, Polynomial.cyclotomic h Interpolation.Binary ^ S.weight h
+'Interpolation.Plan.red_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.full : ∀ (S : Interpolation.Plan),
+  Interpolation.red (Interpolation.J S.n) * (Polynomial.X - 1) =
+    ∏ h ∈ S.m.divisors, Polynomial.cyclotomic h Interpolation.Binary ^ 2 ^ S.t
+'Interpolation.Plan.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.allowance : ∀ (S : Interpolation.Plan),
+  Interpolation.red S.Q * (Polynomial.X - 1) =
+    ∏ h ∈ S.m.divisors, Polynomial.cyclotomic h Interpolation.Binary ^ (S.weight h + if h = 1 then 1 else 0)
+'Interpolation.Plan.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.parity : ∀ (S : Interpolation.Plan),
+  S.Fits → Interpolation.red S.Q ∣ Interpolation.red (Interpolation.J S.n)
+'Interpolation.Plan.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.lift : ∀ (S : Interpolation.Plan), S.Fits → ∃ H, S.Q ∣ H ∧ 2 ∣ H - Interpolation.J S.n
+'Interpolation.Plan.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.vanishing : ∀ (q : ℕ) (P : Polynomial ℤ), (Interpolation.reduce q) P = 0 ↔ Interpolation.phi q ∣ P
+'Interpolation.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.same : ∀ (q : ℕ) (P Q : Polynomial ℤ),
+  (Interpolation.reduce q) P = (Interpolation.reduce q) Q ↔ Interpolation.phi q ∣ P - Q
+'Interpolation.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.onto : ∀ (q : ℕ), Function.Surjective ⇑(Interpolation.reduce q)
+'Interpolation.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.domain : ∀ {q : ℕ}, 0 < q → IsDomain (Interpolation.Res q)
+'Interpolation.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.characteristic : ∀ {q : ℕ}, 0 < q → CharZero (Interpolation.Res q)
+'Interpolation.characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.hom_value : ∀ {R : Type u_1} [inst : CommRing R] (f : Polynomial ℤ →+* R) (P : Polynomial ℤ),
+  f P = Polynomial.eval (f Polynomial.X) (Polynomial.map (Int.castRingHom R) P)
+'Interpolation.hom_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.value : ∀ (q d : ℕ),
+  (Interpolation.reduce q) (Interpolation.phi d) =
+    Polynomial.eval (Interpolation.root q) (Polynomial.cyclotomic d (Interpolation.Res q))
+'Interpolation.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.primitive : ∀ {q : ℕ}, 0 < q → IsPrimitiveRoot (Interpolation.root q) q
+'Interpolation.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.at_primitive : ∀ {q : ℕ} {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : CharZero R]
+  {z : R},
+  0 < q →
+    IsPrimitiveRoot z q →
+      ∀ {P Q : Polynomial ℤ},
+        Interpolation.phi q ∣ P - Q →
+          Polynomial.eval₂ (Int.castRingHom R) z P = Polynomial.eval₂ (Int.castRingHom R) z Q
+'Interpolation.at_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.gcd_factor : ∀ {R : Type u_1} [inst : CommRing R] {x : R} {q : ℕ},
+  x ^ q = 1 → ∀ (d : ℕ), x ^ d - 1 ∣ x ^ d.gcd q - 1
+'Interpolation.gcd_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.unit_value : ∀ {q d : ℕ},
+  0 < q → 0 < d → ¬q ∣ d → ¬d ∣ q → IsUnit ((Interpolation.reduce q) (Interpolation.phi d))
+'Interpolation.unit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.coprime : ∀ {q d : ℕ},
+  0 < q → 0 < d → ¬q ∣ d → ¬d ∣ q → IsCoprime (Interpolation.phi q) (Interpolation.phi d)
+'Interpolation.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.by_prime : ∀ {p l a b : ℕ},
+  Nat.Prime p → Nat.Prime l → p ≠ l → IsCoprime (Interpolation.phi (p ^ (a + 1))) (Interpolation.phi (l ^ (b + 1)))
+'Interpolation.by_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.iterate_power : ∀ {R : Type u_1} [inst : Monoid R] {x : R} {n : ℕ}, x = x ^ n → ∀ (j : ℕ), x = x ^ n ^ j
+'Interpolation.iterate_power' depends on axioms: [propext]
+@Interpolation.difference : ∀ {p a : ℕ} {R : Type u_1} [inst : CommRing R] {x y : R},
+  x ^ p ^ a = 1 → ∀ {j : ℕ}, y = x ^ (p * j) → x - y ∣ 1 - x
+'Interpolation.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.lower_power : ∀ {p a i : ℕ} {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] {x y : R},
+  Nat.Prime p → IsPrimitiveRoot x (p ^ a) → i < a → IsPrimitiveRoot y (p ^ i) → ∃ j, y = x ^ (p * j)
+'Interpolation.lower_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.lower : ∀ {p a i : ℕ} {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] {x : R},
+  Nat.Prime p →
+    IsPrimitiveRoot x (p ^ a) → i < a → Polynomial.eval x (Polynomial.cyclotomic (p ^ i) R) ∣ (1 - x) ^ (p ^ i).totient
+'Interpolation.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.prime_value : ∀ {p a : ℕ} {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] {x : R},
+  Nat.Prime p → IsPrimitiveRoot x (p ^ (a + 1)) → (1 - x) ^ (p ^ (a + 1)).totient ∣ ↑p
+'Interpolation.prime_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.b_formula : ∀ (S : Interpolation.Plan) (p : ℕ),
+  S.b p = S.a 1 + ∑ j ∈ Finset.range (S.v p), (p ^ (j + 1)).totient * S.a (p ^ (j + 1))
+'Interpolation.Plan.b_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.q_pos : ∀ (S : Interpolation.Plan) {p : ℕ}, Nat.Prime p → 0 < S.q p
+'Interpolation.Plan.q_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.q_gt : ∀ (S : Interpolation.Plan) {p : ℕ}, Nat.Prime p → 1 < S.q p
+'Interpolation.Plan.q_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.Plan.odd_coprime : ∀ {p : ℕ}, Nat.Prime p → p ≠ 2 → p.Coprime 2
+'Interpolation.Plan.odd_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.first_missing : ∀ (S : Interpolation.Plan) {p : ℕ},
+  Nat.Prime p → p ≠ 2 → S.q p = p ^ (S.n.factorization p + 1)
+'Interpolation.Plan.first_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.present : ∀ (S : Interpolation.Plan) {p : ℕ}, Nat.Prime p → p ^ S.v p ∣ S.m
+'Interpolation.Plan.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.missing : ∀ (S : Interpolation.Plan) {p h : ℕ},
+  Nat.Prime p → p ≠ 2 → h ∈ S.m.divisors → ∀ (i : ℕ), ¬S.q p ∣ 2 ^ i * h
+'Interpolation.Plan.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.even_unit : ∀ (S : Interpolation.Plan) {p h : ℕ},
+  Nat.Prime p →
+    p ≠ 2 → h ∈ S.m.divisors → ∀ (i : ℕ), IsUnit ((Interpolation.reduce (S.q p)) (Interpolation.phi (2 ^ (i + 1) * h)))
+'Interpolation.Plan.even_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.other_unit : ∀ (S : Interpolation.Plan) {p h : ℕ},
+  Nat.Prime p →
+    p ≠ 2 → h ∈ S.m.divisors \ (p ^ S.v p).divisors → IsUnit ((Interpolation.reduce (S.q p)) (Interpolation.phi h))
+'Interpolation.Plan.other_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.prod_one : ∀ {R : Type u_1} [inst : CommMonoid R] {s : Finset ℕ} (f : ℕ → R),
+  (∀ i ∈ s, IsUnit (f i)) → ∏ i ∈ s, f i ∣ 1
+'Interpolation.prod_one' depends on axioms: [propext, Quot.sound]
+@Interpolation.ceiling_iff : ∀ {d : ℕ}, 0 < d → ∀ (b z : ℕ), Interpolation.ceiling b d ≤ z ↔ b ≤ d * z
+'Interpolation.ceiling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.split_Q : ∀ (S : Interpolation.Plan),
+  S.Q =
+    (∏ h ∈ S.m.divisors, ∏ i ∈ Finset.range S.top, Interpolation.phi (2 ^ (i + 1) * h) ^ S.a (2 ^ (i + 1) * h)) *
+      ∏ h ∈ S.m.divisors, Interpolation.phi h ^ S.a h
+'Interpolation.Plan.split_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.Plan.local_dvd : ∀ {p : ℕ} (S : Interpolation.Plan),
+  Nat.Prime p → p ≠ 2 → (Interpolation.reduce (S.q p)) S.Q ∣ (1 - Interpolation.root (S.q p)) ^ S.b p
+'Interpolation.Plan.local_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.Plan.pays : ∀ {p : ℕ} (S : Interpolation.Plan),
+  Nat.Prime p → p ≠ 2 → (Interpolation.reduce (S.q p)) S.Q ∣ ↑p ^ S.exponent p
+'Interpolation.Plan.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.periodic : ∀ {q : ℕ},
+  1 < q → ∀ (n : ℕ), (Interpolation.reduce q) (Interpolation.J (n % q)) = (Interpolation.reduce q) (Interpolation.J n)
+'Interpolation.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.odd_cast : ∀ {p : ℕ} {R : Type u_1} [inst : CommRing R], Odd p → ∃ k, ↑p = 2 * k + 1
+'Interpolation.odd_cast' depends on axioms: [propext]
+@Interpolation.two_coprime : ∀ {p : ℕ} {R : Type u_1} [inst : CommRing R], Odd p → ∀ (e : ℕ), IsCoprime 2 (↑p ^ e)
+'Interpolation.two_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.odd_power : ∀ {p : ℕ} {R : Type u_1} [inst : CommRing R], Odd p → ∀ (e : ℕ), 2 ∣ ↑p ^ e - 1
+'Interpolation.odd_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.Plan.prescribed : ∀ {p : ℕ} (S : Interpolation.Plan),
+  Nat.Prime p →
+    (Interpolation.reduce (S.q p)) (S.Y p) = ↑p ^ S.exponent p * (Interpolation.reduce (S.q p)) (Interpolation.J S.n)
+'Interpolation.Plan.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.Plan.correction : ∀ {p : ℕ} (S : Interpolation.Plan),
+  Nat.Prime p →
+    p ≠ 2 →
+      ∀ {H : Polynomial ℤ},
+        S.Q ∣ H →
+          2 ∣ H - Interpolation.J S.n →
+            ∃ G, (Interpolation.reduce (S.q p)) (H + 2 * S.Q * G) = (Interpolation.reduce (S.q p)) (S.Y p)
+'Interpolation.Plan.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.Plan.join : ∀ {E : Finset ℕ} (S : Interpolation.Plan),
+  Interpolation.External E →
+    ∀ {H : Polynomial ℤ},
+      S.Q ∣ H →
+        2 ∣ H - Interpolation.J S.n →
+          ∃ G, ∀ p ∈ E, (Interpolation.reduce (S.q p)) (H + 2 * S.Q * G) = (Interpolation.reduce (S.q p)) (S.Y p)
+'Interpolation.Plan.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.Plan.interpolate : ∀ {E : Finset ℕ} (S : Interpolation.Plan),
+  S.Fits → Interpolation.External E → ∃ H, S.Good E H
+'Interpolation.Plan.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.Plan.all_roots : ∀ {E : Finset ℕ} (S : Interpolation.Plan),
+  Interpolation.External E →
+    ∀ {H : Polynomial ℤ},
+      S.Good E H →
+        ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] [inst_2 : CharZero R],
+          ∀ p ∈ E,
+            ∀ {z : R},
+              IsPrimitiveRoot z (S.q p) →
+                Polynomial.eval₂ (Int.castRingHom R) z H = ↑p ^ S.exponent p * ∑ j ∈ Finset.range (S.n % S.q p), z ^ j
+'Interpolation.Plan.all_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.support_pair : ∀ {R : Type u_1} [inst : CommRing R] (g : ℕ → R) (P : Polynomial ℤ),
+  (Interpolation.pair g) P = ∑ j ∈ P.support, ↑(P.coeff j) * g j
+'Interpolation.support_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.mono_pair : ∀ {R : Type u_1} [inst : CommRing R] (g : ℕ → R) (n : ℕ) (a : ℤ),
+  (Interpolation.pair g) ((Polynomial.monomial n) a) = ↑a * g n
+'Interpolation.mono_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.one_pair : ∀ {R : Type u_1} [inst : CommRing R] (g : ℕ → R) (n : ℕ),
+  (Interpolation.pair g) (Polynomial.X ^ n) = g n
+'Interpolation.one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.pair_J : ∀ {R : Type u_1} [inst : CommRing R] (g : ℕ → R) (n : ℕ),
+  (Interpolation.pair g) (Interpolation.J n) = ∑ j ∈ Finset.range n, g j
+'Interpolation.pair_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.pair_add : ∀ {R : Type u_1} [inst : CommRing R] (f g : ℕ → R) (P : Polynomial ℤ),
+  (Interpolation.pair fun j => f j + g j) P = (Interpolation.pair f) P + (Interpolation.pair g) P
+'Interpolation.pair_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.pair_sub : ∀ {R : Type u_1} [inst : CommRing R] (f g : ℕ → R) (P : Polynomial ℤ),
+  (Interpolation.pair fun j => f j - g j) P = (Interpolation.pair f) P - (Interpolation.pair g) P
+'Interpolation.pair_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.pair_scale : ∀ {R : Type u_1} [inst : CommRing R] (a : R) (g : ℕ → R) (P : Polynomial ℤ),
+  (Interpolation.pair fun j => a * g j) P = a * (Interpolation.pair g) P
+'Interpolation.pair_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.pair_cast : ∀ {R : Type u_1} [inst : CommRing R] (g : ℕ → ℤ) (P : Polynomial ℤ),
+  (Interpolation.pair fun j => ↑(g j)) P = ↑((Interpolation.pair g) P)
+'Interpolation.pair_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.integral_pair : ∀ {H : Polynomial ℤ} {n : ℕ},
+  2 ∣ H - Interpolation.J n → ∀ (g : ℕ → ℤ), ∃ b, (Interpolation.pair g) H - ∑ j ∈ Finset.range n, g j = 2 * b
+'Interpolation.integral_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.phase : ∀ {n : ℕ} {w u P : ℕ → ℝ} {H : Polynomial ℤ} {g : ℕ → ℤ},
+  2 ∣ H - Interpolation.J n →
+    Interpolation.Matches n w H u →
+      (∀ (j : ℕ), u j = P j + ↑(g j)) → (Interpolation.pair P) H = 0 → Interpolation.Phase n w u g
+'Interpolation.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.apply_mono : ∀ {R : Type u_1} [inst : CommRing R] (g : ℕ → R) (n : ℕ) (a : R),
+  (Interpolation.applySeq g) ((Polynomial.monomial n) a) = a * g n
+'Interpolation.apply_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.apply_pair : ∀ {R : Type u_1} [inst : CommRing R] (g : ℕ → R) (H : Polynomial ℤ),
+  (Interpolation.applySeq g) (Polynomial.map (Int.castRingHom R) H) = (Interpolation.pair g) H
+'Interpolation.apply_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.shift : ∀ {R : Type u_1} [inst : CommRing R] (z : R) (P H : Polynomial R),
+  (Interpolation.applySeq (Interpolation.weighted z P)) ((Polynomial.X - Polynomial.C z) * H) =
+    z * (Interpolation.applySeq (Interpolation.weighted z (Interpolation.diff P))) H
+'Interpolation.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.smaller : ∀ {R : Type u_1} [inst : CommRing R] {k : ℕ} [inst_1 : IsDomain R] {P : Polynomial R},
+  P.degree < ↑(k + 1) → (Interpolation.diff P).degree < ↑k
+'Interpolation.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.weighted_zero : ∀ {R : Type u_1} [inst : CommRing R] {k : ℕ} [inst_1 : IsDomain R] {P H : Polynomial R}
+  {z : R},
+  P.degree < ↑k → (Polynomial.X - Polynomial.C z) ^ k ∣ H → (Interpolation.applySeq (Interpolation.weighted z P)) H = 0
+'Interpolation.weighted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.weighted_pair : ∀ {R : Type u_1} [inst : CommRing R] {k : ℕ} [inst_1 : IsDomain R] {P : Polynomial R}
+  {H : Polynomial ℤ} {z : R},
+  P.degree < ↑k →
+    (Polynomial.X - Polynomial.C z) ^ k ∣ Polynomial.map (Int.castRingHom R) H →
+      (Interpolation.pair (Interpolation.weighted z P)) H = 0
+'Interpolation.weighted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.internal_pair : ∀ {R : Type u_1} [inst : CommRing R] {k : ℕ} [inst_1 : IsDomain R] [inst_2 : CharZero R]
+  {P : Polynomial R} {H : Polynomial ℤ} {z : R} {d : ℕ},
+  0 < d →
+    IsPrimitiveRoot z d →
+      P.degree < ↑k → Interpolation.phi d ^ k ∣ H → (Interpolation.pair (Interpolation.weighted z P)) H = 0
+'Interpolation.internal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.expand_left : ∀ {ι : Type u_1} [inst : Fintype ι] {u : ℕ → ℝ} {F : ι → ℕ → ℂ} {a : ι → ℂ},
+  (∀ (j : ℕ), ↑(u j) = ∑ i, a i * F i j) →
+    ∀ (n : ℕ) (w : ℕ → ℝ), ↑(∑ j ∈ Finset.range n, w j * u j) = ∑ i, a i * ∑ j ∈ Finset.range n, ↑(w j) * F i j
+'Interpolation.expand_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.expand_right : ∀ {ι : Type u_1} [inst : Fintype ι] {u : ℕ → ℝ} {F : ι → ℕ → ℂ} {a : ι → ℂ},
+  (∀ (j : ℕ), ↑(u j) = ∑ i, a i * F i j) →
+    ∀ (H : Polynomial ℤ), ↑((Interpolation.pair u) H) = ∑ i, a i * (Interpolation.pair (F i)) H
+'Interpolation.expand_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Interpolation.from_span : ∀ {ι : Type u_1} [inst : Fintype ι] {H : Polynomial ℤ} {n : ℕ} {w u : ℕ → ℝ} {F : ι → ℕ → ℂ},
+  Interpolation.Represented F u →
+    (∀ (i : ι), Interpolation.Matches n (fun j => ↑(w j)) H (F i)) → Interpolation.Matches n w H u
+'Interpolation.from_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.internal : ∀ (S : Interpolation.Plan) {H : Polynomial ℤ} {h i : ℕ},
+  S.Q ∣ H → h ∈ S.m.divisors → i ≤ S.top → Interpolation.phi (2 ^ i * h) ^ S.a (2 ^ i * h) ∣ H
+'Interpolation.Plan.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.real_zero : ∀ (S : Interpolation.Plan) {H : Polynomial ℤ},
+  S.Q ∣ H → ∀ {P : Polynomial ℝ}, P.degree < ↑(S.a 1) → (Interpolation.pair fun j => Polynomial.eval (↑j) P) H = 0
+'Interpolation.Plan.real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.column_value : ∀ (S : Interpolation.Plan) {E : Finset ℕ} {H : Polynomial ℤ},
+  Interpolation.External E → S.Good E H → ∀ {f : ℕ → ℂ} {y : ℂ}, S.Column E f y → (Interpolation.pair f) H = y
+'Interpolation.Plan.column_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interpolation.Plan.solve : ∀ (S : Interpolation.Plan) {E : Finset ℕ} {ι : Type u_1} [inst : Fintype ι] {F : ι → ℕ → ℂ}
+  {Y : ι → ℂ},
+  S.Fits →
+    Interpolation.External E →
+      (∀ (i : ι), S.Column E (F i) (Y i)) →
+        ∃ H,
+          S.Good E H ∧
+            (∀ (i : ι), (Interpolation.pair (F i)) H = Y i) ∧
+              ∀ (w : ℕ → ℝ),
+                S.Test F Y w →
+                  ∀ (P : Polynomial ℝ) (g : ℕ → ℤ) (u : ℕ → ℝ),
+                    P.degree < ↑(S.a 1) →
+                      (∀ (j : ℕ), u j = Polynomial.eval (↑j) P + ↑(g j)) →
+                        Interpolation.Represented F u → Interpolation.Phase S.n w u g
+'Interpolation.Plan.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 14 named axiom checks 82
+Project proof includes 111 theorem declarations in 14 modules.
+Ignored 53 nonlogical compiler entries. All logical roots 154.
+Checked Interpolation.Plan.lift with 17472 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.Plan.parity, Interpolation.Plan.red_Q, Interpolation.Plan.allowance, Interpolation.Plan.full, Interpolation.power_two, Interpolation.split, Interpolation.layer, Interpolation.red_eq, Interpolation.red_surjective]
+  Excluded [Interpolation.Plan.correction, Interpolation.coprime, Interpolation.Plan.join]
+Checked Interpolation.coprime with 24833 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.unit_value, Interpolation.gcd_factor, Interpolation.primitive, Interpolation.domain, Interpolation.characteristic]
+  Excluded [Interpolation.prime_value, Interpolation.lower, Interpolation.Plan.lift]
+Checked Interpolation.Plan.pays with 25195 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.Plan.local_dvd, Interpolation.Plan.other_unit, Interpolation.Plan.even_unit, Interpolation.Plan.present, Interpolation.Plan.missing, Interpolation.prime_value, Interpolation.lower, Interpolation.difference, Interpolation.iterate_power, Interpolation.ceiling_iff]
+  Excluded [Interpolation.Plan.lift, Interpolation.Plan.join]
+Checked Interpolation.Plan.correction with 25227 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.Plan.pays, Interpolation.periodic, Interpolation.Plan.prescribed, Interpolation.odd_power, Interpolation.two_coprime]
+  Excluded [Interpolation.Plan.join, Interpolation.Plan.lift]
+Checked Interpolation.Plan.interpolate with 25303 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.Plan.lift, Interpolation.Plan.join, Interpolation.Plan.correction, Interpolation.by_prime, Interpolation.coprime, Interpolation.Plan.pays]
+  Excluded [Interpolation.phase, Interpolation.internal_pair]
+Checked Interpolation.Plan.all_roots with 17096 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.at_primitive, Interpolation.Plan.q_pos]
+  Excluded [Interpolation.Plan.join, Interpolation.Plan.lift]
+Checked Interpolation.internal_pair with 16872 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.weighted_pair, Interpolation.weighted_zero, Interpolation.shift, Interpolation.smaller, Interpolation.apply_pair]
+  Excluded [Interpolation.Plan.join, Interpolation.phase]
+Checked Interpolation.phase with 11490 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.integral_pair, Interpolation.pair_J, Interpolation.pair_cast, Interpolation.pair_add]
+  Excluded [Interpolation.Plan.interpolate, Interpolation.internal_pair]
+Checked Interpolation.Plan.solve with 25369 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Interpolation.Plan.interpolate, Interpolation.Plan.column_value, Interpolation.Plan.all_roots, Interpolation.Plan.internal, Interpolation.Plan.real_zero, Interpolation.internal_pair, Interpolation.from_span, Interpolation.expand_left, Interpolation.expand_right, Interpolation.phase]
+  Excluded []
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 25395 declarations including transitive dependencies.
+Replayed 8877 entries in 250 batches.
+Replayed 14763 entries in 500 batches.
+Replayed 20526 entries in 750 batches.
+Kernel accepted 25392 entries in 997 batches. Verified 25395 types.
+Rehashed all verification inputs. Verification passed.
+Temporary environment released.

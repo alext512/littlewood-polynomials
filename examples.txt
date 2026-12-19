@@ -1,0 +1,42 @@
+
+--- order/check.py ---
+length 12 H [3, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 3]
+additional profiles 50
+phase check n,k,d 512 6 3 max |w| 0.108563 sum w*u 1 sum g mod 2 1
+phase check n,k,d 1536 18 9 max |w| 0.120375 sum w*u 3 sum g mod 2 1
+
+--- minimum/check.py ---
+Graph and first dyadic bracket 300 {'jump': 189, 'top': 1, 'level': 110}
+Figure 93 at 19, 150 between 23 and 29
+Fixed points 132 among orders 1 through 300
+Section 25 arithmetic only, delta 1/10, B 4 hits 5 last five [1, 2, 6, 26, 177]
+Section 25 arithmetic only, delta 1/10, B 16 hits 48 last five [292, 293, 294, 295, 296]
+Exact cyclic projection and reflection comparisons 9800
+First positive and exact reflected minima through length 16 {1: 2, 2: 4, 3: 8, 4: 16} tested 43690 sign pairs
+Order six, length 24: arithmetic passes, half-vector intersection empty 4096 4096
+
+--- reflection/check.py ---
+survivors including moment of index [48620, 1564, 44, 4, 0]
+fourth remainder 26 positive entries (0, 1, 2, 3, 6, 8, 13, 14, 15)
+fourth remainder 3 positive entries (0, 1, 5, 6, 7, 8, 10, 12, 13)
+fourth remainder 26 positive entries (2, 3, 4, 9, 11, 14, 15, 16, 17)
+fourth remainder 3 positive entries (4, 5, 7, 9, 10, 11, 12, 16, 17)
+centered half fourth-power remainders [(4, 2), (25, 2)]
+length hypotheses 378 examples
+
+--- reflection/lift.py ---
+signed lifts checked 64
+reflection and integer pairing on first half [(-1, 3), (1, 1)]
+
+--- threshold/check.py ---
+cyclic checks including both translated cases 252
+r = 0 regular (1, 0, 1)
+r = 1 regular (2, 2, 2)
+alternating central absolute sum (6, 0, 6)
+r = 2 regular (1, 4, 1)
+r = 3 regular (0, 3, 3)
+alternating central absolute sum (6, 0, 6)
+r = 4 regular (3, 0, 3)
+r = 5 regular (6, 3, 3)
+
+Passed 5 finite checks.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="649.7" height="201.2" viewBox="0 0 481.28 149">
+<polygon stroke="#B3C9C9" stroke-width="0" fill="#F3F8F9" points="0.000,0.000 481.276,0.000 481.276,149.000 0.000,149.000"/>
+<text x="15" y="21" text-anchor="start" font-size="11" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#00685E">AT LENGTH 12</text>
+<text x="123" y="21" text-anchor="start" font-size="11.3" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#102F47">Q has order two at 1 and order one at primitive cube roots.</text>
+<text x="53.0" y="42" text-anchor="middle" font-size="10.8" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#465F73">Order</text>
+<text x="146.0" y="42" text-anchor="middle" font-size="10.8" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#465F73">From 1</text>
+<text x="246.0" y="42" text-anchor="middle" font-size="10.8" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#465F73">From order 3</text>
+<text x="342.5" y="42" text-anchor="middle" font-size="10.8" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#465F73">Total cost</text>
+<text x="430.1377952755906" y="42" text-anchor="middle" font-size="10.8" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#465F73">Supplied</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="14.000,52.000 92.000,52.000 92.000,79.000 14.000,79.000"/>
+<text x="53.0" y="70" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#245887">9</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="96.000,52.000 196.000,52.000 196.000,79.000 96.000,79.000"/>
+<text x="146.0" y="70" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#245887">2</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="200.000,52.000 292.000,52.000 292.000,79.000 200.000,79.000"/>
+<text x="246.0" y="70" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#245887">2</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="296.000,52.000 389.000,52.000 389.000,79.000 296.000,79.000"/>
+<text x="342.5" y="70" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#245887">4</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="393.000,52.000 467.276,52.000 467.276,79.000 393.000,79.000"/>
+<text x="430.1377952755906" y="70" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#245887">6</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="14.000,83.000 92.000,83.000 92.000,110.000 14.000,110.000"/>
+<text x="53.0" y="101" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">5</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="96.000,83.000 196.000,83.000 196.000,110.000 96.000,110.000"/>
+<text x="146.0" y="101" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">2</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="200.000,83.000 292.000,83.000 292.000,110.000 200.000,110.000"/>
+<text x="246.0" y="101" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">0</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="296.000,83.000 389.000,83.000 389.000,110.000 296.000,110.000"/>
+<text x="342.5" y="101" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">2</text>
+<polygon stroke="#B3C9C9" stroke-width="0.65" fill="#FFFFFF" points="393.000,83.000 467.276,83.000 467.276,110.000 393.000,110.000"/>
+<text x="430.1377952755906" y="101" text-anchor="middle" font-size="12.2" font-weight="700" font-family="Calibri, Carlito, Arial, sans-serif" fill="#9C4B13">4</text>
+<text x="240.63779527559058" y="132" text-anchor="middle" font-size="11.2" font-weight="400" font-family="Calibri, Carlito, Arial, sans-serif" fill="#465F73">Costs count factors of one minus a primitive root. The odd multiplier covers the total in each row.</text>
+</svg>

@@ -1,0 +1,115 @@
+# Four questions about the same signs
+
+[Back to the papers](README.md) · [Reproduction](REPRODUCE.md)
+
+For a polynomial $F(X)=\sum_{j=0}^{n-1}\epsilon_j X^j$ with $\epsilon_j\in\{-1,1\}$, its length $n$ is one more than its degree. Its **order** is the multiplicity of the zero at one, taken as zero when $F(1)\ne0$. Indeed $F^{(h)}(1)$ is the signed sum of the falling factorials $j(j-1)\cdots(j-h+1)$. Changing from that basis to powers gives
+
+$$
+(X-1)^k\mid F(X)
+\quad\Longleftrightarrow\quad
+\sum_{j=0}^{n-1}\epsilon_jj^h=0\quad(0\le h<k).
+$$
+
+We take $j^0=1$ throughout. **Exact order** also requires a nonzero signed sum for $h=k$. **Reflection** at requested order $k$ means $\epsilon_{n-1-j}=(-1)^k\epsilon_j$.
+
+## An example you can check by hand
+
+Use the positive and negative sets from the [opening example](README.md).
+
+| Positions | Count | Sum | Sum of squares | Sum of cubes |
+|---|---:|---:|---:|---:|
+| $1,2,4,7$ | 4 | 14 | 70 | 416 |
+| $0,3,5,6$ | 4 | 14 | 70 | 368 |
+
+The associated polynomial is $-(1-X)(1-X^2)(1-X^4)$. Its order is exactly three. Reversing the eight coefficients changes all their signs.
+
+Write $b(n)$ for the maximum order at length $n$, $N(k)$ for the least positive length admitting order at least $k$, and $N_R(k)$ for the least positive length admitting exact order $k$ with reflection. A length $n$ is admissible at order $k$ if the largest power of two dividing $n$ exceeds $k$. The threshold $E_k$ is the least positive integer from which every admissible length has a reflected witness of exact order $k$.
+
+The following calculation illustrates the known small-order theory. See [Buhler, Golan, Pratt and Wagon, §§3 and 6](https://arxiv.org/pdf/1912.03491#page=10).
+
+1. **Maximum at length eight.** When $3\nmid n$, the norm test in paper I gives $3^k\le n^2$. At length eight, order four is impossible since $81>64$. Hence $b(8)=3$.
+2. **Least length for order three.** Reducing $F$ modulo two forces the length to be divisible by four. Length four fails the same norm test since $27>16$. Thus $N(3)=8$.
+3. **Reflection.** In fact every multiple of four from eight onward admits an antisymmetric solution of exact order three. Use the centered coordinates $x_j=2j+1-n$. Choose signs on the positive odd coordinates and give each negative coordinate the opposite sign. This cancels all even moments. It remains to make the positive half's first moment zero and its third moment nonzero.
+4. **Last failure.** The positive half has even size at least four. If its size is two modulo four, use the signs $-,-,-,+,-,+$ on $1,3,5,7,9,11$ first. Their first moment is zero and their third is $792$. In either case use $+,-,-,+$ on each remaining group $q,q+2,q+4,q+6$. Each group has zero first moment and third moment $48(q+3)>0$. The change of coordinates preserves order. This proves the reflection claim and makes four the last failing admissible length. The threshold is $E_3=5$ even though five is itself inadmissible.
+
+No large-order asymptotic is needed for this example. The jump from a small example to the general result is particularly important for reflection.
+
+## The formulas
+
+All logarithms are natural. Write $T=2^{v_2(n)}$, the largest power of two dividing $n$, and for each odd prime $p$ let $q_p=p^{v_p(n)+1}$ be its first power missing from $n$. Write $\phi$ for Euler's totient.
+
+### I. Largest order at length n
+
+For $M=\log n$ the two upper bounds combine into
+
+$$
+A(n)=\min\left\{T-1,\ M\min_{p>2}\frac{\phi(q_p)}{\log p}\right\}.
+$$
+
+In [paper I](papers/order/maximum-order.pdf), an absolute constant $C$ gives $(1-C\log M/M)A(n)\le b(n)\le A(n)$ for every sufficiently large $n$. If $A(n)\le cM$ for a sufficiently small absolute $c>0$ then equality holds on the right. At each positive integer order up to the lower bound there are $2^{n-o(n)}$ sign vectors of at least that order.
+
+The power of two is forced by the multiplicity of one modulo two. For the other bound, evaluation at a primitive $q_p$-th root gives a nonzero algebraic integer with absolute norm at least $p^k$ and at most $n^{\phi(q_p)}$.
+
+### II. Least length at order k
+
+Count one $\log p$ for each odd prime power $p^a$ satisfying $\phi(p^a)/\log p<v$. Call this sum $W_-(v)$. Define
+
+$$
+L(k)=\exp\left(\inf\{b>0:W_-(k/b)\le b\}\right).
+$$
+
+[Paper II](papers/minimum/least-length.pdf) proves
+
+$$
+L(k)\le N(k)\le N_R(k)\le (2+o(1)) k L(k).
+$$
+
+The upper constant is sharp, even along orders where $N(k)=N_R(k)$. The construction chooses gaps between jumps of the [graph of the prime-power sum](papers/minimum/graph.svg). The integer test in §25 requires sufficiently large order. At $k=6$ its arithmetic conditions hold at length 24 for the parameters given there, but the short proof in §25 and a separate [finite calculation](papers/minimum/check.py) rule out a witness. The argument using classes modulo five and seven arose during internal review.
+
+### III. Symmetry can fail at the maximum
+
+[Paper III](papers/reflection/reflection.pdf) uses orders $k=28s+4$. For each fixed $0<\delta<1/2$ and every sufficiently large integer $s$, take lengths satisfying
+
+$$
+334639305\mid n,\qquad T\ge k+200,\qquad n\equiv\pm18\pmod{29},
+$$
+
+$$
+(1+\delta)29^{s+1}\le n\le (2-\delta)29^{s+1}.
+$$
+
+Then the maximum is $k$. The [four possible profiles](papers/reflection/check.py) of signed residue sums all exclude reflection. Existence of signs realizing the profiles uses the analytic part of the proof. Counting the profiles alone would leave open whether the announced maximum is attained.
+
+For any fixed positive integer $m$ prime to three, all sufficiently large $n=m2^j$ have $b(n)=\max\{k\ge1:d(k)<n\}$, with $d$ defined below. For each order from one to this maximum there is a witness of that exact order with the requested reflection.
+
+### IV. Every admissible length beyond a threshold
+
+For $k=6t+r$ with $0\le r<6$, put
+
+$$
+d(2s)=2\cdot3^s,\qquad d(2s+1)=3^{s+1},\qquad (c_0,\ldots,c_5)=(1,2,4,3,3,6).
+$$
+
+[Paper IV](papers/threshold/thresholds.pdf) gives the following formulas as $k$ tends to infinity.
+
+- When $k+1$ is a power of two, $E_k=2^k+2\cdot3^{(k-1)/2}+2\cdot3^t+O(3^{k/18})$.
+- Otherwise $E_k=d(k)+3c_r\,3^t+O(3^{k/18})$.
+
+Dropping reflection or requiring only order at least $k$ preserves the formulas. Exact equality of all four thresholds does not follow. The finite optimization in §2 trades a larger modulus for a smaller error. At the first power of three at least $k$ the error is $O(k^{1200})$.
+
+## Where the proofs meet
+
+The common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.
+
+- I builds the simultaneous correction by integer interpolation. The polynomial doing the interpolation may have coefficients outside $[-1,1]$. It supplies targets for a separate construction of small means.
+- II needs precise control of the cost at every missing prime power. Its estimates on prime cycles preserve the coefficient of $\log k$ in the sufficient test.
+- III prescribes the signed sums modulo one prime and can also impose reflection. The obstruction at 29 and the proof of realization are separate steps.
+- IV needs estimates even when the allowed signs are close to alternating. In that case the relevant cost is the sum of absolute residue totals. Ordinarily it is their maximum times the modulus.
+
+## Earlier work and scope
+
+[Boyd's paper](https://doi.org/10.1090/S0025-5718-97-00892-2) gives the absent-prime obstruction and the leading necessary estimate on order. [Berend and Golan](https://doi.org/10.1090/S0025-5718-06-01848-5) discuss the growth problem. [Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) relate the different formulations, study small orders and state the symmetry questions.
+
+The [Equipow project](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html) records Astra's [first-missing-power test and fixed-multiplier results](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1189-L1222), [work on powers of two](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L964-L985) and [limiting exponential rates for thresholds](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1958-L1979). [Gemini Neon's example modulo seven](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2409-L2417) is related to the obstruction in III. That paper makes no assertion about existence at length 4320. The manuscripts give the comparisons with these results and further references.
+
+Several concrete questions remain. Paper III leaves open the first length at which symmetry fails. Paper IV does not compute the exact last failure for general $k$. The existence proofs do not give an efficient algorithm for producing individual signs near the stated bounds.

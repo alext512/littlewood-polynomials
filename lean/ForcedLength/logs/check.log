@@ -1,0 +1,6 @@
+Orders and exact graph cases 96 [('endpoint', 1), ('interior', 69), ('level', 26)]
+Fixed integer products, least B distribution 43 [(1, 1), (2, 1), (3, 1), (4, 1), (5, 2), (6, 3), (7, 1), (8, 1), (9, 2), (10, 2), (11, 1), (12, 2), (13, 1), (14, 2), (15, 1), (16, 1), (17, 1), (18, 1), (19, 2), (20, 1), (23, 1), (24, 1), (25, 1), (30, 2), (31, 1), (36, 1), (38, 1), (44, 1), (48, 1), (54, 1), (62, 1), (65, 1), (74, 1), (79, 1)]
+First fixed triples (order, length, least B) [(1, 2, 1), (2, 4, 2), (6, 24, 3), (7, 24, 5), (8, 48, 5), (9, 48, 8), (14, 240, 6), (15, 240, 9)]
+All sign strings, orders and first minima 131070 [(0, 113494), (1, 16982), (2, 576), (3, 16), (4, 2)] {1: 2, 2: 4, 3: 8, 4: 16}
+Order 8, length 48, B=5 passes both integer tests with no reflected witness
+All checks passed.
