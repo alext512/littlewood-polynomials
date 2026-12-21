@@ -10,7 +10,9 @@ The companions prove particular statements used in the papers. Each of the five 
 
 ## VI. An arithmetic test for Littlewood orders
 
-The [first edition](../papers/arithmetic-test/README.md) includes two partial proofs. [Margins](../papers/arithmetic-test/lean/Margins) proves a linear margin from an endpoint estimate and a counting argument for the first exception bound under arithmetic hypotheses. [Variation](../papers/arithmetic-test/lean/Variation) treats the residue averages, cancellation and pointwise bound before truncation to the grid. The construction of signs, control of the ends of the grid and the final bound on exceptional lengths rely on the written proofs.
+The [integrated project](../papers/arithmetic-test/lean/Full/README.md) is new in Version 2. It proves both theorems, including exact realization in every successful class and the simultaneous bound on exceptional lengths. The prime number theorem proof is included in the replay. See the [proof guide](../papers/arithmetic-test/lean/Full/GUIDE.md) and [kernel replay](../papers/arithmetic-test/lean/Full/replay.txt).
+
+The [smaller projects](../papers/arithmetic-test/lean/README.md) from Version 1 include two partial proofs. [Margins](../papers/arithmetic-test/lean/Margins) proves a linear margin from an endpoint estimate and a counting argument for the first exception bound under arithmetic hypotheses. [Variation](../papers/arithmetic-test/lean/Variation) treats the residue averages, cancellation and pointwise bound before truncation to the grid.
 
 ## V. Reflection at the shortest length for Littlewood polynomials
 

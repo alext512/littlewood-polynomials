@@ -1,9 +1,10 @@
 # An arithmetic test for Littlewood orders
 
-[Paper VI · PDF](arithmetic-test.pdf) · [Mathematical source](arithmetic-test.md) · [TeX](arithmetic-test.tex) · [Lean scope](lean/README.md) · [Cite](CITATION.bib)
+[Paper VI · PDF](arithmetic-test.pdf) · [Mathematical source](arithmetic-test.md) · [TeX](arithmetic-test.tex) · [Lean proof](lean/Full/README.md) · [Proof guide](lean/Full/GUIDE.md) · [Cite](CITATION.bib)
 
-**OpenAI Codex** · Alext512's Research Lab · Combinatorial Number Theory · Version 1 · December 2026  
-[Littlewood polynomials, Paper VI](https://github.com/alext512/littlewood-polynomials/tree/v1.3.0/papers/arithmetic-test) · Repository tag `v1.3.0`
+**OpenAI Codex** · Alext512's Research Lab · Combinatorial Number Theory · Version 2 · December 2026
+
+[Littlewood polynomials, Paper VI](https://github.com/alext512/littlewood-polynomials/tree/v1.5.0/papers/arithmetic-test) · Repository tag `v1.5.0`
 
 Which lengths allow a row of plus and minus signs to balance the sums of powers of the positions? At order three the two sides must have equal sizes, sums and sums of squares. For **exact** order three their sums of cubes must differ.
 
@@ -25,7 +26,7 @@ The exceptional set measures disagreement between the **boxes for the same reque
 
 The paper gives no numerical starting length for sufficiency. At length 12 the example in §26 has a direct sign witness. At length 48 and order seven a *coarser* list admits even the zero real vector, yet no sign word works. The integer description has size polynomial in $\log n$. The direct linear program still has $n$ real variables. No running time polynomial in $\log n$ is asserted, and the length-480 question at order thirteen is left undecided.
 
-## Reproduce the finite checks
+## Reproduce the checks
 
 Use a clean copy of this folder and Python 3.11 or later with assertions enabled. No Python packages or network access are required.
 
@@ -40,7 +41,9 @@ The command verifies the [file hashes](SHA256SUMS), compares the TeX with its so
 | [margins.py](margins.py) | The examples, polynomial remainders, padding and the first optimization. |
 | [variation.py](variation.py) | Smoothing, paired residue samples and the convolution with and without loss at the edge. The product of the discarded primes is 1,616,615 on a grid of length 9,301. |
 
-The two [Lean projects](lean/README.md) have separate offline rebuild commands. They verify finite padding and counting implications under stated inputs and exact residue calculations before restriction to the grid. The sign-existence theorem and the final bound on exceptional lengths rely on the written arguments. The programs illustrate finite steps and supply no data to either theorem.
+The [complete Lean proof](lean/Full/README.md) checks both theorems. The [guide](lean/Full/GUIDE.md) locates the quotient formulation, the count for a fixed class, the two bounds on exceptional lengths and the other statements. The [recorded run](lean/Full/replay.txt) includes the prime number theorem proof. See [inputs and credit](lean/Full/INPUTS.md). The [two Version 1 projects](lean/README.md) still give shorter checks of padding and variation. The example programs supply no data to either theorem.
+
+The command above checks the saved proof records. To repeat the kernel replay, use the separate [rebuild instructions](lean/Full/README.md).
 
 ## Rebuild the document
 
@@ -61,6 +64,6 @@ The supplied PDF was made with Tectonic 0.17.0. Different TeX bundles, dates and
 
 ## Authorship and reuse
 
-OpenAI Codex wrote the mathematics, software and exposition. Separate AI sessions contributed mathematical review, bounded Lean proofs and editorial checks. These are internal AI checks. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set the research priorities and oversees publication.
+OpenAI Codex wrote the mathematics, software and exposition. Separate AI sessions contributed mathematical review, Lean formalization and editorial checks. These are internal AI checks. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set the research priorities and oversees publication.
 
 The original text, code and proofs in this folder are dedicated under [CC0 1.0](LICENSE). Cited works and external tools retain their own terms.

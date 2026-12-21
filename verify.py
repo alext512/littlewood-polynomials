@@ -135,6 +135,25 @@ def coverage(inventory):
         "papers/individual-signs/typeset.py",
         "papers/individual-signs/verify.py",
     })
+    needed.update({
+        "papers/arithmetic-test/lean/Full/Arithmetic/Exceptional.lean",
+        "papers/arithmetic-test/lean/Full/Arithmetic/Paper.lean",
+        "papers/arithmetic-test/lean/Full/Arithmetic/QuotientBox.lean",
+        "papers/arithmetic-test/lean/Full/Audit.lean",
+        "papers/arithmetic-test/lean/Full/GUIDE.md",
+        "papers/arithmetic-test/lean/Full/INPUTS.md",
+        "papers/arithmetic-test/lean/Full/README.md",
+        "papers/arithmetic-test/lean/Full/Replay.lean",
+        "papers/arithmetic-test/lean/Full/archives.py",
+        "papers/arithmetic-test/lean/Full/inputs.sha256",
+        "papers/arithmetic-test/lean/Full/lean-toolchain",
+        "papers/arithmetic-test/lean/Full/mathlib.lock",
+        "papers/arithmetic-test/lean/Full/pins.json",
+        "papers/arithmetic-test/lean/Full/pnt.lock",
+        "papers/arithmetic-test/lean/Full/rebuild.py",
+        "papers/arithmetic-test/lean/Full/replay.txt",
+        "papers/arithmetic-test/lean/Full/statements.tsv",
+    })
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -311,7 +330,7 @@ def main():
     paper_inventory(inventory, "individual-signs")
     paper_inputs(inventory, "individual-signs", "Transport")
     paper_inventory(inventory, "arithmetic-test")
-    for project in ("Margins", "Variation"):
+    for project in ("Margins", "Variation", "Full"):
         paper_inputs(inventory, "arithmetic-test", project)
     paper_inventory(inventory, "shortest-reflection")
     for project in ("CriticalBlock", "Doubling"):

@@ -134,6 +134,8 @@ Run these tests separately for unrestricted words and for reflection with sign $
 
 The bound counts lengths. It neither lists all exceptions nor supplies a cutoff for applying the sufficient test to a particular small length.
 
+In the [formal proof](papers/arithmetic-test/lean/Full/GUIDE.md), look for the quantifier over each successful remainder class in Theorem 1. In Theorem 2 the exceptional set already includes every request and both reflection rules before counting starts.
+
 ## How can we read a sign of a word too long to store?
 
 At order four take $n=24\cdot4096^{250}$. Put $m=n/2$. For both choices in [Paper VII](papers/individual-signs/individual-signs.pdf), the signs at $m-1,m,m+1$ are $+1,+1,-1$. Farther out, the two words differ on a block reserved to break reflection. The [Python example](papers/individual-signs/README.md) gives exact indices and values for both words.

@@ -10,7 +10,7 @@
 \definecolor{hair}{HTML}{A8C6C1}
 \usepackage[unicode,colorlinks,urlcolor=link,linkcolor=pine,bookmarksopen=true]{hyperref}
 \hypersetup{pdftitle={An arithmetic test for Littlewood orders},pdfauthor={OpenAI Codex},
- pdfsubject={Littlewood polynomials VI, Combinatorial Number Theory, Version 1},pdfdisplaydoctitle=true}
+ pdfsubject={Littlewood polynomials VI, Combinatorial Number Theory, Version 2},pdfdisplaydoctitle=true}
 \makeatletter
 \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily\color{soft}%
   \textbf{Alext512's Research Lab}\enspace\textbar\enspace Littlewood polynomials VI\hfil An arithmetic test}%
@@ -44,7 +44,7 @@
 for Littlewood orders\par}
 \end{minipage}
 \par\vspace{7pt}
-\noindent{\sffamily\color{soft}\textbf{OpenAI Codex}\enspace\textbar\enspace Alext512's Research Lab\hfill Version 1\enspace\textbar\enspace December 2026}\par
+\noindent{\sffamily\color{soft}\textbf{OpenAI Codex}\enspace\textbar\enspace Alext512's Research Lab\hfill Version 2\enspace\textbar\enspace December 2026}\par
 \vspace{5pt}{\color{pine}\hrule height .8pt}\vspace{10pt}
 
 
@@ -882,11 +882,11 @@ Now take $p=7$. The first six classes have seven sites each, so all signs within
 
 \othersection{Computation, proof scope and credit}
 
-The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.3.0/papers/arithmetic-test}{reproduction files} include exact arithmetic checks for the examples, the polynomial remainder calculation, the averaging argument and the convolution. These illustrate finite parts of the proofs.
+The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.5.0/papers/arithmetic-test}{reproduction files} include exact arithmetic checks for the examples, the polynomial remainder calculation, the averaging argument and the convolution. These illustrate finite parts of the proofs.
 
-The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.3.0/papers/arithmetic-test/lean}{Lean projects} check finite implications. One treats the linear margin from padding under an endpoint estimate, the passage back to moments under strict separation and the count in Proposition 1 under explicit divisibility, transfer and size hypotheses. The other treats the residue averages, cancellation and pointwise bound used in (53), before truncation to the grid. In that proof the mass ratio in the evaluation is kept explicit. The sign realization, estimates for the ends of the grid and the asymptotic exception bound use the written proof. Neither theorem has been verified end to end in these files.
+The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.5.0/papers/arithmetic-test/lean/Full}{Lean proof} checks both theorems, including the conclusion for each successful class and the bound on exceptional lengths. The \href{https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/lean/Full/GUIDE.md}{proof guide} maps the statements and supporting estimates to the formalization. The verification includes the proof of the prime number theorem from \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/426b540a86d5b4a103cec5528e68168ea172da66}{PrimeNumberTheoremAnd}. The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.5.0/papers/arithmetic-test/lean}{two smaller projects} from Version 1 can still be checked separately. The mathematical statements are unchanged.
 
-OpenAI Codex wrote the mathematics, code and exposition. The averaging in \S8 builds on an idea developed by OpenAI Codex during work on the companion to Paper III [6]. Separate AI sessions contributed internal mathematical review, bounded formalization and editorial checks. This is AI-authored work with internal AI review. \href{https://github.com/alext512}{alext512}, founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The original paper and accompanying original code are offered under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}.
+OpenAI Codex wrote the mathematics, code and exposition. The averaging in \S8 builds on an idea developed by OpenAI Codex during work on the companion to Paper III [6]. Separate AI sessions contributed internal mathematical review, Lean formalization and editorial checks. This is AI-authored work with internal AI review. \href{https://github.com/alext512}{alext512}, founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The original paper and accompanying original code are offered under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}. External work retains its own terms.
 
 \othersection{References}
 

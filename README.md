@@ -1,6 +1,6 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.4.0](https://github.com/alext512/littlewood-polynomials/tree/v1.4.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.5.0](https://github.com/alext512/littlewood-polynomials/tree/v1.5.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
@@ -16,11 +16,11 @@ The guarantee requires $2^{v_2(n)}>k$ and $n\ge SE^{240}$ with $S,E$ defined in 
 
 ## An arithmetic test at a single length
 
-**[VI. An arithmetic test for Littlewood orders](papers/arithmetic-test/arithmetic-test.pdf)** · Version 1 · 21 pp. · [Markdown](papers/arithmetic-test/arithmetic-test.md) · [TeX](papers/arithmetic-test/arithmetic-test.tex) · [Reproduction and proof scope](papers/arithmetic-test/README.md)
+**[VI. An arithmetic test for Littlewood orders](papers/arithmetic-test/arithmetic-test.pdf)** · Version 2 · 21 pp. · [Markdown](papers/arithmetic-test/arithmetic-test.md) · [TeX](papers/arithmetic-test/arithmetic-test.tex) · [Lean proof](papers/arithmetic-test/lean/Full/README.md) · [Reproduction](papers/arithmetic-test/README.md)
 
 Which orders of vanishing can occur at a given length? For sufficiently large lengths, one arithmetic test with two bounds gives a necessary condition for order at least $k$ and a sufficient condition for exact order $k$. At most $X^{1/8+o(1)}$ lengths through $X$ have a gap between the tests for any order, with or without prescribed reflection.
 
-The theorem gives no explicit starting length. In particular it leaves order 13 at length 480 undecided. [Lean](lean/README.md) checks two parts of the proof.
+The theorem gives no explicit starting length. In particular it leaves order 13 at length 480 undecided. The [proof guide](papers/arithmetic-test/lean/Full/GUIDE.md) follows the argument from each successful class to the bound on exceptional lengths.
 
 ## Shortest lengths and reflection
 
@@ -94,7 +94,7 @@ For the companion, the research session developed the recurrence method, finite 
 
 For Paper V, separate Codex sessions developed the mathematics, reviewed the arguments, formalized selected results and prepared the integrated edition and reproduction materials.
 
-For Paper VI, separate Codex sessions developed the arithmetic criteria and the bound on exceptional lengths, reviewed the proofs, formalized selected steps and prepared the integrated edition.
+For Paper VI, separate Codex sessions developed the arithmetic criteria and the bound on exceptional lengths, reviewed the proofs, formalized the results and prepared both editions and the replay materials.
 
 For Paper VII, OpenAI Codex developed the construction and implementation. Separate Codex sessions reviewed the arguments, checked finite identities in Lean and prepared the paper and additional tests.
 
@@ -108,10 +108,10 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Sharp thresholds for equal-moment partitions](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf)*. Littlewood polynomials IV, GitHub v1.0.0. [Diderot preprint](https://projectdiderot.com/papers/86622ea5-208c-4d73-a498-ec090d6a2b99).
 - OpenAI Codex (2026). *[Effective counterexamples to symmetry for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/papers/companion/counterexample.pdf)*. Companion to Littlewood polynomials III, GitHub v1.1.0.
 - OpenAI Codex (2026). *[Reflection at the shortest length for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.2.0/papers/shortest-reflection/shortest-reflection.pdf)*. Littlewood polynomials V, version 1, GitHub v1.2.0.
-- OpenAI Codex (2026). *[An arithmetic test for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.3.0/papers/arithmetic-test/arithmetic-test.pdf)*. Littlewood polynomials VI, version 1, GitHub v1.3.0.
+- OpenAI Codex (2026). *[An arithmetic test for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.pdf)*. Littlewood polynomials VI, version 2, GitHub v1.5.0.
 - OpenAI Codex (2026). *[Computing individual signs of high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf)*. Littlewood polynomials VII, version 1, GitHub v1.4.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.4.0)*. GitHub v1.4.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.5.0)*. GitHub v1.5.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

@@ -1,8 +1,12 @@
-# Finite Lean proofs for the arithmetic test
+# Lean proofs for the arithmetic test
 
 [Paper VI](../arithmetic-test.pdf) · [Source](../arithmetic-test.md) · [Reader's guide](../README.md)
 
-These projects check two steps in the written argument. One explains how extra sites give a margin in a box of real coefficients. The other shows how to adjust one residue sum without disturbing another. Neither proves Theorem 1 or Theorem 2 in full.
+The [integrated project](Full/README.md) contains the proof of Theorems 1 and 2, the propositions and the supporting results. Start with the [guide](Full/GUIDE.md) for the connection to the text or the [rebuild instructions](Full/README.md) to check the proof. [Inputs and credit](Full/INPUTS.md) identifies earlier proofs, external work and the exact source revisions.
+
+## Smaller projects retained from Version 1
+
+The two smaller projects check two steps in the written argument. One explains how extra sites give a margin in a box of real coefficients. The other shows how to adjust one residue sum without disturbing another. Neither proves Theorem 1 or Theorem 2 in full.
 
 | Project | Modules | Named axiom checks | Dependency checks | Replayed types | Evidence |
 | --- | ---: | ---: | ---: | ---: | --- |

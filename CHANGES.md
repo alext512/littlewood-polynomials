@@ -1,5 +1,11 @@
 # Release notes
 
+## v1.5.0 · Paper VI, Version 2
+
+[An arithmetic test for Littlewood orders](papers/arithmetic-test/arithmetic-test.pdf) adds an integrated [Lean proof](papers/arithmetic-test/lean/Full/README.md) to the results of the [first edition](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.3.0). The mathematical statements are unchanged. The proof covers exact order in each successful class, both reflection rules and the bound on exceptional lengths in each block and through a growing cutoff. It includes the proof of the prime number theorem from [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/426b540a86d5b4a103cec5528e68168ea172da66).
+
+The [recorded replay](papers/arithmetic-test/lean/Full/replay.txt) checked 78,627 declaration types, including dependencies. See the [proof guide](papers/arithmetic-test/lean/Full/GUIDE.md), [external inputs and credit](papers/arithmetic-test/lean/Full/INPUTS.md) and [reproduction instructions](papers/arithmetic-test/README.md). The two smaller proofs from Version 1 remain available.
+
 ## v1.4.0 · Paper VII
 
 [Computing individual signs of high-order Littlewood polynomials](papers/individual-signs/individual-signs.pdf) gives a deterministic construction with individual access to coefficients. For lengths meeting explicit divisibility and size conditions, the bit cost of a query including initialization is polynomial in the order and the bit length of the requested length. This complements the arithmetic feasibility test in VI.

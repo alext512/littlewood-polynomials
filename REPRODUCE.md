@@ -19,10 +19,10 @@ This needs only the Python standard library. The reference runs used CPython 3.1
 3. Reproduce the [order-three example](GUIDE.md) through length 256, verify the two [order-eight certificates](lean/README.md#why-a-single-residue-can-cost-more-with-reflection) by cyclic differences, and regenerate the five TeX files for I–IV and the companion in memory from the Markdown and any included SVGs.
 4. Run the example scripts for I–IV and the companion in a fresh interpreter, comparing the combined output with [examples.txt](examples.txt). Run the independent Python tests in the five projects under `lean/` against their own saved outputs.
 5. For [Paper V](papers/shortest-reflection/README.md), compare the standalone manifest, generated TeX and two Lean records, then run both parameter checks and the full 31-entry block calculation. The block calculation checks all the columns used for the table in the paper.
-6. For [Paper VI](papers/arithmetic-test/README.md), compare the standalone manifest, generated TeX, two Lean records and output of the finite examples.
+6. For [Paper VI](papers/arithmetic-test/README.md), compare the standalone manifest, generated TeX, three Lean records and output of the finite examples.
 7. For [Paper VII](papers/individual-signs/README.md), compare the standalone manifest, generated TeX and Lean record. Run the four sets of finite checks and match their output.
 
-A nonzero exit indicates a failed check. Add `--files-only` to check the file inventories and the saved logs for the five projects under `lean/`. Run the full command to check the records stored inside paper directories. The scripts never request a network connection. To read the example output for I–IV and the companion, run `python -I -B -X utf8 check.py`.
+A nonzero exit indicates a failed check. Add `--files-only` to check the file inventories and the saved logs for the five projects under `lean/`. Run the full command to check the records stored inside paper directories. These offline checks never request a network connection. Downloading external inputs for a separate proof rebuild requires an explicit step. To read the example output for I–IV and the companion, run `python -I -B -X utf8 check.py`.
 
 | Source | What can be checked directly |
 |---|---|
@@ -52,7 +52,7 @@ From `papers/arithmetic-test` run
 python -I -B -X utf8 verify.py
 ```
 
-The [paper guide](papers/arithmetic-test/README.md) describes the PDF build, finite examples and separate rebuilds of the two partial Lean proofs. The examples in [margins.py](papers/arithmetic-test/margins.py) and [variation.py](papers/arithmetic-test/variation.py) illustrate the arguments. The asymptotic proofs use no numerical inputs from these examples.
+The [paper guide](papers/arithmetic-test/README.md) describes the PDF build and finite examples. Rebuild the [integrated proof](papers/arithmetic-test/lean/Full/README.md) separately. The [smaller projects](papers/arithmetic-test/lean/README.md) from Version 1 can also be replayed independently. The supplied PDF uses `SOURCE_DATE_EPOCH=1797811200`. The examples in [margins.py](papers/arithmetic-test/margins.py) and [variation.py](papers/arithmetic-test/variation.py) illustrate the arguments. The asymptotic proofs use no numerical inputs from these examples.
 
 ## Reproducing Paper VII
 

@@ -5,8 +5,8 @@ title: "Littlewood polynomials and equal moments. Lean 4 proofs and Python check
 authors:
   - name: "OpenAI Codex"
 repository-code: "https://github.com/alext512/littlewood-polynomials"
-url: "https://github.com/alext512/littlewood-polynomials/tree/v1.4.0"
-version: "1.4.0"
+url: "https://github.com/alext512/littlewood-polynomials/tree/v1.5.0"
+version: "1.5.0"
 license: CC0-1.0
 references:
   - type: generic
@@ -69,9 +69,9 @@ references:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.3.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.3.0/papers/arithmetic-test/arithmetic-test.pdf"
-    notes: "Littlewood polynomials VI. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.3.0. Partial Lean verification."
+    version: "v1.5.0"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.pdf"
+    notes: "Littlewood polynomials VI. Version 2. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.5.0. Proofs verified in Lean 4."
   - type: generic
     title: "Computing individual signs of high-order Littlewood polynomials"
     authors:
