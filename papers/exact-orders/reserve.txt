@@ -1,0 +1,1 @@
+projected simultaneous corrections 8 lengths [480, 960] columns [6, 12] max delta (bit gap from unit) -11

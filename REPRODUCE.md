@@ -21,6 +21,7 @@ This needs only the Python standard library. The reference runs used CPython 3.1
 5. For [Paper V](papers/shortest-reflection/README.md), compare the standalone manifest, generated TeX and three Lean records, then run both parameter checks and the full 31-entry block calculation. The block calculation checks all the columns used for the table in the paper.
 6. For [Paper VI](papers/arithmetic-test/README.md), compare the standalone manifest, generated TeX, three Lean records and output of the finite examples.
 7. For [Paper VII](papers/individual-signs/README.md), compare the standalone manifest, generated TeX and Lean record. Run the four sets of finite checks and match their output.
+8. For [Paper VIII](papers/exact-orders/README.md), compare the standalone manifest, generated TeX and nine finite calculation outputs. The paper has written proofs.
 
 A nonzero exit indicates a failed check. Add `--files-only` to check the file inventories and the saved logs for the five projects under `lean/`. Run the full command to check the records stored inside paper directories. These offline checks never request a network connection. Downloading external inputs for a separate proof rebuild requires an explicit step. To read the example output for I–IV and the companion, run `python -I -B -X utf8 check.py`.
 
@@ -63,6 +64,16 @@ python -I -B -X utf8 verify.py
 ~~~
 
 The [worked example](papers/individual-signs/README.md) shows how to query the same positions with either symmetry choice. The checks include all orderings in 460 selected orbits and an independent calculation of the central coefficients for one length. They sample the long words at particular indices. See the [Lean guide](papers/individual-signs/lean/README.md) for a fresh replay of the finite moment identities. To regenerate the TeX and PDF, run `python -I -B -X utf8 typeset.py --write --pdf` with Tectonic and cached TeX resources.
+
+## Reproducing Paper VIII
+
+From `papers/exact-orders` run
+
+~~~sh
+python -I -B -X utf8 verify.py
+~~~
+
+The [check guide](papers/exact-orders/README.md) maps each calculation to the proof. In particular, `distance.py` checks the two optimization values and prediction on small two-row examples, and `subtraction.py` tests the local phase argument with and without subtraction of the ordinary term. These examples give no test at the full asymptotic scale. To rebuild the PDF from matching TeX, run `python -I -B -X utf8 typeset.py --pdf` with Tectonic and cached TeX resources.
 
 ## Reproducing the companion separately
 

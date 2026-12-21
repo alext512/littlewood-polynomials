@@ -1,0 +1,3 @@
+integer replacements 1728 paired 864 changed 462 forced vanishing trials 576
+extended differences 315 requiring extra factor 205
+median valuations and interpolation 720

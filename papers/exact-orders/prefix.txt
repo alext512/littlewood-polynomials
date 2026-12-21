@@ -1,0 +1,3 @@
+prefix systems 4320 spread samples 5980 shortage lists 1664 long and short labels assigned 53108 17660
+poor sets covered 6220 lists charged 1265
+stopping inequalities 108

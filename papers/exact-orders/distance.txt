@@ -1,0 +1,1 @@
+two-moment targets, words, nonzero equality cases (1085, 8184, 0)

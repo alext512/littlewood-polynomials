@@ -1,0 +1,1 @@
+mixed ordinary and alternating rows 810 without subtraction fails, with subtraction passes

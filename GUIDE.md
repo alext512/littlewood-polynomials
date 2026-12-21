@@ -146,6 +146,16 @@ The seed in Theorem 2 attains exact order $k+1$. Permuting digits cancels low mo
 
 There are two distinct costs. Computing one sign takes polynomially many bit operations in the numerical value of $k$ and the bit length of $n$, even on the first call. Writing the entire word requires at least $n$ signs. The length guarantee is conservative. At order one, $1-X$ already works even though length two fails the size test.
 
+## When do counts force an actual word?
+
+[Paper VIII](papers/exact-orders/exact-orders.pdf) starts with the same power-sum problem as the eight-site example. The fractional choice $1/2$ at every position satisfies every half-sum equation. It supplies no choice of signs by itself.
+
+Part A retains one common real program as sites are removed. A packing argument fills what remains at the end. On the removed sites, require integer counts in residue classes and check that they give the target moments modulo each modulus. A second version counts changes from a prediction. Both criteria work at every length, allowing enumeration. Part B explains when recovery on the removed sites needs no more integer guesses.
+
+Why insist on the congruences in the first version? At 480 sites the [counts program](papers/exact-orders/counts.py) checks the target $(76,16758,3731716)$. All the chosen class counts can agree with those of an actual interval while the target sum of squares differs by two. This example concerns arbitrary prescribed moments.
+
+Parts C and D address a different question. How short can a proof of feasibility be? For equal splits at all orders the verification bound is $O(n^{1-c})$ bit operations after reading the input, for an absolute $c>0$. The proof does not give a practical switching length or a search algorithm with the same guarantee. The [examples](papers/exact-orders/README.md) include twenty words of exact order three within three changes of one center.
+
 ## Where the proofs meet
 
 In Papers I–VI the common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.
@@ -157,6 +167,7 @@ In Papers I–VI the common difficulty is to turn arithmetic compatibility into 
 - V needs both an exclusion of shorter lengths and an existence proof at the claimed length. Counts in residue classes give the obstruction. The realization argument supplies actual signs.
 - VI needs enough room in the real coefficients to make arithmetic corrections. Averaging over a short interval creates this room while controlling the change to the moments.
 - VII uses direct moment cancellation to place signs. It constructs a witness under its own sufficient conditions and leaves the feasibility question in the remaining range to other arguments.
+- VIII removes the gap in the decision at an individual length by using a more expensive test. The verification proof uses progression partitions and exact arithmetic at roots of unity.
 
 ## Earlier work and scope
 

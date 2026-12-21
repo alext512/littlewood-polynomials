@@ -1,5 +1,11 @@
 # Release notes
 
+## v1.7.0 · Paper VIII
+
+[Exact arithmetic criteria and verification of Littlewood orders](papers/exact-orders/exact-orders.pdf) gives two exact tests for every length and a recovery result under a bound on uncertainty. For positive Littlewood requests at all orders it proves a verification bound with a fixed power saving over literal words. The tests can require large searches. The paper gives no verdict at length 480 and order 13.
+
+The [paper directory](papers/exact-orders/README.md) contains the first edition, its Markdown and TeX and nine reproducible finite checks. No Lean proof is claimed for this edition. The earlier papers, code and proof records are unchanged.
+
 ## v1.6.0 · Paper V, Version 2
 
 [Reflection at the shortest length for Littlewood polynomials](papers/shortest-reflection/shortest-reflection.pdf) adds an integrated [Lean proof](papers/shortest-reflection/lean/Full/README.md) to the results of the [first edition](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.2.0). The mathematical statements are unchanged. The proof covers the doubling example, the ratio $4/3$ when either reflection is allowed and the further conclusions on the profiles and counts.

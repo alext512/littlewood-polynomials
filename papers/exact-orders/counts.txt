@@ -1,0 +1,7 @@
+three-moment control 480 rank-free shortcut 54 product 23464194103576832205600 moduli 16 absolute numerator 16920585225376555888
+signed half-grid arrays 19683 bad incidences 6406 nonempty fractional thirds with an integral test 2726
+domains 2046 maximum lists 6927 signed representations 41558
+groups rank 3 s 58 rho 1 cutoff 9590145024
+groups rank 2 s 58 rho 2 cutoff 6393430016
+groups rank 1 s 58 rho 562949953421312 cutoff 3196715008
+departure readback 86 primes through 443 recovered [3, 1234567, 562949953421341]

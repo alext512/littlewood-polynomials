@@ -166,6 +166,13 @@ def coverage(inventory):
         "papers/shortest-reflection/lean/Full/rebuild.py",
         "papers/shortest-reflection/lean/Full/replay.txt",
     })
+    new_paper = "papers/exact-orders/"
+    needed.update(new_paper + item for item in (
+        ".gitattributes", "CITATION.bib", "LICENSE", "README.md", "SHA256SUMS",
+        "exact-orders.md", "exact-orders.pdf", "exact-orders.tex", "typeset.py", "verify.py"))
+    for name in ("counts", "recovery", "progressions", "primes", "prefix",
+                 "reserve", "distance", "subtraction", "strides"):
+        needed.update(new_paper + name + ext for ext in (".py", ".txt"))
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -339,6 +346,7 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "exact-orders")
     paper_inventory(inventory, "individual-signs")
     paper_inputs(inventory, "individual-signs", "Transport")
     paper_inventory(inventory, "arithmetic-test")
@@ -359,6 +367,7 @@ def main():
         run(ROOT / "papers" / "shortest-reflection", "verify.py")
         run(ROOT / "papers" / "arithmetic-test", "verify.py")
         run(ROOT / "papers" / "individual-signs", "verify.py")
+        run(ROOT / "papers" / "exact-orders", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

@@ -1,0 +1,4 @@
+Z tests 336 nonintegral but local 140 local failures outside selected 140 Lagrange bounds 864
+Y tests 45 nonintegral but local 10 Q not integral 11 cyclic Newton degree 81
+reference groups 4095 covered failures 301 joint-only failures 139
+prefix partitions 30 child intervals 49500

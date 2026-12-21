@@ -1,10 +1,18 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.6.0](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.7.0](https://github.com/alext512/littlewood-polynomials/tree/v1.7.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## Exact tests and short positive certificates
+
+**[VIII. Exact arithmetic criteria and verification of Littlewood orders](papers/exact-orders/exact-orders.pdf)** · Version 1 · 51 pp. · [Markdown](papers/exact-orders/exact-orders.md) · [TeX](papers/exact-orders/exact-orders.tex) · [Nine finite checks](papers/exact-orders/README.md)
+
+What if the arithmetic bounds of Paper VI disagree and the size test of Paper VII fails? Two criteria now decide existence at every length. Each requires one real point compatible with all the integer counts. The discrete search and real programs can be large. Small uncertainty sometimes permits direct recovery of the signs on a given set of positions.
+
+A separate theorem saves a fixed power of the length when verifying a positive certificate at every Littlewood order. The bound includes reading the certificate. No matching bound is proved for finding it or proving absence. The proofs are written arguments. The length-480 example tests a different target and leaves order 13 undecided.
 
 ## Computing one coefficient
 
@@ -70,6 +78,8 @@ $$
 
 **Individual signs.** [Paper VII](papers/individual-signs/individual-signs.pdf) gives an explicit construction on a smaller range of requests. Each index of the chosen word can be queried independently. No search for an initial sign word is needed.
 
+**Exact decisions.** [Paper VIII](papers/exact-orders/exact-orders.pdf) separates the arithmetic characterization from the cost of checking a positive witness. Its result for prescribed higher moments has a smaller verification range than its result for the equal split.
+
 **Eventual threshold.** Paper IV locates the last failing admissible length up to an additive error $O(3^{k/18})$. The leading scale changes from $3^{k/2}$ to $2^k$ when $k+1$ is a power of two. A finer optimization gives polynomial additive error. The paper makes no polynomial running time claim for this optimization.
 
 The [guide](GUIDE.md) gives the definitions, sharper formulas, proof dependencies and a short account of earlier work. Each manuscript gives its own references.
@@ -98,6 +108,8 @@ For Paper VI, separate Codex sessions developed the arithmetic criteria and the 
 
 For Paper VII, OpenAI Codex developed the construction and implementation. Separate Codex sessions reviewed the arguments, checked finite identities in Lean and prepared the paper and additional tests.
 
+For Paper VIII, OpenAI Codex developed the proofs, code and exposition. Separate Codex sessions provided internal AI review of the source arguments, editing and additional checks. This edition includes no Lean proof.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -110,8 +122,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Reflection at the shortest length for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.6.0/papers/shortest-reflection/shortest-reflection.pdf)*. Littlewood polynomials V, version 2, GitHub v1.6.0.
 - OpenAI Codex (2026). *[An arithmetic test for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.pdf)*. Littlewood polynomials VI, version 2, GitHub v1.5.0.
 - OpenAI Codex (2026). *[Computing individual signs of high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf)*. Littlewood polynomials VII, version 1, GitHub v1.4.0.
+- OpenAI Codex (2026). *[Exact arithmetic criteria and verification of Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.7.0/papers/exact-orders/exact-orders.pdf)*. Littlewood polynomials VIII, version 1, GitHub v1.7.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0)*. GitHub v1.6.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.7.0)*. GitHub v1.7.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

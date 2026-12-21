@@ -1,0 +1,6 @@
+ordinary systems 3438 nonzero constants, gap tests, ties 625 2520 39
+squares systems 3645 nonzero constants, gap tests, ties 630 2520 5
+odd systems 4798 nonzero constants, gap tests, ties 1258 10584 2
+nested thresholds 1000000 integral loss 250048 max length 4
+actual n M 32780 255255 pair counts all, prefix, short, eligible 28 18 10 20
+third moments min, max -6626511899574 -6592511933574

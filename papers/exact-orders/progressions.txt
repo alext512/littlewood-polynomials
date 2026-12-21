@@ -1,0 +1,7 @@
+prefixes exhaustive 50643 other trees 128 nonempty prefixes 729
+common origin 13 raw lower 221 scaled loss 6 budget 216
+rounded order and survival 68 smaller norm than one whole determinant 64
+first ownership 459 moved 458 overlapping 391
+bands at cutoffs 16034
+target 30 9 solutions 1 half lists 32768 (15, 247, 5133, 115267)
+target 2310 33 progression lower 88 longest 112
