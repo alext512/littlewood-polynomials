@@ -1,5 +1,11 @@
 # Release notes
 
+## v1.4.0 · Paper VII
+
+[Computing individual signs of high-order Littlewood polynomials](papers/individual-signs/individual-signs.pdf) gives a deterministic construction with individual access to coefficients. For lengths meeting explicit divisibility and size conditions, the bit cost of a query including initialization is polynomial in the order and the bit length of the requested length. This complements the arithmetic feasibility test in VI.
+
+The [paper directory](papers/individual-signs/README.md) contains the source, Python implementation, worked examples and partial Lean proofs. Earlier paper directories and Lean projects are unchanged from [v1.3.0](https://github.com/alext512/littlewood-polynomials/tree/v1.3.0).
+
 ## v1.3.0 · Paper VI
 
 [An arithmetic test for Littlewood orders](papers/arithmetic-test/arithmetic-test.pdf) appears here in its first edition. For sufficiently large lengths, an outer test is necessary for order at least $k$ and an inner test is sufficient for exact order $k$. The number of lengths through $X$ at which the tests disagree for any order or either choice of whether to require reflection is at most $X^{1/8+o(1)}$.

@@ -1,0 +1,194 @@
+Transport finite verification
+Checked project verification files 16 e797f58f02c073ffacd6aaa9c962f8e3ea4c13377fdcb34db65a6a694faf503b
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Transport/Alternating
+Building Transport/Powers
+Building Transport/Affine
+Building Transport/Displacement
+Building Transport/Motion
+Building Transport/Odd
+Building Transport/Sites
+Building Transport/Orientation
+Building Transport/Accounting
+Building Transport/Transfer
+Building Transport/Template
+Building Transport/Audit
+'Transport.Rearr' does not depend on any axioms
+'Transport.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.parity_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.parity_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.parity_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.distinct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.repeated_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.same_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.alternation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.raiseAt' does not depend on any axioms
+'Transport.raised_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.raised_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.expand_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.mixed_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.eq10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.indices' does not depend on any axioms
+'Transport.IsReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.reading_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.raw_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.constant_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.slot_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.add_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.scale_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.sub_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.sum_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.good_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.eq12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.displacement_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.displacement_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.displacement_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.displacement_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.shifted_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.radix_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.Moving' does not depend on any axioms
+'Transport.omit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.moved_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.eq13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.change' depends on axioms: [propext]
+'Transport.one_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.Sign' does not depend on any axioms
+'Transport.sign_mul' depends on axioms: [propext]
+'Transport.sign_neg' depends on axioms: [propext]
+'Transport.sign_square' depends on axioms: [propext]
+'Transport.count' does not depend on any axioms
+'Transport.odd_sign' depends on axioms: [propext, Quot.sound]
+'Transport.count_exact' depends on axioms: [propext, Quot.sound]
+'Transport.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.Copy' does not depend on any axioms
+'Transport.Address' does not depend on any axioms
+'Transport.Good' does not depend on any axioms
+'Transport.Site' does not depend on any axioms
+'Transport.Layout' does not depend on any axioms
+'Transport.point' does not depend on any axioms
+'Transport.label' does not depend on any axioms
+'Transport.position' does not depend on any axioms
+'Transport.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.disjoint_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.desired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.Oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.at_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.signs_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.default_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.set_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.has_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.orientation_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.orientation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.good_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.per_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.source_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.flip_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.keep_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.Indexing' depends on axioms: [Quot.sound]
+'Transport.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.word_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.reindexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.word_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.rawMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.first_translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.CopiesOf' does not depend on any axioms
+'Transport.first_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.template_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.through_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.template_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 12 named axiom checks 99
+Project proof includes 107 theorem declarations in 12 modules.
+Ignored 85 nonlogical compiler entries. All logical roots 180.
+Checked Transport.alternation with 5140 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.distinct_sum, Transport.repeated_slot, Transport.same_monomial, Transport.parity_swap]
+  Excluded [Transport.eq10, Transport.displacement]
+Checked Transport.mixed_cancel with 5337 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.alternation, Transport.expand_one, Transport.raised_sum, Transport.raised_product]
+  Excluded [Transport.eq13]
+Checked Transport.eq10 with 5338 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.mixed_cancel, Transport.monomial, Transport.parity]
+  Excluded [Transport.eq12, Transport.eq13, Transport.Fits]
+Checked Transport.raw_cancel with 5344 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.indices, Transport.eq10]
+  Excluded [Transport.Fits]
+Checked Transport.reading_cancel with 5340 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.eq10, Transport.IsReading]
+  Excluded [Transport.eq12]
+Checked Transport.eq12 with 2596 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.displacement, Transport.indices]
+  Excluded [Transport.eq10, Transport.Fits]
+Checked Transport.displacement_pos with 3222 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.displacement_bounds, Transport.displacement_zero]
+  Excluded [Transport.eq10, Transport.Fits]
+Checked Transport.shifted_reading with 3758 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.displacement_reading, Transport.eq12, Transport.slot_reading, Transport.scale_reading, Transport.sub_reading]
+  Excluded [Transport.eq10]
+Checked Transport.radix_reading with 2373 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.add_reading, Transport.sum_reading, Transport.scale_reading]
+  Excluded [Transport.Fits]
+Checked Transport.eq13 with 5515 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.moved_sum, Transport.omit_identity, Transport.parity_id, Transport.eq10]
+  Excluded [Transport.eq12, Transport.Fits]
+Checked Transport.one_copy with 5524 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.eq13, Transport.change]
+  Excluded [Transport.Layout, Transport.after]
+Checked Transport.recover with 2221 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.count_exact]
+  Excluded [Transport.eq10, Transport.Fits]
+Checked Transport.has_orientation with 4429 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.default_positive, Transport.set_orientation, Transport.sign_square, Transport.odd_sign]
+  Excluded [Transport.eq10, Transport.eq13]
+Checked Transport.orientation_iff with 4432 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.has_orientation, Transport.orientation_forced]
+  Excluded [Transport.transfer]
+Checked Transport.charged with 4705 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.at_hit, Transport.untouched, Transport.disjoint_hits, Transport.Oriented]
+  Excluded [Transport.eq10, Transport.recover]
+Checked Transport.per_source with 5589 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.one_copy, Transport.eq13, Transport.recover]
+  Excluded [Transport.has_orientation]
+Checked Transport.transfer with 5738 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.per_source, Transport.good_zero, Transport.charged, Transport.orbit_zero, Transport.after, Transport.signs, Transport.eq10, Transport.eq13]
+  Excluded [Transport.eq12, Transport.has_orientation, Transport.Indexing]
+Checked Transport.simultaneous with 5788 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.transfer, Transport.has_orientation, Transport.signs_unit, Transport.orientation_iff]
+  Excluded [Transport.Indexing, Transport.template_exact]
+Checked Transport.word_transfer with 5799 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.simultaneous, Transport.reindexed, Transport.word_at, Transport.source_sign, Transport.flip_sign, Transport.keep_sign, Transport.Indexing]
+  Excluded [Transport.CopiesOf, Transport.eq12]
+Checked Transport.first_plus with 4363 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.word_at, Transport.source_sign, Transport.CopiesOf]
+  Excluded [Transport.eq10, Transport.transfer]
+Checked Transport.template_moments with 5802 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.reindexed, Transport.simultaneous, Transport.CopiesOf]
+  Excluded [Transport.translated]
+Checked Transport.through_leading with 5867 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.template_moments, Transport.first_translated, Transport.translated]
+  Excluded [Transport.first_plus]
+Checked Transport.template_exact with 6021 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Transport.through_leading, Transport.word, Transport.transfer, Transport.eq10, Transport.eq13]
+  Excluded [Transport.first_plus, Transport.eq12]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 6377 declarations including transitive dependencies.
+Replayed 5914 entries in 250 batches.
+Kernel accepted 6374 entries in 296 batches. Verified 6377 types.
+Rehashed all verification inputs. Verification passed.

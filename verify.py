@@ -115,6 +115,25 @@ def coverage(inventory):
         "papers/arithmetic-test/typeset.py",
         "papers/arithmetic-test/variation.py",
         "papers/arithmetic-test/verify.py",
+        "papers/individual-signs/README.md",
+        "papers/individual-signs/SHA256SUMS",
+        "papers/individual-signs/individual-signs.md",
+        "papers/individual-signs/individual-signs.pdf",
+        "papers/individual-signs/individual-signs.tex",
+        "papers/individual-signs/lean/README.md",
+        "papers/individual-signs/lean/Transport/Replay.lean",
+        "papers/individual-signs/lean/Transport/inputs.sha256",
+        "papers/individual-signs/lean/Transport/lean-toolchain",
+        "papers/individual-signs/lean/Transport/replay.txt",
+        "papers/individual-signs/lean/Transport/verify.py",
+        "papers/individual-signs/digits.py",
+        "papers/individual-signs/lift.py",
+        "papers/individual-signs/check.py",
+        "papers/individual-signs/orbits.py",
+        "papers/individual-signs/center.py",
+        "papers/individual-signs/queries.py",
+        "papers/individual-signs/typeset.py",
+        "papers/individual-signs/verify.py",
     })
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
@@ -289,6 +308,8 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "individual-signs")
+    paper_inputs(inventory, "individual-signs", "Transport")
     paper_inventory(inventory, "arithmetic-test")
     for project in ("Margins", "Variation"):
         paper_inputs(inventory, "arithmetic-test", project)
@@ -306,6 +327,7 @@ def main():
             print(f"{name}: independent examples agree with logs/check.log")
         run(ROOT / "papers" / "shortest-reflection", "verify.py")
         run(ROOT / "papers" / "arithmetic-test", "verify.py")
+        run(ROOT / "papers" / "individual-signs", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

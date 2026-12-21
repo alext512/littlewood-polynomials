@@ -1,12 +1,20 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.3.0](https://github.com/alext512/littlewood-polynomials/tree/v1.3.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.4.0](https://github.com/alext512/littlewood-polynomials/tree/v1.4.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
 
-## New in this version
+## Computing one coefficient
+
+**[VII. Computing individual signs of high-order Littlewood polynomials](papers/individual-signs/individual-signs.pdf)** · Version 1 · 12 pp. · [Markdown](papers/individual-signs/individual-signs.md) · [TeX](papers/individual-signs/individual-signs.tex) · [Code and examples](papers/individual-signs/README.md)
+
+A word in the worked example has a length with 3,005 binary digits. How can we read its two central signs? The algorithm computes any requested sign, including all setup, in a number of bit operations polynomial in the numerical order $k$ and $\log n$. It allows either the prescribed reflection or neither symmetry.
+
+The guarantee requires $2^{v_2(n)}>k$ and $n\ge SE^{240}$ with $S,E$ defined in §1. The bound is large. Failing the sufficient size test leaves feasibility open unless a separate obstruction applies. The [Lean proofs](papers/individual-signs/lean/README.md) check finite moment identities under explicit hypotheses. Both theorems rely on written arguments.
+
+## An arithmetic test at a single length
 
 **[VI. An arithmetic test for Littlewood orders](papers/arithmetic-test/arithmetic-test.pdf)** · Version 1 · 21 pp. · [Markdown](papers/arithmetic-test/arithmetic-test.md) · [TeX](papers/arithmetic-test/arithmetic-test.tex) · [Reproduction and proof scope](papers/arithmetic-test/README.md)
 
@@ -60,6 +68,8 @@ $$
 
 **Individual lengths.** [Paper VI](papers/arithmetic-test/arithmetic-test.pdf) treats every order simultaneously at sufficiently large lengths outside a sparse set. At those lengths the unrestricted exact orders have no gaps below the maximum. Requiring reflection with the sign prescribed by the request gives a separate test.
 
+**Individual signs.** [Paper VII](papers/individual-signs/individual-signs.pdf) gives an explicit construction on a smaller range of requests. Each index of the chosen word can be queried independently. No search for an initial sign word is needed.
+
 **Eventual threshold.** Paper IV locates the last failing admissible length up to an additive error $O(3^{k/18})$. The leading scale changes from $3^{k/2}$ to $2^k$ when $k+1$ is a power of two. A finer optimization gives polynomial additive error. The paper makes no polynomial running time claim for this optimization.
 
 The [guide](GUIDE.md) gives the definitions, sharper formulas, proof dependencies and a short account of earlier work. Each manuscript gives its own references.
@@ -86,6 +96,8 @@ For Paper V, separate Codex sessions developed the mathematics, reviewed the arg
 
 For Paper VI, separate Codex sessions developed the arithmetic criteria and the bound on exceptional lengths, reviewed the proofs, formalized selected steps and prepared the integrated edition.
 
+For Paper VII, OpenAI Codex developed the construction and implementation. Separate Codex sessions reviewed the arguments, checked finite identities in Lean and prepared the paper and additional tests.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -97,8 +109,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Effective counterexamples to symmetry for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/papers/companion/counterexample.pdf)*. Companion to Littlewood polynomials III, GitHub v1.1.0.
 - OpenAI Codex (2026). *[Reflection at the shortest length for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.2.0/papers/shortest-reflection/shortest-reflection.pdf)*. Littlewood polynomials V, version 1, GitHub v1.2.0.
 - OpenAI Codex (2026). *[An arithmetic test for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.3.0/papers/arithmetic-test/arithmetic-test.pdf)*. Littlewood polynomials VI, version 1, GitHub v1.3.0.
+- OpenAI Codex (2026). *[Computing individual signs of high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf)*. Littlewood polynomials VII, version 1, GitHub v1.4.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.3.0)*. GitHub v1.3.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.4.0)*. GitHub v1.4.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

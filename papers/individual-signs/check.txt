@@ -1,0 +1,7 @@
+seed sites, decoded, flipped, stencil and orbit zeros 719 2598 1676 75 25
+short full lifts, outside height, Taylor reductions 14 2 138
+fully expanded toy sign slots 4476
+order, length bits, center bits, indexed signs 1 3005 570 -++------+---
+order, length bits, center bits, indexed signs 2 3005 849 --+++-+++++++
+order, length bits, center bits, indexed signs 3 3005 849 -+-+-+++-+++-
+order, length bits, center bits, indexed signs 4 3005 849 --+++-+-++--+

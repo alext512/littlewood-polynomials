@@ -1,0 +1,4 @@
+Length bits, seed bits, center bits 3005 849 849
+Fourth moment, alternating sum before rounding 96 213056
+Independent central sites, rounded quotient entries 56 140
+Right half of center starts 3 -3

@@ -1,0 +1,3 @@
+Fresh interpreter queries, reflected and asymmetric 18 ++-+-++-+ ++-+-+-++
+Rejected requests, invalid indices, exact lower threshold 4 2 passed
+Binding binary term at order 16383 with d 182 and S = 2^k

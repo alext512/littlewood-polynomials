@@ -14,12 +14,13 @@ python -I -B -X utf8 verify.py
 
 This needs only the Python standard library. The reference runs used CPython 3.11.9. The command checks all of the following.
 
-1. Recompute the hashes in [SHA256SUMS](SHA256SUMS) and the separate manifests for the five projects under `lean/`. Match the proof inputs for Papers V and VI against the root manifest. The root manifest indexes every distributed file except itself. The check ignores extra files. Use a trusted release as the source of the manifest.
+1. Recompute the hashes in [SHA256SUMS](SHA256SUMS) and the separate manifests for the five projects under `lean/`. Match the proof inputs for Papers V, VI and VII against the root manifest. The root manifest indexes every distributed file except itself. The check ignores extra files. Use a trusted release as the source of the manifest.
 2. For the five projects under `lean/`, match each transcript to its proof input inventory. Compare the recorded modules with the input lists and the axiom checks with each `Audit.lean`. Match both the required and excluded declarations in each `Replay.lean` to the recorded dependency checks. Inspect the reported axioms and type counts. Require the companion's principal declarations and compare its 20 obstruction modules byte for byte with the original project. For a fresh Lean build, follow the [separate instructions](lean/README.md).
 3. Reproduce the [order-three example](GUIDE.md) through length 256, verify the two [order-eight certificates](lean/README.md#why-a-single-residue-can-cost-more-with-reflection) by cyclic differences, and regenerate the five TeX files for I–IV and the companion in memory from the Markdown and any included SVGs.
 4. Run the example scripts for I–IV and the companion in a fresh interpreter, comparing the combined output with [examples.txt](examples.txt). Run the independent Python tests in the five projects under `lean/` against their own saved outputs.
 5. For [Paper V](papers/shortest-reflection/README.md), compare the standalone manifest, generated TeX and two Lean records, then run both parameter checks and the full 31-entry block calculation. The block calculation checks all the columns used for the table in the paper.
 6. For [Paper VI](papers/arithmetic-test/README.md), compare the standalone manifest, generated TeX, two Lean records and output of the finite examples.
+7. For [Paper VII](papers/individual-signs/README.md), compare the standalone manifest, generated TeX and Lean record. Run the four sets of finite checks and match their output.
 
 A nonzero exit indicates a failed check. Add `--files-only` to check the file inventories and the saved logs for the five projects under `lean/`. Run the full command to check the records stored inside paper directories. The scripts never request a network connection. To read the example output for I–IV and the companion, run `python -I -B -X utf8 check.py`.
 
@@ -52,6 +53,16 @@ python -I -B -X utf8 verify.py
 ```
 
 The [paper guide](papers/arithmetic-test/README.md) describes the PDF build, finite examples and separate rebuilds of the two partial Lean proofs. The examples in [margins.py](papers/arithmetic-test/margins.py) and [variation.py](papers/arithmetic-test/variation.py) illustrate the arguments. The asymptotic proofs use no numerical inputs from these examples.
+
+## Reproducing Paper VII
+
+From `papers/individual-signs` run
+
+~~~sh
+python -I -B -X utf8 verify.py
+~~~
+
+The [worked example](papers/individual-signs/README.md) shows how to query the same positions with either symmetry choice. The checks include all orderings in 460 selected orbits and an independent calculation of the central coefficients for one length. They sample the long words at particular indices. See the [Lean guide](papers/individual-signs/lean/README.md) for a fresh replay of the finite moment identities. To regenerate the TeX and PDF, run `python -I -B -X utf8 typeset.py --write --pdf` with Tectonic and cached TeX resources.
 
 ## Reproducing the companion separately
 

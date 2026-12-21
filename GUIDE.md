@@ -134,9 +134,17 @@ Run these tests separately for unrestricted words and for reflection with sign $
 
 The bound counts lengths. It neither lists all exceptions nor supplies a cutoff for applying the sufficient test to a particular small length.
 
+## How can we read a sign of a word too long to store?
+
+At order four take $n=24\cdot4096^{250}$. Put $m=n/2$. For both choices in [Paper VII](papers/individual-signs/individual-signs.pdf), the signs at $m-1,m,m+1$ are $+1,+1,-1$. Farther out, the two words differ on a block reserved to break reflection. The [Python example](papers/individual-signs/README.md) gives exact indices and values for both words.
+
+The seed in Theorem 2 attains exact order $k+1$. Permuting digits cancels low moments. A gap between sorted digits records which correction, if any, belongs to the orbit. Recovering that information from any ordering lets us compute one seed sign. Theorem 1 combines these signs with a short description of the integer coefficients needed for the chosen length.
+
+There are two distinct costs. Computing one sign takes polynomially many bit operations in the numerical value of $k$ and the bit length of $n$, even on the first call. Writing the entire word requires at least $n$ signs. The length guarantee is conservative. At order one, $1-X$ already works even though length two fails the size test.
+
 ## Where the proofs meet
 
-The common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.
+In Papers I–VI the common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.
 
 - I builds the simultaneous correction by integer interpolation. The polynomial doing the interpolation may have coefficients outside $[-1,1]$. It supplies targets for a separate construction of small means.
 - II needs precise control of the cost at every missing prime power. Its estimates on prime cycles preserve the coefficient of $\log k$ in the sufficient test.
@@ -144,6 +152,7 @@ The common difficulty is to turn arithmetic compatibility into actual signs. Fou
 - IV needs estimates even when the allowed signs are close to alternating. In that case the relevant cost is the sum of absolute residue totals. Ordinarily it is their maximum times the modulus.
 - V needs both an exclusion of shorter lengths and an existence proof at the claimed length. Counts in residue classes give the obstruction. The realization argument supplies actual signs.
 - VI needs enough room in the real coefficients to make arithmetic corrections. Averaging over a short interval creates this room while controlling the change to the moments.
+- VII uses direct moment cancellation to place signs. It constructs a witness under its own sufficient conditions and leaves the feasibility question in the remaining range to other arguments.
 
 ## Earlier work and scope
 

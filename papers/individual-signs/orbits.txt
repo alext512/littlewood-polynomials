@@ -1,0 +1,3 @@
+Nonconsecutive free orbits, points, strict cutoffs 4 174 4
+Addressed orbits, all orderings, copies, changed maxima 460 11040 20 115
+Tested moments 0 through 5, malformed packets rejected 4

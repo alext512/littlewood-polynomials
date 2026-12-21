@@ -4,6 +4,10 @@
 
 The companions prove particular statements used in the papers. Each of the five projects in this directory has its own source inventory, pinned toolchain, build instructions, saved transcripts and independent examples. Later papers keep their Lean proofs in their own paper directories. The project for the [companion to Paper III](#iii-companion-a-formal-disproof) proves a family of counterexamples end to end and the lower bound on the number of lengths. It also checks parts of a smaller numerical example.
 
+## VII. Computing individual signs of high-order Littlewood polynomials
+
+[Transport](../papers/individual-signs/lean/README.md) proves the alternating identity (10), the displacement calculation (12) and the transfer (13) with its hypotheses. The moment argument for signs assumes affine readings, distinct addressed orbits and an indexing of the sites. The construction of this layout, the decoder, arithmetic estimates, lift and complexity bound remain written proofs.
+
 ## VI. An arithmetic test for Littlewood orders
 
 The [first edition](../papers/arithmetic-test/README.md) includes two partial proofs. [Margins](../papers/arithmetic-test/lean/Margins) proves a linear margin from an endpoint estimate and a counting argument for the first exception bound under arithmetic hypotheses. [Variation](../papers/arithmetic-test/lean/Variation) treats the residue averages, cancellation and pointwise bound before truncation to the grid. The construction of signs, control of the ends of the grid and the final bound on exceptional lengths rely on the written proofs.
