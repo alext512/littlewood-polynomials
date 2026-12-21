@@ -1,0 +1,199 @@
+CriticalBlock finite verification
+Checked project verification files 23 67b750bf945574d7d87823c47577f9b8eb9131c26475492f345f69a7e8ee331c
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Block14/Model
+Building Block14/Rows
+Building Block14/Starts
+Building Block14/Screen
+Building Block14/Flags
+Building Block14/Hits
+Building Block14/Forms
+Building Block14/Target
+Building Block14/Rule
+Building Block14/Masks
+Building Block14/Cover
+Building Block14/Exhibits
+Building Block14/Second
+Building Block14/Negative
+Building Block14/Positive
+Building Block14/Exclude
+Building Block14/Balance
+Building Block14/Decisive
+Building Block14/Audit
+'Block14.Word' does not depend on any axioms
+'Block14.mate' does not depend on any axioms
+'Block14.Reflects' does not depend on any axioms
+'Block14.Position' depends on axioms: [propext]
+'Block14.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.Modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.Pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.EitherSign' does not depend on any axioms
+'Block14.mate_lt' depends on axioms: [propext]
+'Block14.mate_twice' depends on axioms: [propext, Quot.sound]
+'Block14.mate_congr' depends on axioms: [propext, Quot.sound]
+'Block14.tot' does not depend on any axioms
+'Block14.tot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.bin' does not depend on any axioms
+'Block14.bin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.every' does not depend on any axioms
+'Block14.every_eq' depends on axioms: [propext, Quot.sound]
+'Block14.entries' does not depend on any axioms
+'Block14.positions' does not depend on any axioms
+'Block14.moments' does not depend on any axioms
+'Block14.reversed' does not depend on any axioms
+'Block14.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.checked_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.checked_reflects' depends on axioms: [propext, Quot.sound]
+'Block14.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.digit' does not depend on any axioms
+'Block14.code' depends on axioms: [propext]
+'Block14.Starts' does not depend on any axioms
+'Block14.starts_of_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.shrink' depends on axioms: [propext, Quot.sound]
+'Block14.code_lt' depends on axioms: [propext, Quot.sound]
+'Block14.same_start' depends on axioms: [propext, Quot.sound]
+'Block14.fix31' does not depend on any axioms
+'Block14.fix31_eq' does not depend on any axioms
+'Block14.layer' depends on axioms: [propext]
+'Block14.screen' depends on axioms: [propext]
+'Block14.shifted' depends on axioms: [propext, Quot.sound]
+'Block14.layer_hit' depends on axioms: [propext, Quot.sound]
+'Block14.marks' depends on axioms: [propext]
+'Block14.allowedOdd' depends on axioms: [propext]
+'Block14.allowedEven' depends on axioms: [propext]
+'Block14.flags' depends on axioms: [propext]
+'Block14.flag_hit' depends on axioms: [propext, Quot.sound]
+'Block14.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.update' depends on axioms: [propext, Quot.sound]
+'Block14.screen_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.dual' does not depend on any axioms
+'Block14.pair' does not depend on any axioms
+'Block14.Aligned' does not depend on any axioms
+'Block14.dual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.pair_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.rows_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.linear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.target' does not depend on any axioms
+'Block14.target_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.Rule' does not depend on any axioms
+'Block14.input' does not depend on any axioms
+'Block14.valid' does not depend on any axioms
+'Block14.rowMask' depends on axioms: [propext]
+'Block14.Frame' does not depend on any axioms
+'Block14.predicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.sieve' depends on axioms: [propext]
+'Block14.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.seen' does not depend on any axioms
+'Block14.cover' does not depend on any axioms
+'Block14.unique_residue' depends on axioms: [propext, Quot.sound]
+'Block14.on_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.code_determines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.seed' does not depend on any axioms
+'Block14.plus' does not depend on any axioms
+'Block14.minus' does not depend on any axioms
+'Block14.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.four_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.four_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.low' does not depend on any axioms
+'Block14.high' does not depend on any axioms
+'Block14.low_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.high_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.second' does not depend on any axioms
+'Block14.second_valid' does not depend on any axioms
+'Block14.second_mask' depends on axioms: [propext]
+'Block14.negative' does not depend on any axioms
+'Block14.negative_valid' does not depend on any axioms
+'Block14.negative_mask' depends on axioms: [propext]
+'Block14.positive' does not depend on any axioms
+'Block14.positive_valid' does not depend on any axioms
+'Block14.positive_mask' depends on axioms: [propext]
+'Block14.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.no_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.Same' does not depend on any axioms
+'Block14.same_tot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.either_bit' depends on axioms: [propext, Quot.sound]
+'Block14.plus_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.no_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.no_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.decisive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.width' does not depend on any axioms
+'Block14.Feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.First' does not depend on any axioms
+'Block14.first_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.first_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Block14.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 19 named axiom checks 107
+Project proof includes 152 theorem declarations in 19 modules.
+Ignored 1083 nonlogical compiler entries. All logical roots 236.
+Checked Block14.one with 3379 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.Modular, Block14.moment, Block14.Position]
+  Excluded [Block14.sieve, Block14.Pass, Block14.Reflects]
+Checked Block14.three with 2149 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.seed, Block14.checked_pass, Block14.checked, Block14.tot_eq, Block14.bin_eq]
+  Excluded [Block14.sieve, Block14.Reflects]
+Checked Block14.four_plus with 2154 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.plus, Block14.checked_pass, Block14.checked_reflects]
+  Excluded [Block14.sieve]
+Checked Block14.four_minus with 2154 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.minus, Block14.checked_pass, Block14.checked_reflects]
+  Excluded [Block14.sieve]
+Checked Block14.linear_test with 3480 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.dual_zero, Block14.pair_inner, Block14.rows_equal, Block14.moment]
+  Excluded [Block14.sieve, Block14.Starts]
+Checked Block14.predicts with 4091 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.linear_test, Block14.target_value, Block14.valid]
+  Excluded [Block14.sieve, Block14.Starts]
+Checked Block14.screen_hit with 2678 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.update, Block14.layer_hit, Block14.shifted]
+  Excluded [Block14.valid, Block14.Pass]
+Checked Block14.hit with 4582 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.screen_hit, Block14.predicts, Block14.flag_hit, Block14.starts_of_modular]
+  Excluded [Block14.Pass]
+Checked Block14.survives with 4629 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.hit, Block14.code_lt]
+  Excluded [Block14.Pass]
+Checked Block14.two with 4636 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.excluded, Block14.survives, Block14.second_valid, Block14.second_mask]
+  Excluded [Block14.Pass, Block14.Same, Block14.high, Block14.low]
+Checked Block14.no_minus with 4636 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.excluded, Block14.survives, Block14.negative_valid, Block14.negative_mask]
+  Excluded [Block14.Pass, Block14.Same, Block14.high, Block14.low]
+Checked Block14.code_determines with 4231 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.on_seen, Block14.unique_residue, Block14.same_start, Block14.predicts, Block14.mate_twice]
+  Excluded [Block14.sieve, Block14.Pass]
+Checked Block14.plus_only with 4713 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.positive_valid, Block14.positive_mask, Block14.survives, Block14.code_determines, Block14.low_case, Block14.high_case, Block14.either_bit]
+  Excluded [Block14.Pass, Block14.no_minus]
+Checked Block14.imbalance with 4715 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.plus_only, Block14.same_tot]
+  Excluded [Block14.Pass, Block14.no_minus]
+Checked Block14.no_plus with 4718 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.imbalance, Block14.Pass]
+  Excluded [Block14.no_minus]
+Checked Block14.no_reflection with 4727 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.no_plus, Block14.no_minus]
+  Excluded [Block14.seed]
+Checked Block14.decisive with 4757 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.one, Block14.two, Block14.no_reflection, Block14.three, Block14.four_plus, Block14.four_minus]
+  Excluded [Block14.width, Block14.First]
+Checked Block14.first_ordinary with 4662 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.three, Block14.one, Block14.two]
+  Excluded [Block14.no_plus, Block14.no_minus, Block14.four_plus, Block14.four_minus]
+Checked Block14.first_reflected with 4768 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.first_ordinary, Block14.no_reflection, Block14.four_plus, Block14.four_minus]
+  Excluded [Block14.decisive]
+Checked Block14.minima with 4769 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Block14.first_ordinary, Block14.first_reflected, Block14.width, Block14.Feasible, Block14.EitherSign, Block14.one, Block14.two, Block14.no_reflection, Block14.three, Block14.four_plus, Block14.four_minus]
+  Excluded [Block14.leading]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 4817 declarations including transitive dependencies.
+Kernel accepted 4814 entries in 209 batches. Verified 4817 types.
+Rehashed all verification inputs. Verification passed.

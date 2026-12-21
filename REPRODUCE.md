@@ -14,12 +14,13 @@ python -I -B -X utf8 verify.py
 
 This needs only the Python standard library. The reference runs used CPython 3.11.9. The command checks all of the following.
 
-1. Recompute the hashes in [SHA256SUMS](SHA256SUMS) and the separate manifests in each proof directory. The root manifest indexes every distributed file except itself. The check ignores extra files. Use a trusted release as the source of the manifest.
-2. Match each transcript to its proof input inventory. Compare the recorded modules with the input lists and the axiom checks with each `Audit.lean`. Match both the required and excluded declarations in each `Replay.lean` to the recorded dependency checks. Inspect the reported axioms and type counts. Require the companion's principal declarations and compare its 20 obstruction modules byte for byte with the original project. For a fresh Lean build, follow the [separate instructions](lean/README.md).
-3. Reproduce the [order-three example](GUIDE.md) through length 256, verify the two [order-eight certificates](lean/README.md#why-a-single-residue-can-cost-more-with-reflection) by cyclic differences, and regenerate the five TeX files in memory from the Markdown and any included SVGs.
-4. Run each paper's example scripts in a fresh interpreter, comparing the combined output with [examples.txt](examples.txt). Run the independent Python tests in the Lean projects against their own saved outputs.
+1. Recompute the hashes in [SHA256SUMS](SHA256SUMS) and the separate manifests for the five projects under `lean/`. Match the proof inputs for Paper V against the root manifest. The root manifest indexes every distributed file except itself. The check ignores extra files. Use a trusted release as the source of the manifest.
+2. For the five projects under `lean/`, match each transcript to its proof input inventory. Compare the recorded modules with the input lists and the axiom checks with each `Audit.lean`. Match both the required and excluded declarations in each `Replay.lean` to the recorded dependency checks. Inspect the reported axioms and type counts. Require the companion's principal declarations and compare its 20 obstruction modules byte for byte with the original project. For a fresh Lean build, follow the [separate instructions](lean/README.md).
+3. Reproduce the [order-three example](GUIDE.md) through length 256, verify the two [order-eight certificates](lean/README.md#why-a-single-residue-can-cost-more-with-reflection) by cyclic differences, and regenerate the five TeX files for I–IV and the companion in memory from the Markdown and any included SVGs.
+4. Run the example scripts for I–IV and the companion in a fresh interpreter, comparing the combined output with [examples.txt](examples.txt). Run the independent Python tests in the five projects under `lean/` against their own saved outputs.
+5. For [Paper V](papers/shortest-reflection/README.md), compare the standalone manifest, generated TeX and two Lean records, then run both parameter checks and the full 31-entry block calculation. The block calculation checks all the columns used for the table in the paper.
 
-A nonzero exit indicates a failed check. To check hashes and saved logs only, add `--files-only`. The scripts never request a network connection. To read just the numerical output, run `python -I -B -X utf8 check.py`.
+A nonzero exit indicates a failed check. Add `--files-only` to check the file inventories and the saved logs for the five projects under `lean/`. Run the full command to check the records stored inside paper directories. The scripts never request a network connection. To read the example output for I–IV and the companion, run `python -I -B -X utf8 check.py`.
 
 | Source | What can be checked directly |
 |---|---|
@@ -30,6 +31,16 @@ A nonzero exit indicates a failed check. To check hashes and saved logs only, ad
 | [IV](papers/threshold/check.py) | 252 cyclic checks, the coefficient table modulo nine and the special cost of the alternating cases. |
 | [III companion](papers/companion/check.py) | The 87-digit integer, residue counts, exponent sums, degrees, numerical margins and the two polynomial norms by logarithmic differentiation and direct multiplication. |
 | [III companion, certificates](papers/companion/certificates.py) | Four exact cyclic lifts, parity adjustments, the action of reversal and sign change, the four zero Taylor coefficients in §17, scale constants and a modular evaluation for the first member of the larger family. |
+
+## Reproducing Paper V
+
+From `papers/shortest-reflection` run
+
+```sh
+python -I -B -X utf8 verify.py
+```
+
+This compares the generated TeX, the two saved Lean records and the full numerical output with the distributed files. The optional `--short` argument to this paper’s verifier limits the block calculation to the first four columns. See the [paper guide](papers/shortest-reflection/README.md) for the PDF build and [Lean instructions](papers/shortest-reflection/lean/README.md) for a fresh proof build. To reproduce the PDF with the original Tectonic bundle, use `SOURCE_DATE_EPOCH=1797811200`. The numerical scripts are part of the evidence for the written argument. They do not construct the full sequence of signs.
 
 ## Reproducing the companion separately
 
@@ -42,7 +53,7 @@ The first command ends with the norms $8448006867730136622612$ and $481777758017
 
 The second command uses 29 integer entries per cyclic lift and reduces the long geometric sums using their periods. For the family it uses exponent bounds and evaluates the length modulo a multiple of the spacing. Neither program enumerates words of the printed length. The sign-existence argument for the 87-digit length is in §§3–12. For a fresh Lean proof at the separate family of lengths, see the [build instructions](lean/SymmetryFailure/REBUILD.md).
 
-## Rebuilding the PDFs
+## Rebuilding the PDFs for I–IV and the companion
 
 Each TeX file is self-contained. No bibliography processor, external artwork or shell escape is needed. The input files are
 
@@ -57,7 +68,7 @@ We used Tectonic `0.17.0+20260731` with the cached TeX resources, LaTeX2e 2021-1
 ```powershell
 $env:SOURCE_DATE_EPOCH = '1797638400'
 New-Item -ItemType Directory -Force -Path build | Out-Null
-foreach ($item in (Get-ChildItem -LiteralPath papers -Recurse -Filter *.tex)) {
+foreach ($item in (Get-ChildItem -Path papers/order,papers/minimum,papers/reflection,papers/threshold,papers/companion -Filter *.tex)) {
     tectonic --untrusted --only-cached --keep-logs -o build $item.FullName
     if ($LASTEXITCODE -ne 0) { throw "Typesetting failed for $item" }
 }
@@ -72,7 +83,7 @@ SOURCE_DATE_EPOCH=1797638400 tectonic --untrusted --only-cached --keep-logs -o b
 
 All five files reproduced byte for byte in a second local build with the same resources. TeX distribution, fonts, platform or compiler changes can alter the resulting bytes. The bundled editions have respectively 11, 14, 12, 13 and 12 pages. A local XeLaTeX installation can also typeset the sources with two runs for the bookmarks.
 
-## Editing the sources
+## Editing the sources of I–IV and the companion
 
 The Markdown papers contain the mathematical text and the adjacent SVG files supply the diagrams. [typeset.py](typeset.py) understands only the markup used here. It draws the graph in TeX and typesets the other figure contents as tables or diagrams. It has a read-only comparison mode by default.
 

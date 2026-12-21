@@ -2,9 +2,13 @@
 
 [Back to the papers](../README.md) · [Reproduction guide](../REPRODUCE.md)
 
-The companions prove particular statements used in the papers. Each directory has its own source inventory, pinned toolchain, build instructions, saved transcripts and independent examples. The new project for the [companion to Paper III](#iii-companion-a-formal-disproof) proves a family of counterexamples end to end and the lower bound on the number of lengths. It also checks parts of a smaller numerical example.
+The companions prove particular statements used in the papers. Each of the five projects in this directory has its own source inventory, pinned toolchain, build instructions, saved transcripts and independent examples. Later papers keep their Lean proofs in their own paper directories. The project for the [companion to Paper III](#iii-companion-a-formal-disproof) proves a family of counterexamples end to end and the lower bound on the number of lengths. It also checks parts of a smaller numerical example.
 
-## Reading the evidence
+## V. Reflection at the shortest length for Littlewood polynomials
+
+The [first edition](../papers/shortest-reflection/README.md) includes two bounded projects. [Doubling](../papers/shortest-reflection/lean/Doubling) proves the doubling rule and derives minimum conclusions from explicit arithmetic and existence hypotheses. [CriticalBlock](../papers/shortest-reflection/lean/CriticalBlock) proves the critical block comparison at row 14 for the stated caps and parities. The divisibility of competing lengths, sign realization and the global conclusions still use the written proofs. Neither project establishes an unconditional shortest-length counterexample on its own.
+
+## Reading the evidence for I–IV and the companion
 
 Read each project's theorem statements together with the stated hypotheses. A named axiom check prints the axioms of a declaration. A dependency check traces selected intermediate statements. Kernel replay checks the logical declarations in the proof and its dependency closure, including imported results. Different projects can share dependencies, so replay counts should not be added as distinct theorems.
 

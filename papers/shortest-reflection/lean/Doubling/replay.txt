@@ -1,0 +1,340 @@
+Doubling finite verification
+Checked project verification files 33 ef135b44934bd8f79e7aea8ef6062a98114687a348642ea974c28cf6f9ae5d52
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Reflection/Words
+Building Reflection/Sites
+Building Reflection/Layout
+Building Reflection/Triple
+Building Reflection/Obstruction
+Building Reflection/PowerSum
+Building Reflection/Double
+Building Reflection/Lengths
+Building Reflection/Bounds
+Building Reflection/Arithmetic
+Building Reflection/Compel
+Building Reflection/Window
+Building Reflection/Targets
+Building Reflection/Pairs
+Building Reflection/Round
+Building Reflection/Residues
+Building Reflection/Middle
+Building Reflection/Simultaneous
+Building Reflection/Pivots
+Building Reflection/Jets
+Building Reflection/Action
+Building Reflection/LowReverse
+Building Reflection/Projection
+Building Reflection/Freedom
+Building Reflection/Quadratic
+Building Reflection/Generator
+Building Reflection/PowerBasis
+Building Reflection/Application
+Building Reflection/Audit
+'Reflection.Signs' does not depend on any axioms
+'Reflection.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.turn' does not depend on any axioms
+'Reflection.Signed' does not depend on any axioms
+'Reflection.Prescribed' depends on axioms: [propext]
+'Reflection.Palindrome' does not depend on any axioms
+'Reflection.Vanishes.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Exact.not_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.turn_lt' depends on axioms: [propext, Quot.sound]
+'Reflection.turn_sum' depends on axioms: [propext, Quot.sound]
+'Reflection.turn_turn' depends on axioms: [propext, Quot.sound]
+'Reflection.odd_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.turn_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.prescribed_even' depends on axioms: [propext, Quot.sound]
+'Reflection.prescribed_odd' depends on axioms: [propext]
+'Reflection.sign_square' depends on axioms: [propext]
+'Reflection.sign_cases' depends on axioms: [propext, Quot.sound]
+'Reflection.sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.mem_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.first_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.count_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Signs.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Signs.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.in_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Signed.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Layout' depends on axioms: [propext]
+'Reflection.from_six' depends on axioms: [propext, Quot.sound]
+'Reflection.Layout.pos' depends on axioms: [propext, Quot.sound]
+'Reflection.Layout.length_pos' depends on axioms: [propext, Quot.sound]
+'Reflection.Layout.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Layout.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Layout.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Layout.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Shape' does not depend on any axioms
+'Reflection.odd_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.shape_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.size_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Shape.opposite' depends on axioms: [propext, Quot.sound]
+'Reflection.Shape.difference' depends on axioms: [propext, Quot.sound]
+'Reflection.RowLaws' does not depend on any axioms
+'Reflection.Differences' does not depend on any axioms
+'Reflection.Triples' does not depend on any axioms
+'Reflection.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.center_swaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Triples.reject' depends on axioms: [propext, Quot.sound]
+'Reflection.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Vanishes.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.cast_turn' depends on axioms: [propext, Quot.sound]
+'Reflection.Signed.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Exact.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.double' depends on axioms: [propext]
+'Reflection.double_signs' depends on axioms: [propext, Quot.sound]
+'Reflection.double_reflect' depends on axioms: [propext, Quot.sound]
+'Reflection.double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Vanishes.double_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Vanishes.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Exact.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Least' does not depend on any axioms
+'Reflection.Requested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Possible.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Possible.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.least_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Supplied.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Supplied.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Compulsory.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Compulsory.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.LowLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.HighLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.even_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.at_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.maximum_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.phi3' depends on axioms: [propext]
+'Reflection.phi3_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.lower_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.eq12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.eq32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.orders' depends on axioms: [propext]
+'Reflection.Tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Tests.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.even_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Four.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.failing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.formula' depends on axioms: [propext]
+'Reflection.odd_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.dyadic_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.dyadic_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.eq4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.from_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.at_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Coord' does not depend on any axioms
+'Reflection.Family' does not depend on any axioms
+'Reflection.coords' does not depend on any axioms
+'Reflection.mate' does not depend on any axioms
+'Reflection.times' does not depend on any axioms
+'Reflection.eq34' depends on axioms: [propext, Quot.sound]
+'Reflection.mate_twice' depends on axioms: [propext]
+'Reflection.mate_add' depends on axioms: [propext, Quot.sound]
+'Reflection.mate_zero' depends on axioms: [propext]
+'Reflection.times_zero' depends on axioms: [propext]
+'Reflection.mate_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.times_inj' depends on axioms: [propext]
+'Reflection.mate_times' depends on axioms: [propext, Quot.sound]
+'Reflection.Close' depends on axioms: [propext]
+'Reflection.Close.mate_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Close.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Regular' does not depend on any axioms
+'Reflection.Direction' does not depend on any axioms
+'Reflection.Invariant' does not depend on any axioms
+'Reflection.update' does not depend on any axioms
+'Reflection.Invariant.change' depends on axioms: [propext, Quot.sound]
+'Reflection.Invariant.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.update_add' depends on axioms: [propext, Quot.sound]
+'Reflection.representative' does not depend on any axioms
+'Reflection.rep_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.repair' does not depend on any axioms
+'Reflection.nine' depends on axioms: [propext]
+'Reflection.from_residue' depends on axioms: [propext, Quot.sound]
+'Reflection.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.small_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.repair_needed' depends on axioms: [propext]
+'Reflection.Three' does not depend on any axioms
+'Reflection.Shifted' does not depend on any axioms
+'Reflection.first' does not depend on any axioms
+'Reflection.shift_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.middle_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.shared_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Pinned' does not depend on any axioms
+'Reflection.Pinned.bound' depends on axioms: [propext]
+'Reflection.middle_exact' depends on axioms: [propext, Quot.sound]
+'Reflection.Supported' depends on axioms: [propext]
+'Reflection.localStep' does not depend on any axioms
+'Reflection.off_center' depends on axioms: [propext, Quot.sound]
+'Reflection.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Corrected' depends on axioms: [propext]
+'Reflection.Local' depends on axioms: [propext]
+'Reflection.choose_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.change' does not depend on any axioms
+'Reflection.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.basis' does not depend on any axioms
+'Reflection.Represents' does not depend on any axioms
+'Reflection.reverseCycle' does not depend on any axioms
+'Reflection.cycle_mate' depends on axioms: [propext, Quot.sound]
+'Reflection.basis_add' depends on axioms: [propext, Quot.sound]
+'Reflection.Represents.mate_of' depends on axioms: [propext, Quot.sound]
+'Reflection.Represents.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.times_add' depends on axioms: [propext]
+'Reflection.Acts' does not depend on any axioms
+'Reflection.Represents.after' depends on axioms: [propext, Quot.sound]
+'Reflection.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.star' does not depend on any axioms
+'Reflection.jet_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.jet_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.turn_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.movedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.raw_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.moved_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.adjust' does not depend on any axioms
+'Reflection.flip_basis' depends on axioms: [propext, Quot.sound]
+'Reflection.primitive_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.primitive_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.actual_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.actual_symmetry' depends on axioms: [propext, Quot.sound]
+'Reflection.movedSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.raw_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Lower.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.one_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.three_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.AdditiveLaw' does not depend on any axioms
+'Reflection.Freedom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Lower.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Available.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.zero_times' depends on axioms: [propext]
+'Reflection.one_times' depends on axioms: [propext]
+'Reflection.two_times' depends on axioms: [propext]
+'Reflection.Freedom.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.coordinate_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.eq35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.ones_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.residue_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.generator_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.coeffZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.reduce_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.common_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.EvenPairs' does not depend on any axioms
+'Reflection.Residue.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Residue.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.Adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 29 named axiom checks 216
+Project proof includes 320 theorem declarations in 29 modules.
+Ignored 96 nonlogical compiler entries. All logical roots 416.
+Checked Reflection.triples with 4796 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.Layout.counts, Reflection.count_periods, Reflection.Signs.bound, Reflection.Signs.residue, Reflection.odd_options, Reflection.shape_of_bounds]
+  Excluded [Reflection.Signed]
+Checked Reflection.center_swaps with 2411 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.Layout.center, Reflection.Signed.weights, Reflection.in_mate]
+  Excluded [Reflection.RowLaws]
+Checked Reflection.obstruction with 4880 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.triples, Reflection.center_swaps, Reflection.Triples.reject, Reflection.Shape.difference, Reflection.Shape.opposite]
+  Excluded [Reflection.Compulsory, Reflection.HighLaw, Reflection.Supplied]
+Checked Reflection.Exact.sign with 3829 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.Vanishes.move, Reflection.expand, Reflection.Signed.moved]
+  Excluded [Reflection.Supplied]
+Checked Reflection.doubling with 3705 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.double_signs, Reflection.double_reflect, Reflection.Vanishes.double_lower, Reflection.Vanishes.leading, Reflection.double_sum, Reflection.Vanishes.move]
+  Excluded [Reflection.RowLaws, Reflection.Compulsory]
+Checked Reflection.Compulsory.short with 1771 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.Vanishes.lower]
+  Excluded [Reflection.RowLaws]
+Checked Reflection.at_request with 5430 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.even_excluded, Reflection.obstruction, Reflection.least_pair, Reflection.Supplied.odd, Reflection.Compulsory.short, Reflection.Possible.double, Reflection.doubling]
+  Excluded [Reflection.HighLaw, Reflection.Maximum]
+Checked Reflection.maximum_order with 4893 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.obstruction, Reflection.HighLaw, Reflection.Supplied]
+  Excluded [Reflection.Compulsory, Reflection.doubling]
+Checked Reflection.eq4 with 5458 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.interval, Reflection.from_six, Reflection.at_request, Reflection.maximum_order, Reflection.even_count]
+  Excluded [Reflection.Tests]
+Checked Reflection.failing_count with 2321 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.Four.failure, Reflection.even_count]
+  Excluded [Reflection.Supplied]
+Checked Reflection.Tests.compulsory with 4907 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.Tests, Reflection.combine, Reflection.dyadic]
+  Excluded [Reflection.Signed]
+Checked Reflection.at_product with 6606 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.formula, Reflection.J, Reflection.dyadic_part, Reflection.odd_J, Reflection.Tests.compulsory, Reflection.eq4, Reflection.failing_count]
+  Excluded [Reflection.Freedom]
+Checked Reflection.small_pair with 2300 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.standard, Reflection.nine, Reflection.from_residue, Reflection.rep_facts, Reflection.Close.neg]
+  Excluded [Reflection.Invariant]
+Checked Reflection.shared_step with 2447 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.middle_residue, Reflection.shift_preserves, Reflection.Invariant.change]
+  Excluded [Reflection.Available]
+Checked Reflection.simultaneous with 2526 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.choose_local, Reflection.small_pair, Reflection.middle_exact, Reflection.off_center, Reflection.Invariant.middle, Reflection.Close.mate_of, Reflection.Pinned.bound]
+  Excluded [Reflection.Freedom]
+Checked Reflection.correction with 2649 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.shared_step, Reflection.simultaneous, Reflection.update_add]
+  Excluded [Reflection.Freedom]
+Checked Reflection.cycle_mate with 1960 dependencies including [propext, Quot.sound].
+  Required [Reflection.eq34]
+  Excluded [Reflection.Lower]
+Checked Reflection.primitive_action with 2645 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.flip_basis, Reflection.cycle_mate, Reflection.raw_expansion, Reflection.turn_weight, Reflection.moved_basis]
+  Excluded [Reflection.Signed]
+Checked Reflection.primitive_fixed with 2939 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.primitive_action, Reflection.Represents.invariant, Reflection.jet_congr]
+  Excluded [Reflection.Freedom]
+Checked Reflection.projection with 5187 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.project, Reflection.avg, Reflection.three_entries, Reflection.one_entry]
+  Excluded [Reflection.Signed]
+Checked Reflection.Freedom.realize with 2210 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.Available.add, Reflection.Lower.add, Reflection.jet_add, Reflection.times_add]
+  Excluded [Reflection.Signed]
+Checked Reflection.coordinate_peak with 5392 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.correction, Reflection.projection, Reflection.Represents.after]
+  Excluded [Reflection.Freedom]
+Checked Reflection.quadratic with 5936 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.coordinate_peak, Reflection.primitive_fixed, Reflection.Freedom.realize, Reflection.actual_change, Reflection.actual_symmetry, Reflection.Lower.reversed, Reflection.raw_lower]
+  Excluded [Reflection.Residue]
+Checked Reflection.common_direction with 8039 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.generator_coeff, Reflection.residue_polynomial, Reflection.reduce_coeff]
+  Excluded [Reflection.Freedom]
+Checked Reflection.Residue.regular with 7898 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.Residue.opposite, Reflection.generator_coeff, Reflection.residue_polynomial]
+  Excluded [Reflection.Freedom]
+Checked Reflection.eq35 with 5937 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.quadratic, Reflection.projection, Reflection.correction]
+  Excluded [Reflection.Residue]
+Checked Reflection.at_scale with 10199 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Reflection.at_power, Reflection.eq35, Reflection.common_direction, Reflection.Residue.regular]
+  Excluded [Reflection.Compulsory, Reflection.HighLaw, Reflection.Supplied]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 10852 declarations including transitive dependencies.
+Replayed 7027 entries in 250 batches.
+Kernel accepted 10849 entries in 455 batches. Verified 10852 types.
+Rehashed all verification inputs. Verification passed.

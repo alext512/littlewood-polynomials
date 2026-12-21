@@ -1,5 +1,11 @@
 # Release notes
 
+## v1.2.0 · Paper V
+
+[Reflection at the shortest length for Littlewood polynomials](papers/shortest-reflection/shortest-reflection.pdf) appears here in its first edition. It proves sharp doubling for prescribed reflection and gives a separate range where even allowing either reflection increases the least length by a factor of $4/3$. The calculation of 31-entry blocks is part of the proof.
+
+The [paper directory](papers/shortest-reflection/README.md) contains the source, reproduction instructions and partial Lean proofs. Earlier paper directories and Lean projects are unchanged from [v1.1.0](https://github.com/alext512/littlewood-polynomials/tree/v1.1.0).
+
 ## v1.1.0 · Companion to Paper III
 
 This version adds [Effective counterexamples to symmetry for Littlewood polynomials](papers/companion/counterexample.pdf), its [Markdown](papers/companion/counterexample.md) and [TeX](papers/companion/counterexample.tex), two finite checks and the separate [Lean proof](lean/SymmetryFailure/README.md).

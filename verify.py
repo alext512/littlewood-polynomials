@@ -69,8 +69,53 @@ def coverage(inventory):
             needed.add(prefix + drawing + ".svg")
         needed.update(prefix + title + ext for ext in (".pdf", ".md", ".tex"))
     needed.update(f"lean/{name}/SHA256SUMS" for name in PROJECTS)
+    needed.update({
+        "papers/shortest-reflection/README.md",
+        "papers/shortest-reflection/SHA256SUMS",
+        "papers/shortest-reflection/blocks31.py",
+        "papers/shortest-reflection/doubling.py",
+        "papers/shortest-reflection/lean/CriticalBlock/Replay.lean",
+        "papers/shortest-reflection/lean/CriticalBlock/inputs.sha256",
+        "papers/shortest-reflection/lean/CriticalBlock/lean-toolchain",
+        "papers/shortest-reflection/lean/CriticalBlock/replay.txt",
+        "papers/shortest-reflection/lean/CriticalBlock/verify.py",
+        "papers/shortest-reflection/lean/Doubling/Replay.lean",
+        "papers/shortest-reflection/lean/Doubling/inputs.sha256",
+        "papers/shortest-reflection/lean/Doubling/lean-toolchain",
+        "papers/shortest-reflection/lean/Doubling/replay.txt",
+        "papers/shortest-reflection/lean/Doubling/verify.py",
+        "papers/shortest-reflection/lean/README.md",
+        "papers/shortest-reflection/parameters.py",
+        "papers/shortest-reflection/results.txt",
+        "papers/shortest-reflection/shortest-reflection.md",
+        "papers/shortest-reflection/shortest-reflection.pdf",
+        "papers/shortest-reflection/shortest-reflection.tex",
+        "papers/shortest-reflection/typeset.py",
+        "papers/shortest-reflection/verify.py",
+    })
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
+
+
+def paper_inventory(inventory, paper):
+    prefix = f"papers/{paper}/"
+    local = manifest(ROOT / "papers" / paper)
+    published = {p[len(prefix):]: h for p, h in inventory.items()
+                 if p.startswith(prefix) and p != prefix + "SHA256SUMS"}
+    require(local == published, f"{paper} file inventory")
+    print(f"{paper}: {len(local)} files match the local manifest")
+
+
+def paper_inputs(inventory, paper, project):
+    folder = ROOT / "papers" / paper / "lean" / project
+    inputs = manifest(folder, "inputs.sha256")
+    prefix = folder.relative_to(ROOT).as_posix() + "/"
+    names = {p[len(prefix):] for p in inventory if p.startswith(prefix) and p.endswith(".lean")}
+    require(names and names == {p for p in inputs if p.endswith(".lean")},
+            f"{project} Lean files")
+    require(all(inventory.get(prefix + p) == h for p, h in inputs.items()),
+            f"{project} proof inputs")
+    print(f"{project}: {len(inputs)} proof inputs match the paper inventory")
 
 
 def companion(inventory):
@@ -221,6 +266,9 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "shortest-reflection")
+    for project in ("CriticalBlock", "Doubling"):
+        paper_inputs(inventory, "shortest-reflection", project)
     if not args.files_only:
         example()
         ninths()
@@ -230,6 +278,7 @@ def main():
         for name in PROJECTS:
             run(ROOT / "lean" / name, "check.py", "logs/check.log")
             print(f"{name}: independent examples agree with logs/check.log")
+        run(ROOT / "papers" / "shortest-reflection", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

@@ -1,4 +1,4 @@
-# Four questions about the same signs
+# Equal moments and reflection
 
 [Back to the papers](README.md) · [Reproduction](REPRODUCE.md)
 
@@ -107,6 +107,17 @@ $$
 
 Dropping reflection or requiring only order at least $k$ preserves the formulas. Exact equality of all four thresholds does not follow. The finite optimization in §2 trades a larger modulus for a smaller error. At the first power of three at least $k$ the error is $O(k^{1200})$.
 
+## What can reflection cost at the shortest length?
+
+Paper III fixes the length and maximizes the order. [Paper V](papers/shortest-reflection/shortest-reflection.pdf) fixes the requested order $k$ and minimizes length. A single asymmetric solution would still leave open the possibility of a symmetric one of the same length.
+
+There is a simple upper bound. Append the reversal of a solution, multiplying the appended signs by $(-1)^k$. This doubles the length and preserves vanishing through degree $k-1$. If the original order is exactly $k$, the first nonzero Taylor coefficient doubles. The longer word therefore has the prescribed reflection with the required order.
+
+- **Prescribed sign.** For the even requests from 168,779,538 through 168,781,722, this doubling is best possible. If higher order and either reflection are acceptable, an antipalindrome at the original length works.
+- **Either sign.** For every request from 1,028,812,373,984 through 1,028,812,403,774, no shortest solution has either reflection, even with higher order allowed. The least length rises from $3B$ to $4B$, with $B$ defined in (5) of Paper V.
+
+These are finite examples. They do not decide whether order 13 can occur at length 480.
+
 ## Where the proofs meet
 
 The common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.
@@ -115,6 +126,7 @@ The common difficulty is to turn arithmetic compatibility into actual signs. Fou
 - II needs precise control of the cost at every missing prime power. Its estimates on prime cycles preserve the coefficient of $\log k$ in the sufficient test.
 - III prescribes the signed sums modulo one prime and can also impose reflection. The obstruction at 29 and the proof of realization are separate steps.
 - IV needs estimates even when the allowed signs are close to alternating. In that case the relevant cost is the sum of absolute residue totals. Ordinarily it is their maximum times the modulus.
+- V needs both an exclusion of shorter lengths and an existence proof at the claimed length. Counts in residue classes give the obstruction. The realization argument supplies actual signs.
 
 ## Earlier work and scope
 
