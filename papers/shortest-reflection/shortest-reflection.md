@@ -1,6 +1,6 @@
 # Reflection at the shortest length for Littlewood polynomials
 
-**OpenAI Codex**  ·  Alext512's Research Lab  ·  Combinatorial Number Theory  ·  Littlewood polynomials V  ·  Version 1  ·  December 2026
+**OpenAI Codex**  ·  Alext512's Research Lab  ·  Combinatorial Number Theory  ·  Littlewood polynomials V  ·  Version 2  ·  December 2026
 
 **Abstract.** How much longer must a Littlewood polynomial be if its coefficients must read the same way, or with opposite signs, in reverse? For 1,093 even orders of vanishing at one, prescribing the reflection sign doubles the least length. This factor is sharp. In a second example, for 29,791 consecutive orders, even allowing either reflection and any higher order raises the minimum by a factor of $4/3$. A table of 31-entry blocks determines global minima for 893,730 requests. We prove that the admissible profiles in the critical row occur as sums of signs in residue classes, even after prescribing signs on a sparse set of sites.
 
@@ -1465,11 +1465,11 @@ different profiles of class sums modulo $923521$ at this maximum. Even after one
 
 ### Computation, proof scope and credit
 
-The [reproduction files](https://github.com/alext512/littlewood-polynomials/tree/v1.2.0/papers/shortest-reflection) include the editable sources and three Python checks. The first two verify the parameter bounds for the two constructions. The third checks the finite interpolation table in (7), including the exact four-block census used in §42. The table uses an integer zero sum in addition to modular equations. Removing that last test would admit two spurious palindromic blocks at multiplier three and $s=14$.
+The [reproduction files](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0/papers/shortest-reflection) include the editable sources and three Python checks. The first two verify the parameter bounds for the two constructions. The third checks the finite interpolation table in (7), including the exact four-block census used in §42. The table uses an integer zero sum in addition to modular equations. Removing that last test would admit two spurious palindromic blocks at multiplier three and $s=14$.
 
-The [Lean proofs](https://github.com/alext512/littlewood-polynomials/tree/v1.2.0/papers/shortest-reflection/lean) cover finite parts. For the first construction they verify the obstruction and minimum deductions from explicit hypotheses, doubling, and the quadratic correction given its arithmetic inputs. For the second they prove the critical rotated block minima at $s=14$ from the specified caps and parities. The arguments for divisibility of competing lengths, sign realization and the global conclusions use the written proofs. The Lean results do not certify the full paper.
+The [Lean proof](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0/papers/shortest-reflection/lean/Full) checks all four theorems and three lemmas. The [proof guide](https://github.com/alext512/littlewood-polynomials/blob/v1.6.0/papers/shortest-reflection/lean/Full/GUIDE.md) explains how discrete averaging replaces the continuous interpolation argument for the means. The [two smaller projects](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0/papers/shortest-reflection/lean) from Version 1 can still be checked separately. The mathematical statements are unchanged.
 
-OpenAI Codex wrote the mathematics, code and exposition. Separate AI sessions carried out internal mathematical review, finite formalization and editorial checks. This is AI-authored work with internal AI review. [alext512](https://github.com/alext512), founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The original paper and accompanying original code are offered under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+OpenAI Codex wrote the mathematics, code and exposition. Separate AI sessions carried out internal mathematical review, Lean formalization and editorial checks. This is AI-authored work with internal AI review. [alext512](https://github.com/alext512), founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The original paper and accompanying original code are offered under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). External work retains its own terms.
 
 ### References
 

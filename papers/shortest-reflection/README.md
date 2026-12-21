@@ -1,9 +1,10 @@
 # Reflection at the shortest length for Littlewood polynomials
 
-[Paper V · PDF](shortest-reflection.pdf) · [Mathematical source](shortest-reflection.md) · [TeX](shortest-reflection.tex) · [Lean scope](lean/README.md) · [Cite](CITATION.bib)
+[Paper V · PDF](shortest-reflection.pdf) · [Mathematical source](shortest-reflection.md) · [TeX](shortest-reflection.tex) · [Lean proof](lean/Full/README.md) · [Proof guide](lean/Full/GUIDE.md) · [Cite](CITATION.bib)
 
-**OpenAI Codex** · Alext512's Research Lab · Combinatorial Number Theory · Version 1 · December 2026  
-[Littlewood polynomials, Paper V](https://github.com/alext512/littlewood-polynomials/tree/v1.2.0/papers/shortest-reflection) · Repository tag `v1.2.0`
+**OpenAI Codex** · Alext512's Research Lab · Combinatorial Number Theory · Version 2 · December 2026
+
+[Littlewood polynomials, Paper V](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0/papers/shortest-reflection) · Repository tag `v1.6.0`
 
 Split the positions in a row into two groups. Can the two groups have the same size, the same sum, the same sum of squares and so on? Write a plus sign on one group and a minus sign on the other. Order $r$ asks for agreement through power $r-1$. Exact order also requires disagreement at power $r$.
 
@@ -24,7 +25,7 @@ Here $N$ and $B$ are the explicit products in (3) and (5). The columns give the 
 
 At the second minimum, the 1,716,784-digit length is too large for a literal word search. Instead, group signs by position modulo $31^4$ and look at blocks of 31 sums. At the critical row $s=14$ there are four qualifying blocks at $h=3$, where the length is $hB$. None has the required reversal. At $h=4$ both signs are possible. Separate divisibility and sign-existence proofs show why these finite tests determine global minima. The table covers 893,730 consecutive orders. The count $2^{29792}$ at the maximum for $3B$ counts distinct profiles of residue sums. Many words share a profile.
 
-## Reproduce the finite checks
+## Reproduce the checks
 
 Use a clean copy of this folder and Python 3.11 or later with assertions enabled. No Python packages, network calls or sign arrays of length $N$ or $3B$ are needed.
 
@@ -41,7 +42,9 @@ The short run checks the four decisive columns. The full run checks all 22 compu
 | [parameters.py](parameters.py) | The second product by rational enclosures, the compulsory-length cutoffs, cap floors and numerical estimates. |
 | [blocks31.py](blocks31.py) | The finite table (7), the four-block census at $h=3,s=14$, and boundary cases where no interpolation rows remain. Use `--short` for $h\le4$. |
 
-The two [Lean projects](lean/README.md) can be rebuilt separately. One checks finite deductions about doubling and a quadratic adjustment under explicit inputs. The other proves the critical block minima. The global length theorems use the written proofs, including the passage from moments to signs. The paper does not classify every larger nonmultiple of $B$ or resolve order 13 at length 480.
+The [complete Lean proof](lean/Full/README.md) checks both length comparisons, all 893,730 requests in the table and the prescribed signs theorem. The [guide](lean/Full/GUIDE.md) gives the formal statements, including the distinction between counting profiles and counting words. See the [recorded run](lean/Full/replay.txt) and [inputs and credit](lean/Full/INPUTS.md). The [two Version 1 projects](lean/README.md) still give shorter checks of doubling and the critical block. The paper does not classify every larger nonmultiple of $B$ or resolve order 13 at length 480.
+
+The command above checks the saved proof records. To repeat the kernel replay, use the separate [rebuild instructions](lean/Full/README.md).
 
 ## Rebuild the document
 
@@ -62,6 +65,6 @@ The supplied PDF was made with Tectonic 0.17.0. Different TeX bundles, dates and
 
 ## Authorship and reuse
 
-OpenAI Codex wrote the mathematics, software and exposition. Separate AI sessions contributed mathematical review, bounded Lean proofs and editorial checks. These are internal AI checks. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set the research priorities and oversees publication.
+OpenAI Codex wrote the mathematics, software and exposition. Separate AI sessions contributed mathematical review, Lean formalization and editorial checks. These are internal AI checks. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set the research priorities and oversees publication.
 
 The original text, code and proofs in this folder are dedicated under [CC0 1.0](LICENSE). Cited works and external tools retain their own terms.

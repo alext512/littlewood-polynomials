@@ -16,7 +16,9 @@ The [smaller projects](../papers/arithmetic-test/lean/README.md) from Version 1 
 
 ## V. Reflection at the shortest length for Littlewood polynomials
 
-The [first edition](../papers/shortest-reflection/README.md) includes two bounded projects. [Doubling](../papers/shortest-reflection/lean/Doubling) proves the doubling rule and derives minimum conclusions from explicit arithmetic and existence hypotheses. [CriticalBlock](../papers/shortest-reflection/lean/CriticalBlock) proves the critical block comparison at row 14 for the stated caps and parities. The divisibility of competing lengths, sign realization and the global conclusions still use the written proofs. Neither project establishes an unconditional shortest-length counterexample on its own.
+The [integrated project](../papers/shortest-reflection/lean/Full/README.md) is new in Version 2. It proves the minimum statements, including the existence of exact witnesses and the exclusions for both reflections in the critical range. See the [proof guide](../papers/shortest-reflection/lean/Full/GUIDE.md) and [kernel replay](../papers/shortest-reflection/lean/Full/replay.txt).
+
+The [smaller projects](../papers/shortest-reflection/lean/README.md) from Version 1 include two bounded projects. [Doubling](../papers/shortest-reflection/lean/Doubling) proves the doubling rule and derives minimum conclusions from explicit arithmetic and existence hypotheses. [CriticalBlock](../papers/shortest-reflection/lean/CriticalBlock) proves the critical block comparison at row 14 for the stated caps and parities.
 
 ## Reading the evidence for I–IV and the companion
 

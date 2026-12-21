@@ -154,6 +154,18 @@ def coverage(inventory):
         "papers/arithmetic-test/lean/Full/replay.txt",
         "papers/arithmetic-test/lean/Full/statements.tsv",
     })
+    needed.update({
+        "papers/shortest-reflection/lean/Full/GUIDE.md",
+        "papers/shortest-reflection/lean/Full/INPUTS.md",
+        "papers/shortest-reflection/lean/Full/README.md",
+        "papers/shortest-reflection/lean/Full/Replay.lean",
+        "papers/shortest-reflection/lean/Full/Sw/Minima31.lean",
+        "papers/shortest-reflection/lean/Full/Sw/Peak.lean",
+        "papers/shortest-reflection/lean/Full/inputs.sha256",
+        "papers/shortest-reflection/lean/Full/lean-toolchain",
+        "papers/shortest-reflection/lean/Full/rebuild.py",
+        "papers/shortest-reflection/lean/Full/replay.txt",
+    })
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -333,7 +345,7 @@ def main():
     for project in ("Margins", "Variation", "Full"):
         paper_inputs(inventory, "arithmetic-test", project)
     paper_inventory(inventory, "shortest-reflection")
-    for project in ("CriticalBlock", "Doubling"):
+    for project in ("CriticalBlock", "Doubling", "Full"):
         paper_inputs(inventory, "shortest-reflection", project)
     if not args.files_only:
         example()

@@ -1,0 +1,36 @@
+import Sw.Enclose
+
+/-! Generated interval checks. Each segment is separately reduced by the kernel. -/
+namespace Shortest.Sieve
+set_option maxHeartbeats 32000000
+set_option maxRecDepth 8000
+
+theorem step0 : Covers (segment 0 32768) ⟨1412421505230465938579827676485271446749878232,1412421505230465938579827676485271446749878232+1,46758,4212071835⟩ :=
+  confirm (h:=15) (z:=180) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem step1 : Covers (segment 32768 32768) ⟨1081415562143686302795699445912670337142076727,1081415562143686302795699445912670337142076727+1,46968,5770567735⟩ :=
+  confirm (h:=15) (z:=254) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem step2 : Covers (segment 65536 32768) ⟨1134091707676119799171245609852236304458620593,1134091707676119799171245609852236304458620593+1,47100,887047025⟩ :=
+  confirm (h:=15) (z:=312) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem step3 : Covers (segment 98304 32768) ⟨1073663163137834035305504642466343854210530958,1073663163137834035305504642466343854210530958+1,47097,2652704789⟩ :=
+  confirm (h:=15) (z:=361) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem step4 : Covers (segment 131072 32768) ⟨914988363351107153000505120447590930552994677,914988363351107153000505120447590930552994677+1,47023,223828967⟩ :=
+  confirm (h:=15) (z:=403) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem step5 : Covers (segment 163840 32768) ⟨1075384456389680738121069963638763754655887546,1075384456389680738121069963638763754655887546+1,47073,9182997977⟩ :=
+  confirm (h:=15) (z:=442) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem step6 : Covers (segment 196608 32768) ⟨1222064414780867709037426495169722852973036325,1222064414780867709037426495169722852973036325+1,47195,8159453965⟩ :=
+  confirm (h:=15) (z:=477) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem step7 : Covers (segment 229376 32768) ⟨904778371856910145557444105146392829719561734,904778371856910145557444105146392829719561734+1,46781,5016074119⟩ :=
+  confirm (h:=15) (z:=510) (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem part0 : Covers (segment 0 262144) ⟨1341786254108616936839848250697378681488367782,1341786254108616936839848250697378681488367793,377042,3510233943⟩ := by
+  have t := (adj (adj (adj step0 step1) (adj step2 step3)) (adj (adj step4 step5) (adj step6 step7)))
+  exact Covers.reduce t (by decide +kernel)
+
+end Shortest.Sieve

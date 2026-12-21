@@ -1,6 +1,10 @@
-# Finite Lean proofs for Paper V
+# Lean proofs for reflection at the shortest length
 
-[Paper](../shortest-reflection.pdf) · [Reproduction guide](../README.md) · Version 1
+[Paper V](../shortest-reflection.pdf) · [Reproduction guide](../README.md) · Version 2
+
+The [integrated project](Full/README.md) contains the proofs of Theorems 1, 2, 3 and 7 and Lemmas 4, 5 and 6. Start with the [guide](Full/GUIDE.md) to compare the formal statements with the text or the [rebuild instructions](Full/README.md) to check the proofs. [Inputs and credit](Full/INPUTS.md) identifies earlier proofs, external tools and source revisions.
+
+## Smaller projects retained from Version 1
 
 ## What the two proofs establish
 

@@ -118,6 +118,8 @@ There is a simple upper bound. Append the reversal of a solution, multiplying th
 
 These are finite examples. They do not decide whether order 13 can occur at length 480.
 
+The [formal proof](papers/shortest-reflection/lean/Full/GUIDE.md) distinguishes the two minimum conventions and the two reflection requirements. In particular, allowing higher order need not preserve the sign specified by the original request.
+
 ## What can arithmetic tell us about a single length?
 
 [Paper VI](papers/arithmetic-test/arithmetic-test.pdf) replaces the signs temporarily by real numbers between $-1$ and $1$. Vanishing at one forces arithmetic constraints at roots of unity of prime-power order. The real coefficients must match one of the resulting integer remainder classes. The outer test uses the full interval. The inner test shrinks the interval slightly.

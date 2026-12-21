@@ -60,6 +60,77 @@ def lean_record(name, modules, checks, boundaries, types):
     print(name, "record matches", checks, "named checks and", boundaries, "dependency checks")
 
 
+def full_record():
+    """Compare the archived replay to its sources. Executing Lean is a separate step."""
+    folder = HERE / "lean" / "Full"
+    manifest = folder / "inputs.sha256"
+    files = inventory(manifest)
+    project = {p[:-5].replace("/", "."): folder / p for p in files
+               if p.endswith(".lean") and p != "Replay.lean"}
+    sources = {m: sha(path) for m, path in project.items()}
+    assert len(project) == len(sources) == 667
+    assert {"Sw.Target", "Sw.LargeResult", "Sw.Peak", "Sw.Multiplicity",
+            "Sw.Prescribe", "Sw.FinalAudit"} <= set(sources)
+    log = read(folder / "replay.txt")
+    lines = log.splitlines()
+    assert lines[:3] == ["Verified 2352 external files.", "Input list " + sha(manifest),
+                         "Checked 667 project sources."]
+    assert not re.search(r"(?i)error:|warning:|panic|uncaught exception", log)
+    records = re.findall(r"^([\w.\x27]+) ([0-9a-f]{64})(?: (.*))?$", log, re.M)
+    assert len(records) == len(sources) and records[-1][0] == "Sw.FinalAudit"
+    used = set()
+    edges = {}
+    libraries = {row.split()[0] for row in read(folder / "mathlib.lock").splitlines()}
+    for mod, h, row in records:
+        assert mod not in used and sources[mod] == h, mod
+        imports = row.split()
+        if mod in project:
+            code = re.sub(r"/-.*?-/|--[^\n]*", "", read(project[mod]), flags=re.S)
+            assert imports == re.findall(r"^[ \t]*import[ \t]+([\w.\x27]+)[ \t]*$", code, re.M), mod
+        assert all(m in used or m in libraries for m in imports), mod
+        edges[mod] = set(imports) - libraries
+        used.add(mod)
+    reached = {"Sw.FinalAudit"}
+    for mod, _, _ in reversed(records):
+        if mod in reached:
+            reached.update(edges[mod])
+    assert reached == used == set(sources)
+
+    axioms = {"propext", "Classical.choice", "Quot.sound"}
+    profiles = re.findall(r"^'(.+?)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$",
+                          log, re.M)
+    expected = [n for p in project.values()
+                for n in re.findall(r"^#print axioms ([\w.\x27]+)[ \t]*$", read(p), re.M)]
+    assert len(profiles) == len(expected) == len(set(expected)) == 294
+    assert sorted(n for n, _ in profiles) == sorted(expected)
+    assert all(not a or set(a.split(", ")) <= axioms for _, a in profiles)
+    assert "667 modules and 294 named axiom checks." in lines
+    assert "Local proof includes 6478 theorem declarations in 667 modules." in lines
+
+    replay = read(folder / "Replay.lean")
+    requests = re.findall(r"^\s*boundary env \x60(\S+)\s*\[([^\]]*)\]\s*\[([^\]]*)\]", replay, re.M)
+    checked = re.findall(r"^Checked (\S+) with (\d+) dependencies including \[(.*)\]\.\n"
+                         r"  Required \[(.*)\]\n  Excluded \[(.*)\]$", log, re.M)
+    assert len(requests) == len(checked) == len(set(m for m, _, _ in requests)) == 47
+    assert len(re.findall(r"^Checked ", log, re.M)) == len(checked) + 1
+    assert {"Shortest.Frequency.disproof", "Shortest.Frequency.first_minima",
+            "Shortest.Frequency.full_table", "Shortest.Frequency.all_profiles"} <= (
+        set(expected) & {m for m, _, _ in requests})
+    for (name, yes, no), (actual, size, ax, got, omitted) in zip(requests, checked, strict=True):
+        assert name == actual and 0 < int(size) <= 43297
+        assert not ax or set(ax.split(", ")) <= axioms
+        assert re.findall(r"\x60([\w.\x27]+)", yes) == (got.split(", ") if got else [])
+        assert re.findall(r"\x60([\w.\x27]+)", no) == (omitted.split(", ") if omitted else [])
+    assert sorted(re.findall(r"^Axiom (\S+) agrees with the pinned Init\.$", log, re.M)) == sorted(axioms)
+    assert re.findall(r"^Rechecking (\d+) declarations including transitive dependencies\.$",
+                      log, re.M) == ["43297"]
+    assert re.findall(r"^Kernel accepted (\d+) entries in \d+ batches\. Verified (\d+) types\.$",
+                      log, re.M) == [(str(43297 - 3), "43297")]
+    assert re.fullmatch(r"Rehashed all inputs\. Verification passed in [0-9.]+ seconds\.", lines[-1])
+    print("Full proof record matches", len(sources), "modules,", len(profiles), "named profiles,",
+          len(checked), "dependency checks and 43297 declaration types")
+
+
 def run(task):
     return subprocess.check_output(
         [sys.executable, "-I", "-B", "-X", "utf8", *task.split()], cwd=HERE, encoding="utf-8"
@@ -139,6 +210,7 @@ def main():
     print(run("typeset.py").strip())
     for project in PROJECTS:
         lean_record(*project)
+    full_record()
     expected = read(HERE / "results.txt").strip().split("\n\n")
     assert len(expected) == len(TASKS)
     outputs = {}

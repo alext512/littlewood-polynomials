@@ -1,5 +1,11 @@
 # Release notes
 
+## v1.6.0 · Paper V, Version 2
+
+[Reflection at the shortest length for Littlewood polynomials](papers/shortest-reflection/shortest-reflection.pdf) adds an integrated [Lean proof](papers/shortest-reflection/lean/Full/README.md) to the results of the [first edition](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.2.0). The mathematical statements are unchanged. The proof covers the doubling example, the ratio $4/3$ when either reflection is allowed and the further conclusions on the profiles and counts.
+
+The [recorded replay](papers/shortest-reflection/lean/Full/replay.txt) checked 43,297 declaration types, including dependencies. See the [proof guide](papers/shortest-reflection/lean/Full/GUIDE.md), [external inputs and credit](papers/shortest-reflection/lean/Full/INPUTS.md) and [reproduction instructions](papers/shortest-reflection/README.md). The two smaller proofs from Version 1 remain available.
+
 ## v1.5.0 · Paper VI, Version 2
 
 [An arithmetic test for Littlewood orders](papers/arithmetic-test/arithmetic-test.pdf) adds an integrated [Lean proof](papers/arithmetic-test/lean/Full/README.md) to the results of the [first edition](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.3.0). The mathematical statements are unchanged. The proof covers exact order in each successful class, both reflection rules and the bound on exceptional lengths in each block and through a growing cutoff. It includes the proof of the prime number theorem from [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/426b540a86d5b4a103cec5528e68168ea172da66).

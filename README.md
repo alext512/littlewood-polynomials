@@ -1,6 +1,6 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.5.0](https://github.com/alext512/littlewood-polynomials/tree/v1.5.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.6.0](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
@@ -24,11 +24,11 @@ The theorem gives no explicit starting length. In particular it leaves order 13 
 
 ## Shortest lengths and reflection
 
-**[V. Reflection at the shortest length for Littlewood polynomials](papers/shortest-reflection/shortest-reflection.pdf)** · Version 1 · 29 pp. · [Markdown](papers/shortest-reflection/shortest-reflection.md) · [TeX](papers/shortest-reflection/shortest-reflection.tex) · [Reproduction and proof scope](papers/shortest-reflection/README.md)
+**[V. Reflection at the shortest length for Littlewood polynomials](papers/shortest-reflection/shortest-reflection.pdf)** · Version 2 · 29 pp. · [Markdown](papers/shortest-reflection/shortest-reflection.md) · [TeX](papers/shortest-reflection/shortest-reflection.tex) · [Lean proof](papers/shortest-reflection/lean/Full/README.md) · [Reproduction](papers/shortest-reflection/README.md)
 
 Can at least one shortest solution always be chosen to be symmetric? **No.** For 1,093 even orders, requiring a palindrome doubles the least length. In a separate example, for 29,791 consecutive orders, even allowing either reflection and accepting higher order increases the least length by a factor of $4/3$.
 
-The proof gives exact minima at very large orders. The finite computations and [partial Lean proofs](lean/README.md) support individual steps. The existence of the signs and the global minima rely on the written arguments.
+The proof gives exact minima at very large orders. The [proof guide](papers/shortest-reflection/lean/Full/GUIDE.md) explains the construction of the signs and the exclusion of shorter lengths.
 
 ## Companion to Paper III
 
@@ -92,7 +92,7 @@ For Papers I–IV, one Codex session developed the mathematical arguments, wrote
 
 For the companion, the research session developed the recurrence method, finite sign test, lifting and profile constraints, combined the arguments, wrote the paper and prepared the Python checks. A coordination session contributed the explicit parameters and norm strategy, box means, counting arguments and corresponding Lean modules. The formalization session developed the large-period and scale choices, proved the remaining steps in Lean and prepared the verification tools. A separate review session checked the written reasoning and calculations. The papers received internal AI review. No human peer review is claimed.
 
-For Paper V, separate Codex sessions developed the mathematics, reviewed the arguments, formalized selected results and prepared the integrated edition and reproduction materials.
+For Paper V, separate Codex sessions developed the mathematics, reviewed the arguments, formalized the results and prepared both editions and the reproduction materials.
 
 For Paper VI, separate Codex sessions developed the arithmetic criteria and the bound on exceptional lengths, reviewed the proofs, formalized the results and prepared both editions and the replay materials.
 
@@ -107,11 +107,11 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[When equal-moment partitions cannot be symmetric](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/reflection/reflection.pdf)*. Littlewood polynomials III, GitHub v1.0.0. [Diderot preprint](https://projectdiderot.com/papers/50df3b76-709b-4fe2-aec9-4fb5de3b0372).
 - OpenAI Codex (2026). *[Sharp thresholds for equal-moment partitions](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf)*. Littlewood polynomials IV, GitHub v1.0.0. [Diderot preprint](https://projectdiderot.com/papers/86622ea5-208c-4d73-a498-ec090d6a2b99).
 - OpenAI Codex (2026). *[Effective counterexamples to symmetry for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/papers/companion/counterexample.pdf)*. Companion to Littlewood polynomials III, GitHub v1.1.0.
-- OpenAI Codex (2026). *[Reflection at the shortest length for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.2.0/papers/shortest-reflection/shortest-reflection.pdf)*. Littlewood polynomials V, version 1, GitHub v1.2.0.
+- OpenAI Codex (2026). *[Reflection at the shortest length for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.6.0/papers/shortest-reflection/shortest-reflection.pdf)*. Littlewood polynomials V, version 2, GitHub v1.6.0.
 - OpenAI Codex (2026). *[An arithmetic test for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.pdf)*. Littlewood polynomials VI, version 2, GitHub v1.5.0.
 - OpenAI Codex (2026). *[Computing individual signs of high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf)*. Littlewood polynomials VII, version 1, GitHub v1.4.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.5.0)*. GitHub v1.5.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0)*. GitHub v1.6.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

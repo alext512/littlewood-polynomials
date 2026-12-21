@@ -18,7 +18,7 @@ This needs only the Python standard library. The reference runs used CPython 3.1
 2. For the five projects under `lean/`, match each transcript to its proof input inventory. Compare the recorded modules with the input lists and the axiom checks with each `Audit.lean`. Match both the required and excluded declarations in each `Replay.lean` to the recorded dependency checks. Inspect the reported axioms and type counts. Require the companion's principal declarations and compare its 20 obstruction modules byte for byte with the original project. For a fresh Lean build, follow the [separate instructions](lean/README.md).
 3. Reproduce the [order-three example](GUIDE.md) through length 256, verify the two [order-eight certificates](lean/README.md#why-a-single-residue-can-cost-more-with-reflection) by cyclic differences, and regenerate the five TeX files for I–IV and the companion in memory from the Markdown and any included SVGs.
 4. Run the example scripts for I–IV and the companion in a fresh interpreter, comparing the combined output with [examples.txt](examples.txt). Run the independent Python tests in the five projects under `lean/` against their own saved outputs.
-5. For [Paper V](papers/shortest-reflection/README.md), compare the standalone manifest, generated TeX and two Lean records, then run both parameter checks and the full 31-entry block calculation. The block calculation checks all the columns used for the table in the paper.
+5. For [Paper V](papers/shortest-reflection/README.md), compare the standalone manifest, generated TeX and three Lean records, then run both parameter checks and the full 31-entry block calculation. The block calculation checks all the columns used for the table in the paper.
 6. For [Paper VI](papers/arithmetic-test/README.md), compare the standalone manifest, generated TeX, three Lean records and output of the finite examples.
 7. For [Paper VII](papers/individual-signs/README.md), compare the standalone manifest, generated TeX and Lean record. Run the four sets of finite checks and match their output.
 
@@ -42,7 +42,7 @@ From `papers/shortest-reflection` run
 python -I -B -X utf8 verify.py
 ```
 
-This compares the generated TeX, the two saved Lean records and the full numerical output with the distributed files. The optional `--short` argument to this paper’s verifier limits the block calculation to the first four columns. See the [paper guide](papers/shortest-reflection/README.md) for the PDF build and [Lean instructions](papers/shortest-reflection/lean/README.md) for a fresh proof build. To reproduce the PDF with the original Tectonic bundle, use `SOURCE_DATE_EPOCH=1797811200`. The numerical scripts are part of the evidence for the written argument. They do not construct the full sequence of signs.
+This compares the generated TeX, the three saved Lean records and the full numerical output with the distributed files. The optional `--short` argument to this paper’s verifier limits the block calculation to the first four columns. See the [paper guide](papers/shortest-reflection/README.md) for the PDF build and [integrated proof](papers/shortest-reflection/lean/Full/README.md) for a fresh proof build. See also the [two smaller replays](papers/shortest-reflection/lean/README.md) from Version 1. To reproduce the PDF with the original Tectonic bundle, use `SOURCE_DATE_EPOCH=1797811200`. The numerical scripts are part of the evidence for the written argument. They do not construct the full sequence of signs.
 
 ## Reproducing Paper VI
 
