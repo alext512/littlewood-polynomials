@@ -93,6 +93,29 @@ def coverage(inventory):
         "papers/shortest-reflection/typeset.py",
         "papers/shortest-reflection/verify.py",
     })
+    needed.update({
+        "papers/arithmetic-test/README.md",
+        "papers/arithmetic-test/SHA256SUMS",
+        "papers/arithmetic-test/arithmetic-test.md",
+        "papers/arithmetic-test/arithmetic-test.pdf",
+        "papers/arithmetic-test/arithmetic-test.tex",
+        "papers/arithmetic-test/lean/Margins/Replay.lean",
+        "papers/arithmetic-test/lean/Margins/inputs.sha256",
+        "papers/arithmetic-test/lean/Margins/lean-toolchain",
+        "papers/arithmetic-test/lean/Margins/replay.txt",
+        "papers/arithmetic-test/lean/Margins/verify.py",
+        "papers/arithmetic-test/lean/README.md",
+        "papers/arithmetic-test/lean/Variation/Replay.lean",
+        "papers/arithmetic-test/lean/Variation/inputs.sha256",
+        "papers/arithmetic-test/lean/Variation/lean-toolchain",
+        "papers/arithmetic-test/lean/Variation/replay.txt",
+        "papers/arithmetic-test/lean/Variation/verify.py",
+        "papers/arithmetic-test/margins.py",
+        "papers/arithmetic-test/results.txt",
+        "papers/arithmetic-test/typeset.py",
+        "papers/arithmetic-test/variation.py",
+        "papers/arithmetic-test/verify.py",
+    })
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -266,6 +289,9 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "arithmetic-test")
+    for project in ("Margins", "Variation"):
+        paper_inputs(inventory, "arithmetic-test", project)
     paper_inventory(inventory, "shortest-reflection")
     for project in ("CriticalBlock", "Doubling"):
         paper_inputs(inventory, "shortest-reflection", project)
@@ -279,6 +305,7 @@ def main():
             run(ROOT / "lean" / name, "check.py", "logs/check.log")
             print(f"{name}: independent examples agree with logs/check.log")
         run(ROOT / "papers" / "shortest-reflection", "verify.py")
+        run(ROOT / "papers" / "arithmetic-test", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

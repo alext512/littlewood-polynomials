@@ -1,0 +1,217 @@
+Margins finite verification
+Checked project verification files 20 0975b2e44a51069d45d21f38a3f17c5ff7a912641d0492956dfefe997eb3c14c
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Margin/Grid
+Building Margin/Columns
+Building Margin/Shift
+Building Margin/Replacement
+Building Margin/Harmonic
+Building Margin/Loss
+Building Margin/Interior
+Building Margin/Upper
+Building Margin/Bound
+Building Margin/Box
+Building Margin/Progression
+Building Margin/Count
+Building Margin/Clip
+Building Margin/Exponent
+Building Margin/Readback
+Building Margin/Audit
+'Margin.width' does not depend on any axioms
+'Margin.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.width_pos' depends on axioms: [propext, Quot.sound]
+'Margin.in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.inside_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.empty_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.pad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.restrict_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.node_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.node_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.rho_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.rho_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.node_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Column.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Column.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Column.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Column.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Column.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.constants_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.frozen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Lower.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Lower.original_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Lower.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Lower.tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Lower.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.replace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.reciprocal_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.weighted_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.logFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.log_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.harmonic_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.logFactor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.leftMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.edgeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.innerLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.split_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.split_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.edge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.left_le_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.total_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.left_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.inside_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.inside_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.weighted_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.weighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.eq38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.summand_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.harmonic_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.weighted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.eq39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.gain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Endpoint.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.linear_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.eq37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Family.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Family.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.SameData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.InBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.EdgeEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.corner_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.corner_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Unresolved' depends on axioms: [propext, Quot.sound]
+'Margin.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.jump_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.jump_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules.mod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules.mod_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules.period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Rules.divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.eq40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.middle_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.clip_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.low_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.middle_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.high_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.clip_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.rate_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.rate_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.rate_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.remove_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.finite_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.Raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Readback.contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 16 named axiom checks 129
+Project proof includes 152 theorem declarations in 16 modules.
+Ignored 42 nonlogical compiler entries. All logical roots 233.
+Checked Margin.Lower.padded with 10984 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.Lower.translated, Margin.Lower.original_nodes, Margin.inside_shift, Margin.reindex, Margin.restrict_sum]
+  Excluded [Margin.Endpoint, Margin.Represents]
+Checked Margin.replace_all with 11156 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.Lower.replace, Margin.Column.quotient, Margin.Lower.tail_zero, Margin.Lower.padded]
+  Excluded [Margin.weighted_upper, Margin.Endpoint, Margin.Normalized]
+Checked Margin.weighted_identity with 11161 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.replace_all, Margin.reciprocal_node]
+  Excluded [Margin.Endpoint, Margin.Normalized]
+Checked Margin.left_budget with 10813 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.left_le_edges, Margin.split_loss, Margin.total_loss, Margin.cost_nonneg, Margin.pad_bound]
+  Excluded [Margin.Endpoint, Margin.Represents]
+Checked Margin.inside_estimate with 10857 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.pointwise, Margin.node_inside, Margin.restrict_sum, Margin.pad_bound]
+  Excluded [Margin.Lower, Margin.Endpoint]
+Checked Margin.weighted_lower with 10914 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.inside_estimate, Margin.split_loss, Margin.split_domain, Margin.weighted_total]
+  Excluded [Margin.Lower, Margin.Endpoint]
+Checked Margin.eq38 with 11003 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.weighted_lower, Margin.loss_nonneg]
+  Excluded [Margin.Endpoint, Margin.Represents]
+Checked Margin.eq39 with 13647 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.eq38, Margin.weighted_upper, Margin.weighted_identity, Margin.harmonic_control, Margin.harmonic_le, Margin.frozen_le]
+  Excluded [Margin.Endpoint, Margin.Separation]
+Checked Margin.linear_margin with 13670 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.weighted_lower, Margin.weighted_upper, Margin.Endpoint.budget, Margin.left_budget, Margin.harmonic_le, Margin.weighted_identity]
+  Excluded [Margin.eq38, Margin.eq39, Margin.Separation, Margin.Rules]
+Checked Margin.eq37 with 13671 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.linear_margin, Margin.Endpoint.budget]
+  Excluded [Margin.Separation, Margin.Rules]
+Checked Margin.inward with 13691 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.linear_margin, Margin.support, Margin.corner_in, Margin.corner_value, Margin.Separation, Margin.EdgeEstimate, Margin.Family.moment, Margin.SameData]
+  Excluded [Margin.Rules, Margin.finite_quarter]
+Checked Margin.Rules.count with 10429 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.Rules.inject, Margin.Rules.forbid, Margin.Rules.recover, Margin.Rules.mod_mul, Margin.jump_bounds]
+  Excluded [Margin.Endpoint, Margin.rate_quarter]
+Checked Margin.eq40 with 10470 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.Rules.period_bound, Margin.Rules.divisor_bound, Margin.Rules.count]
+  Excluded [Margin.Separation, Margin.linear_margin]
+Checked Margin.rate_minimum with 11095 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.clip_minimizes, Margin.low_top, Margin.middle_top, Margin.high_top]
+  Excluded [Margin.Rules]
+Checked Margin.rate_quarter with 11119 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.middle_top, Margin.low_top]
+  Excluded [Margin.eq40]
+Checked Margin.finite_quarter with 14056 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.rate_bound, Margin.remove_divisor, Margin.rate_quarter, Margin.Rules.period_bound, Margin.Rules.divisor_bound]
+  Excluded [Margin.Endpoint, Margin.Separation, Margin.linear_margin]
+Checked Margin.Readback.realize with 11096 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.Readback.Closed, Margin.Readback.rebase, Margin.Readback.powers, Margin.Readback.reflected]
+  Excluded [Margin.Endpoint, Margin.Separation, Margin.EdgeEstimate]
+Checked Margin.Readback.normalize with 11665 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.Readback.read, Margin.Readback.realize, Margin.Readback.Raw, Margin.Separation]
+  Excluded [Margin.Endpoint, Margin.EdgeEstimate, Margin.linear_margin]
+Checked Margin.Readback.contracted with 13737 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Margin.Readback.normalize, Margin.inward, Margin.linear_margin, Margin.reindex, Margin.inside_shift]
+  Excluded [Margin.Rules, Margin.rate_bound]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 14396 declarations including transitive dependencies.
+Replayed 7903 entries in 250 batches.
+Replayed 12451 entries in 500 batches.
+Kernel accepted 14393 entries in 612 batches. Verified 14396 types.
+Rehashed all verification inputs. Verification passed.

@@ -4,6 +4,10 @@
 
 The companions prove particular statements used in the papers. Each of the five projects in this directory has its own source inventory, pinned toolchain, build instructions, saved transcripts and independent examples. Later papers keep their Lean proofs in their own paper directories. The project for the [companion to Paper III](#iii-companion-a-formal-disproof) proves a family of counterexamples end to end and the lower bound on the number of lengths. It also checks parts of a smaller numerical example.
 
+## VI. An arithmetic test for Littlewood orders
+
+The [first edition](../papers/arithmetic-test/README.md) includes two partial proofs. [Margins](../papers/arithmetic-test/lean/Margins) proves a linear margin from an endpoint estimate and a counting argument for the first exception bound under arithmetic hypotheses. [Variation](../papers/arithmetic-test/lean/Variation) treats the residue averages, cancellation and pointwise bound before truncation to the grid. The construction of signs, control of the ends of the grid and the final bound on exceptional lengths rely on the written proofs.
+
 ## V. Reflection at the shortest length for Littlewood polynomials
 
 The [first edition](../papers/shortest-reflection/README.md) includes two bounded projects. [Doubling](../papers/shortest-reflection/lean/Doubling) proves the doubling rule and derives minimum conclusions from explicit arithmetic and existence hypotheses. [CriticalBlock](../papers/shortest-reflection/lean/CriticalBlock) proves the critical block comparison at row 14 for the stated caps and parities. The divisibility of competing lengths, sign realization and the global conclusions still use the written proofs. Neither project establishes an unconditional shortest-length counterexample on its own.

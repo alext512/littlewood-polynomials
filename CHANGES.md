@@ -1,5 +1,11 @@
 # Release notes
 
+## v1.3.0 · Paper VI
+
+[An arithmetic test for Littlewood orders](papers/arithmetic-test/arithmetic-test.pdf) appears here in its first edition. For sufficiently large lengths, an outer test is necessary for order at least $k$ and an inner test is sufficient for exact order $k$. The number of lengths through $X$ at which the tests disagree for any order or either choice of whether to require reflection is at most $X^{1/8+o(1)}$.
+
+The [paper directory](papers/arithmetic-test/README.md) contains the source, reproduction instructions and partial Lean proofs. Earlier paper directories and Lean projects are unchanged from [v1.2.0](https://github.com/alext512/littlewood-polynomials/tree/v1.2.0).
+
 ## v1.2.0 · Paper V
 
 [Reflection at the shortest length for Littlewood polynomials](papers/shortest-reflection/shortest-reflection.pdf) appears here in its first edition. It proves sharp doubling for prescribed reflection and gives a separate range where even allowing either reflection increases the least length by a factor of $4/3$. The calculation of 31-entry blocks is part of the proof.

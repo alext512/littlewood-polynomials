@@ -1,0 +1,230 @@
+Variation finite verification
+Checked project verification files 23 5c3c6a6523533fc9dbd036431e8da9759f7b6e6c34d9af48ac575edf4b34dbed
+Mathlib revision c44e0c8ee63ca166450922a373c7409c5d26b00b additional packages 8
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Building Residues/Sequence
+Building Residues/Slots
+Building Residues/Permute
+Building Residues/Average
+Building Residues/Order
+Building Residues/Plan
+Building Residues/Setup
+Building Residues/Joint
+Building Residues/Margins
+Building Residues/Assembly
+Building Residues/Cross
+Building Residues/Transfer
+Building Residues/Formula
+Building Residues/Characters
+Building Residues/Bounds
+Building Residues/Lift
+Building Residues/Readout
+Building Residues/Example
+Building Residues/Audit
+'Residues.Seq' depends on axioms: [propext, Quot.sound]
+'Residues.score' depends on axioms: [propext, Quot.sound]
+'Residues.mass' depends on axioms: [propext, Quot.sound]
+'Residues.select' depends on axioms: [propext]
+'Residues.modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.score_eq' depends on axioms: [propext, Quot.sound]
+'Residues.score_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.score_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.score_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.score_modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.modulate_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.score_scale' depends on axioms: [propext, Quot.sound]
+'Residues.score_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.res' does not depend on any axioms
+'Residues.site' does not depend on any axioms
+'Residues.res_lt' depends on axioms: [propext, Quot.sound]
+'Residues.res_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.pair_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.over_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.single_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.product_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.score_scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.select_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.average_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.pull_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.Positive' does not depend on any axioms
+'Residues.Fixed' does not depend on any axioms
+'Residues.per_step' depends on axioms: [propext]
+'Residues.fixed_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.fixed_scale' depends on axioms: [propext]
+'Residues.tail_positive' does not depend on any axioms
+'Residues.take_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.pull_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.mem_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.single_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.pair_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.Ready' depends on axioms: [propext, Quot.sound]
+'Residues.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.ready_of_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.table' does not depend on any axioms
+'Residues.pull_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.pull_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.classSum' depends on axioms: [propext, Quot.sound]
+'Residues.cell' depends on axioms: [propext]
+'Residues.as_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.cell_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.mean_times_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.fixed_one' depends on axioms: [propext]
+'Residues.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.at_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.joint_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.corrections' depends on axioms: [propext, Quot.sound]
+'Residues.Centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.output_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.score_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.against_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.removed_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.retained_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.removed_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.scaled_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.eq18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.phase_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.root_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.kept_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.removed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.Slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.average_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.chain_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.Budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.corrections_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.liftWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.lift_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.lift_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.lift_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.lift_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.lift_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.lift_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.lift_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.retained_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.removed_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.bump' depends on axioms: [propext]
+'Residues.bump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.two_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.nonuniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.bare_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.with_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh project modules 19 named axiom checks 116
+Project proof includes 138 theorem declarations in 19 modules.
+Ignored 117 nonlogical compiler entries. All logical roots 176.
+Checked Residues.average_value with 4026 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.score_select, Residues.duality, Residues.select_site, Residues.score_sum, Residues.score_scale]
+  Excluded [Residues.schedule, Residues.Positive]
+Checked Residues.take_last with 3988 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.duality, Residues.pull_commute, Residues.score_select]
+  Excluded [Residues.Positive, Residues.fixed_res]
+Checked Residues.product_sum with 3235 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.over_range, Residues.pair_slots, Residues.cancels, Residues.res_iff]
+  Excluded [Residues.Ready]
+Checked Residues.single with 4473 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.extract, Residues.pull_single, Residues.single_sum, Residues.take_last, Residues.keeps]
+  Excluded [Residues.Ready, Residues.joint]
+Checked Residues.joint with 4516 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.extract, Residues.pull_joint, Residues.product_sum, Residues.pair_slots]
+  Excluded [Residues.Ready, Residues.single]
+Checked Residues.paired with 4599 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.joint, Residues.mean]
+  Excluded [Residues.single, Residues.Ready]
+Checked Residues.ready with 920 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.single_factor, Residues.pair_factor, Residues.schedule, Residues.mem_schedule]
+  Excluded [Residues.mass]
+Checked Residues.at_prime with 4505 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.uniform, Residues.single, Residues.as_score, Residues.cell_mean]
+  Excluded [Residues.joint, Residues.product_sum]
+Checked Residues.at_product with 4526 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.uniform, Residues.single, Residues.as_score, Residues.cell_mean]
+  Excluded [Residues.joint, Residues.product_sum]
+Checked Residues.joint_cells with 4879 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.paired, Residues.joint, Residues.pull_joint]
+  Excluded [Residues.uniform]
+Checked Residues.output_value with 3606 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.output, Residues.modulate_value, Residues.corrections]
+  Excluded [Residues.Centered, Residues.Ready]
+Checked Residues.score_output with 3997 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.score_modulate, Residues.score_add, Residues.score_scale, Residues.score_sum]
+  Excluded [Residues.Centered, Residues.Ready]
+Checked Residues.diagonal with 4496 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.weighted, Residues.single]
+  Excluded [Residues.paired, Residues.joint]
+Checked Residues.cross with 4852 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.paired, Residues.product_sum, Residues.pull_joint, Residues.pair_slots]
+  Excluded [Residues.diagonal, Residues.normalized]
+Checked Residues.collapse with 4861 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.cross, Residues.diagonal, Residues.Centered]
+  Excluded [Residues.Budget]
+Checked Residues.unchanged with 4525 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.against_fixed, Residues.keeps, Residues.score_output]
+  Excluded [Residues.cross, Residues.collapse, Residues.Budget]
+Checked Residues.removed with 4894 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.score_output, Residues.collapse, Residues.weighted]
+  Excluded [Residues.Budget]
+Checked Residues.retained_class with 4540 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.unchanged, Residues.fixed_res, Residues.retained]
+  Excluded [Residues.collapse]
+Checked Residues.removed_class with 4907 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.removed_plain, Residues.mean_times_cell, Residues.collapse]
+  Excluded [Residues.Budget]
+Checked Residues.eq18 with 5056 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.at_prime, Residues.at_product, Residues.retained_class, Residues.scaled_class, Residues.ready, Residues.schedule, Residues.collapse, Residues.cross, Residues.diagonal]
+  Excluded [Residues.Budget, Residues.atom, Residues.bump, Residues.liftWord]
+Checked Residues.kept_phase with 4578 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.phase_table, Residues.unchanged]
+  Excluded [Residues.removed_class]
+Checked Residues.removed_phase with 5079 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.phase_table, Residues.root_mean, Residues.normalized]
+  Excluded [Residues.Budget]
+Checked Residues.removed_real with 6946 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.removed_phase, Residues.lift_output, Residues.lift_chain, Residues.lift_mass, Residues.lift_centered, Residues.lift_score]
+  Excluded [Residues.restored, Residues.Budget]
+Checked Residues.restored with 6949 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.removed_real]
+  Excluded [Residues.radius]
+Checked Residues.radius with 6786 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.Budget, Residues.chain_slack, Residues.average_slack, Residues.average_value, Residues.corrections_bound, Residues.modulate_value]
+  Excluded [Residues.Centered, Residues.Ready, Residues.joint]
+Checked Residues.bare_bias with 4744 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.two_draws, Residues.score_output, Residues.bump]
+  Excluded [Residues.Ready, Residues.at_prime]
+Checked Residues.with_pair with 5621 dependencies including [propext, Quot.sound, Classical.choice].
+  Required [Residues.removed_class, Residues.bump_zero, Residues.cross, Residues.diagonal]
+  Excluded [Residues.bare_bias]
+Axiom propext agrees with the pinned Init.
+Axiom Quot.sound agrees with the pinned Init.
+Axiom Classical.choice agrees with the pinned Init.
+Rechecking 7544 declarations including transitive dependencies.
+Replayed 6229 entries in 250 batches.
+Kernel accepted 7541 entries in 318 batches. Verified 7544 types.
+Rehashed all verification inputs. Verification passed.

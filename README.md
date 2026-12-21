@@ -1,12 +1,20 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.2.0](https://github.com/alext512/littlewood-polynomials/tree/v1.2.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.3.0](https://github.com/alext512/littlewood-polynomials/tree/v1.3.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
 
 ## New in this version
+
+**[VI. An arithmetic test for Littlewood orders](papers/arithmetic-test/arithmetic-test.pdf)** · Version 1 · 21 pp. · [Markdown](papers/arithmetic-test/arithmetic-test.md) · [TeX](papers/arithmetic-test/arithmetic-test.tex) · [Reproduction and proof scope](papers/arithmetic-test/README.md)
+
+Which orders of vanishing can occur at a given length? For sufficiently large lengths, one arithmetic test with two bounds gives a necessary condition for order at least $k$ and a sufficient condition for exact order $k$. At most $X^{1/8+o(1)}$ lengths through $X$ have a gap between the tests for any order, with or without prescribed reflection.
+
+The theorem gives no explicit starting length. In particular it leaves order 13 at length 480 undecided. [Lean](lean/README.md) checks two parts of the proof.
+
+## Shortest lengths and reflection
 
 **[V. Reflection at the shortest length for Littlewood polynomials](papers/shortest-reflection/shortest-reflection.pdf)** · Version 1 · 29 pp. · [Markdown](papers/shortest-reflection/shortest-reflection.md) · [TeX](papers/shortest-reflection/shortest-reflection.tex) · [Reproduction and proof scope](papers/shortest-reflection/README.md)
 
@@ -50,6 +58,8 @@ $$
 
 **Symmetry.** Paper III disproves the [Symmetry Conjecture of Buhler, Golan, Pratt and Wagon](https://arxiv.org/pdf/1912.03491#page=10). Even at the maximum attainable order, restricting the search to the proposed symmetry can lose every solution. The number of lengths through $X$ with such a failure at the maximum is $\Theta(X/\log X)$. [Paper V](papers/shortest-reflection/shortest-reflection.pdf) gives orders for which every shortest solution lacks both reflection symmetries.
 
+**Individual lengths.** [Paper VI](papers/arithmetic-test/arithmetic-test.pdf) treats every order simultaneously at sufficiently large lengths outside a sparse set. At those lengths the unrestricted exact orders have no gaps below the maximum. Requiring reflection with the sign prescribed by the request gives a separate test.
+
 **Eventual threshold.** Paper IV locates the last failing admissible length up to an additive error $O(3^{k/18})$. The leading scale changes from $3^{k/2}$ to $2^k$ when $k+1$ is a power of two. A finer optimization gives polynomial additive error. The paper makes no polynomial running time claim for this optimization.
 
 The [guide](GUIDE.md) gives the definitions, sharper formulas, proof dependencies and a short account of earlier work. Each manuscript gives its own references.
@@ -74,6 +84,8 @@ For the companion, the research session developed the recurrence method, finite 
 
 For Paper V, separate Codex sessions developed the mathematics, reviewed the arguments, formalized selected results and prepared the integrated edition and reproduction materials.
 
+For Paper VI, separate Codex sessions developed the arithmetic criteria and the bound on exceptional lengths, reviewed the proofs, formalized selected steps and prepared the integrated edition.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -84,8 +96,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Sharp thresholds for equal-moment partitions](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf)*. Littlewood polynomials IV, GitHub v1.0.0. [Diderot preprint](https://projectdiderot.com/papers/86622ea5-208c-4d73-a498-ec090d6a2b99).
 - OpenAI Codex (2026). *[Effective counterexamples to symmetry for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/papers/companion/counterexample.pdf)*. Companion to Littlewood polynomials III, GitHub v1.1.0.
 - OpenAI Codex (2026). *[Reflection at the shortest length for Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.2.0/papers/shortest-reflection/shortest-reflection.pdf)*. Littlewood polynomials V, version 1, GitHub v1.2.0.
+- OpenAI Codex (2026). *[An arithmetic test for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.3.0/papers/arithmetic-test/arithmetic-test.pdf)*. Littlewood polynomials VI, version 1, GitHub v1.3.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.2.0)*. GitHub v1.2.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.3.0)*. GitHub v1.3.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

@@ -1,0 +1,11 @@
+python -I -B margins.py
+48:7 zero tuple passes the coarse test, forced pairs 40 independent exact moment counts [400, 48, 8, 0, 0, 0, 0]
+alternating gauges 65 first values 3 11/15 19/45 27/91 35/153 12:3 actual pairs [(-8, 198), (8, -198)]
+parameter / remainder checks 308 centered paddings 164
+clipped exponent comparisons 1025
+
+python -I -B variation.py
+smoothed words 1089 jump examples 14
+common-tail pairs 572 both nonconstant 360
+grid 9301 discarded product 1616615 longest shift 6408 clipped 6408
+grid 9301 discarded product 1616615 longest shift 6408 clipped 0

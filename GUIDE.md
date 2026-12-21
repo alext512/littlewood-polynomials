@@ -118,6 +118,22 @@ There is a simple upper bound. Append the reversal of a solution, multiplying th
 
 These are finite examples. They do not decide whether order 13 can occur at length 480.
 
+## What can arithmetic tell us about a single length?
+
+[Paper VI](papers/arithmetic-test/arithmetic-test.pdf) replaces the signs temporarily by real numbers between $-1$ and $1$. Vanishing at one forces arithmetic constraints at roots of unity of prime-power order. The real coefficients must match one of the resulting integer remainder classes. The outer test uses the full interval. The inner test shrinks the interval slightly.
+
+For all sufficiently large lengths, the following implications hold simultaneously for every positive request $k$.
+
+| Outcome | What follows |
+|---|---|
+| The outer test fails | No signs attain order at least $k$. |
+| The inner test passes | Some signs attain order exactly $k$. |
+| Only the outer test passes | The tests alone give no decision. |
+
+Run these tests separately for unrestricted words and for reflection with sign $(-1)^k$. At most $X^{1/8+o(1)}$ lengths through $X$ fall in the last row for **any** request under either rule. At sufficiently large lengths outside this set, every positive order up to the unrestricted maximum occurs as an exact order. In the reflection problem the sign changes with the request, so the same reasoning does not fill every lower order.
+
+The bound counts lengths. It neither lists all exceptions nor supplies a cutoff for applying the sufficient test to a particular small length.
+
 ## Where the proofs meet
 
 The common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.
@@ -127,6 +143,7 @@ The common difficulty is to turn arithmetic compatibility into actual signs. Fou
 - III prescribes the signed sums modulo one prime and can also impose reflection. The obstruction at 29 and the proof of realization are separate steps.
 - IV needs estimates even when the allowed signs are close to alternating. In that case the relevant cost is the sum of absolute residue totals. Ordinarily it is their maximum times the modulus.
 - V needs both an exclusion of shorter lengths and an existence proof at the claimed length. Counts in residue classes give the obstruction. The realization argument supplies actual signs.
+- VI needs enough room in the real coefficients to make arithmetic corrections. Averaging over a short interval creates this room while controlling the change to the moments.
 
 ## Earlier work and scope
 
