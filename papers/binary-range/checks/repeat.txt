@@ -1,0 +1,9 @@
+grid 9 knots 71 scale 100000000000
+1 0 1 tests 48 worst (3, 4) excess 438316595425 / 2500000000000 fails 0
+2 0 1 tests 40 worst (2, 28) excess 2750687557000 / 2500000000000 fails 0
+3 0 1 tests 40 worst (2, 28) excess 9296517932525 / 2500000000000 fails 0
+2 1 1 tests 2 worst (1,) excess 5161601596125 / 2500000000000 fails 0
+3 1 1 tests 2 worst (1,) excess 17154123188075 / 2500000000000 fails 0
+2 0 2 tests 2 worst (0,) excess 6030896276125 / 2500000000000 fails 0
+3 0 2 tests 2 worst (0,) excess 20487782409925 / 2500000000000 fails 0
+total 136 failures 0 first []

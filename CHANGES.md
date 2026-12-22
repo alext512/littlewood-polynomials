@@ -1,5 +1,11 @@
 # Release notes
 
+## v1.8.0 · Paper IX
+
+[Deciding Littlewood orders through the binary logarithmic range](papers/binary-range/binary-range.pdf) gives a decision rule for all sufficiently large $n$ through order $\lfloor\log_2 n\rfloor$. On the one boundary where the binary condition can leave a question, use an explicit sum or an integer test on one odd cycle. The result covers exact and lower-bound orders and three reflection choices. It resolves the remaining uncertainty in VI on this range. VIII retains its general scope.
+
+The six problems have polynomial-time verification of positive certificates on binary inputs. There is no corresponding search guarantee, effective lower threshold or verdict at length 480 and order 13. The [first edition](papers/binary-range/README.md) includes Markdown, TeX, finite proof calculations and supplementary examples. No Lean verification of IX is claimed. Earlier paper directories are unchanged.
+
 ## v1.7.0 · Paper VIII
 
 [Exact arithmetic criteria and verification of Littlewood orders](papers/exact-orders/exact-orders.pdf) gives two exact tests for every length and a recovery result under a bound on uncertainty. For positive Littlewood requests at all orders it proves a verification bound with a fixed power saving over literal words. The tests can require large searches. The paper gives no verdict at length 480 and order 13.

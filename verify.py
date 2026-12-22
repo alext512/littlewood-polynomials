@@ -173,6 +173,12 @@ def coverage(inventory):
     for name in ("counts", "recovery", "progressions", "primes", "prefix",
                  "reserve", "distance", "subtraction", "strides"):
         needed.update(new_paper + name + ext for ext in (".py", ".txt"))
+    binary = "papers/binary-range/"
+    needed.update(binary + item for item in (
+        ".gitattributes", "CITATION.bib", "LICENSE", "README.md", "SHA256SUMS",
+        "binary-range.md", "binary-range.pdf", "binary-range.tex", "typeset.py", "verify.py"))
+    for name in ("check", "repeat", "easy", "examples", "poles", "concentration"):
+        needed.update(binary + "checks/" + name + ext for ext in (".py", ".txt"))
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -346,6 +352,7 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "binary-range")
     paper_inventory(inventory, "exact-orders")
     paper_inventory(inventory, "individual-signs")
     paper_inputs(inventory, "individual-signs", "Transport")
@@ -368,6 +375,7 @@ def main():
         run(ROOT / "papers" / "arithmetic-test", "verify.py")
         run(ROOT / "papers" / "individual-signs", "verify.py")
         run(ROOT / "papers" / "exact-orders", "verify.py")
+        run(ROOT / "papers" / "binary-range", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

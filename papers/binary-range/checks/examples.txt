@@ -1,0 +1,6 @@
+length 12, order 3 2 solutions, both negatively reflected
+B(16) 33072 candidate 33360 offset residues checked through v = 24
+primary rows up to negation [1, 1, 3] third sums [7, 13, 1]
+central coefficients at orders 3 and 7 [2, 1]
+rectangular valuations [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4]
+child determinants 2 and 1, invariant through parent width 243

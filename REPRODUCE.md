@@ -22,6 +22,7 @@ This needs only the Python standard library. The reference runs used CPython 3.1
 6. For [Paper VI](papers/arithmetic-test/README.md), compare the standalone manifest, generated TeX, three Lean records and output of the finite examples.
 7. For [Paper VII](papers/individual-signs/README.md), compare the standalone manifest, generated TeX and Lean record. Run the four sets of finite checks and match their output.
 8. For [Paper VIII](papers/exact-orders/README.md), compare the standalone manifest, generated TeX and nine finite calculation outputs. The paper has written proofs.
+9. For [Paper IX](papers/binary-range/README.md), compare its standalone manifest, generated TeX, three finite proof calculations and three supplementary checks.
 
 A nonzero exit indicates a failed check. Add `--files-only` to check the file inventories and the saved logs for the five projects under `lean/`. Run the full command to check the records stored inside paper directories. These offline checks never request a network connection. Downloading external inputs for a separate proof rebuild requires an explicit step. To read the example output for I–IV and the companion, run `python -I -B -X utf8 check.py`.
 
@@ -64,6 +65,16 @@ python -I -B -X utf8 verify.py
 ~~~
 
 The [worked example](papers/individual-signs/README.md) shows how to query the same positions with either symmetry choice. The checks include all orderings in 460 selected orbits and an independent calculation of the central coefficients for one length. They sample the long words at particular indices. See the [Lean guide](papers/individual-signs/lean/README.md) for a fresh replay of the finite moment identities. To regenerate the TeX and PDF, run `python -I -B -X utf8 typeset.py --write --pdf` with Tectonic and cached TeX resources.
+
+## Reproducing Paper IX
+
+From `papers/binary-range` run
+
+~~~sh
+python -I -B -X utf8 verify.py
+~~~
+
+The [check guide](papers/binary-range/README.md) lists the exact arguments and transcripts. In Part P the grid check covers 8723 of 8748 classes. The second program checks 136 allocations for the remaining 25. Part R uses seven additional finite cases. The three supplementary programs cover small examples and local identities only. Allow several minutes for the complete check. To regenerate the PDF with a cached Tectonic 0.17 installation run `python -I -B typeset.py --pdf` in the same directory.
 
 ## Reproducing Paper VIII
 

@@ -1,0 +1,20 @@
+{'p': 3, 'd': 2, 'c': 1, 'limit': 8, 'cases': 20, 'parents': 80, 'uniform': 8, 'zero': 8, 'primary': 5}
+{'p': 3, 'd': 3, 'c': 3, 'limit': 10, 'cases': 25, 'parents': 325, 'uniform': 0, 'zero': 0, 'primary': 6}
+{'p': 5, 'd': 2, 'c': 1, 'limit': 9, 'cases': 22, 'parents': 132, 'uniform': 5, 'zero': 5, 'primary': 4}
+{'p': 5, 'd': 2, 'c': 2, 'limit': 8, 'cases': 20, 'parents': 120, 'uniform': 0, 'zero': 0, 'primary': 5}
+{'p': 7, 'd': 2, 'c': 1, 'limit': 9, 'cases': 22, 'parents': 176, 'uniform': 3, 'zero': 3, 'primary': 4}
+{'p': 3, 'd': 4, 'c': 1, 'limit': 14, 'cases': 35, 'parents': 1400, 'uniform': 34, 'zero': 34, 'primary': 9}
+{'p': 3, 'd': 4, 'c': 2, 'limit': 14, 'cases': 35, 'parents': 1400, 'uniform': 0, 'zero': 0, 'primary': 9}
+{'p': 3, 'd': 4, 'c': 3, 'limit': 14, 'cases': 35, 'parents': 1400, 'uniform': 0, 'zero': 0, 'primary': 9}
+{'p': 3, 'd': 5, 'c': 1, 'limit': 14, 'cases': 35, 'parents': 4235, 'uniform': 33, 'zero': 33, 'primary': 9}
+{'p': 3, 'd': 5, 'c': 2, 'limit': 14, 'cases': 35, 'parents': 4235, 'uniform': 0, 'zero': 0, 'primary': 9}
+{'p': 3, 'd': 5, 'c': 3, 'limit': 14, 'cases': 35, 'parents': 4235, 'uniform': 0, 'zero': 0, 'primary': 10}
+{'p': 5, 'd': 3, 'c': 1, 'limit': 14, 'cases': 35, 'parents': 1085, 'uniform': 18, 'zero': 18, 'primary': 8}
+{'p': 5, 'd': 3, 'c': 2, 'limit': 14, 'cases': 35, 'parents': 1085, 'uniform': 0, 'zero': 0, 'primary': 8}
+{'p': 5, 'd': 3, 'c': 3, 'limit': 14, 'cases': 35, 'parents': 1085, 'uniform': 0, 'zero': 0, 'primary': 8}
+{'p': 7, 'd': 3, 'c': 1, 'limit': 14, 'cases': 35, 'parents': 1995, 'uniform': 12, 'zero': 12, 'primary': 8}
+{'p': 7, 'd': 3, 'c': 2, 'limit': 14, 'cases': 35, 'parents': 1995, 'uniform': 0, 'zero': 0, 'primary': 8}
+{'p': 7, 'd': 3, 'c': 3, 'limit': 14, 'cases': 35, 'parents': 1995, 'uniform': 0, 'zero': 0, 'primary': 8}
+{'p': 3, 'd': 6, 'c': 1, 'limit': 12, 'cases': 30, 'parents': 10920, 'uniform': 22, 'zero': 22, 'primary': 8}
+{'p': 5, 'd': 4, 'c': 1, 'limit': 12, 'cases': 30, 'parents': 4680, 'uniform': 12, 'zero': 12, 'primary': 7}
+pole records {'cases': 589, 'parents': 42578, 'uniform': 147, 'zero': 147, 'primary': 142}

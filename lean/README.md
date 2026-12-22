@@ -4,6 +4,10 @@
 
 The companions prove particular statements used in the papers. Each of the five projects in this directory has its own source inventory, pinned toolchain, build instructions, saved transcripts and independent examples. Later papers keep their Lean proofs in their own paper directories. The project for the [companion to Paper III](#iii-companion-a-formal-disproof) proves a family of counterexamples end to end and the lower bound on the number of lengths. It also checks parts of a smaller numerical example.
 
+## IX. Deciding Littlewood orders through the binary logarithmic range
+
+Paper IX uses written proofs with [finite computations](../papers/binary-range/README.md) in Parts P and R. It invokes a theorem from Paper VI. The Lean evidence for VI covers that input. The binary decision rule, shorter tests and polynomial verification result in IX have no corresponding Lean claim.
+
 ## VIII. Exact arithmetic criteria and verification of Littlewood orders
 
 Paper VIII uses written proofs. The [nine Python checks](../papers/exact-orders/README.md) exercise finite examples. The earlier Lean projects do not verify its two exact criteria or the new bounds on certificate verification.

@@ -156,6 +156,14 @@ Why insist on the congruences in the first version? At 480 sites the [counts pro
 
 Parts C and D address a different question. How short can a proof of feasibility be? For equal splits at all orders the verification bound is $O(n^{1-c})$ bit operations after reading the input, for an absolute $c>0$. The proof does not give a practical switching length or a search algorithm with the same guarantee. The [examples](papers/exact-orders/README.md) include twenty words of exact order three within three changes of one center.
 
+## When the binary limit is the order requested
+
+Take $n=12$. Reduction modulo two allows order three. Orient any solution by making the value at minus one positive. It must equal eight, as the quotient by $(1-X)^3$ is odd at one and at minus one. This leaves two departures from the alternating signs.
+
+Balancing the constant moment requires one change at an even site $a$ and another at an odd site $b$. Balancing the next two moments gives $a-b=-3$ and $a+b=11$. Only $a=4$, $b=7$ work. This forces negative reflection. In particular one cannot always have asymmetry at small lengths.
+
+[Paper IX](papers/binary-range/binary-range.pdf) generalizes the budget for such changes at $k=\lfloor\log_2 n\rfloor=2^{\nu_2(n)}-1$. Projecting onto a cycle gives a necessary cost bound. The hard direction is to realize actual signs when the cost fits, even at equality. For sufficiently large lengths the ordinary and asymmetric questions agree in the range of IX. Requiring reflection can impose an extra constraint. The [examples](papers/binary-range/checks/examples.py) include the complete calculation at twelve.
+
 ## Where the proofs meet
 
 In Papers I–VI the common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.
@@ -168,6 +176,7 @@ In Papers I–VI the common difficulty is to turn arithmetic compatibility into 
 - VI needs enough room in the real coefficients to make arithmetic corrections. Averaging over a short interval creates this room while controlling the change to the moments.
 - VII uses direct moment cancellation to place signs. It constructs a witness under its own sufficient conditions and leaves the feasibility question in the remaining range to other arguments.
 - VIII removes the gap in the decision at an individual length by using a more expensive test. The verification proof uses progression partitions and exact arithmetic at roots of unity.
+- IX uses VI away from the boundary. On the boundary it combines cycle minimization with Fourier realization. Integrality and the distribution of changes in residue classes also yield short proofs of positive answers.
 
 ## Earlier work and scope
 

@@ -1,0 +1,7 @@
+grid 9 knots 71 scale 100000000000
+depth 1 inputs 108 pass 87 remaining 21 smallest excess in scaled units 1541332489475 / 2500000000000
+depth 2 inputs 63 pass 39 remaining 24 smallest excess in scaled units 553316230200 / 2500000000000
+depth 3 inputs 72 pass 50 remaining 22 smallest excess in scaled units 182114924975 / 2500000000000
+depth 4 inputs 66 pass 43 remaining 23 smallest excess in scaled units 667053771975 / 2500000000000
+depth 5 inputs 69 pass 44 remaining 25 smallest excess in scaled units 882064903150 / 2500000000000
+covered by first screen 8723 of 8748

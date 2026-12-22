@@ -1,10 +1,18 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.7.0](https://github.com/alext512/littlewood-polynomials/tree/v1.7.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.8.0](https://github.com/alext512/littlewood-polynomials/tree/v1.8.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## The binary logarithmic range
+
+**[IX. Deciding Littlewood orders through the binary logarithmic range](papers/binary-range/binary-range.pdf)** · Version 1 · 135 pp. · [Markdown](papers/binary-range/binary-range.md) · [TeX](papers/binary-range/binary-range.tex) · [Six finite checks](papers/binary-range/README.md)
+
+For all sufficiently large $n$, can a polynomial of $n$ signs vanish at one to order $k$ with $1\le k\le\lfloor\log_2 n\rfloor$? Except at $k=\lfloor\log_2 n\rfloor=2^{\nu_2(n)}-1$, the bound modulo two gives the answer. At that boundary an explicit sum or one cyclic integer test decides it. This covers order at least $k$ and exact order, each with arbitrary signs, prescribed reflection or both reflections forbidden.
+
+In this range a positive certificate can be checked in time polynomial in the bit length of the input. No comparable bound is given for finding one or certifying absence. There is no effective starting length or verdict on order 13 at length 480.
 
 ## Exact tests and short positive certificates
 
@@ -78,7 +86,7 @@ $$
 
 **Individual signs.** [Paper VII](papers/individual-signs/individual-signs.pdf) gives an explicit construction on a smaller range of requests. Each index of the chosen word can be queried independently. No search for an initial sign word is needed.
 
-**Exact decisions.** [Paper VIII](papers/exact-orders/exact-orders.pdf) separates the arithmetic characterization from the cost of checking a positive witness. Its result for prescribed higher moments has a smaller verification range than its result for the equal split.
+**Exact decisions.** [Paper VIII](papers/exact-orders/exact-orders.pdf) separates the arithmetic characterization from the cost of checking a positive witness. Its result for prescribed higher moments has a smaller verification range than its result for the equal split. [Paper IX](papers/binary-range/binary-range.pdf) resolves the uncertainty of VI throughout the binary logarithmic range at sufficiently large lengths and proves the short verification bound there.
 
 **Eventual threshold.** Paper IV locates the last failing admissible length up to an additive error $O(3^{k/18})$. The leading scale changes from $3^{k/2}$ to $2^k$ when $k+1$ is a power of two. A finer optimization gives polynomial additive error. The paper makes no polynomial running time claim for this optimization.
 
@@ -92,7 +100,7 @@ Run the following command at the repository root with Python 3.11 or later. It w
 python -I -B -X utf8 verify.py
 ~~~
 
-This checks the file manifest, the correspondence between Markdown and TeX, the examples, the finite computations and the archived evidence described in the [reproduction guide](REPRODUCE.md). [Lean rebuilds](lean/README.md) are separate. The [scope guide](lean/README.md) separates the end-to-end family proof from the finite checks for the 87-digit length and the arguments in Papers I–IV. Paper III's upper bound on the number of lengths and its more general asymptotic realization theorem remain written results.
+This checks the file manifest, the correspondence between Markdown and TeX, the examples, the finite computations and the archived evidence described in the [reproduction guide](REPRODUCE.md). [Lean rebuilds](lean/README.md) are separate. The [scope guide](lean/README.md) separates the end-to-end family proof from the finite checks for the 87-digit length and the arguments in Papers I–IV. Paper III's upper bound on the number of lengths and its more general asymptotic realization theorem remain written results. Allow several minutes for the finite inequalities of Paper IX.
 
 ## Contributions
 
@@ -110,6 +118,8 @@ For Paper VII, OpenAI Codex developed the construction and implementation. Separ
 
 For Paper VIII, OpenAI Codex developed the proofs, code and exposition. Separate Codex sessions provided internal AI review of the source arguments, editing and additional checks. This edition includes no Lean proof.
 
+For Paper IX, OpenAI Codex developed the proofs, experimental analysis, code and exposition. Separate AI sessions reviewed the source arguments, edited the paper and checked the computations. The general theorems use written proofs with finite calculations.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -123,8 +133,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[An arithmetic test for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.pdf)*. Littlewood polynomials VI, version 2, GitHub v1.5.0.
 - OpenAI Codex (2026). *[Computing individual signs of high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf)*. Littlewood polynomials VII, version 1, GitHub v1.4.0.
 - OpenAI Codex (2026). *[Exact arithmetic criteria and verification of Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.7.0/papers/exact-orders/exact-orders.pdf)*. Littlewood polynomials VIII, version 1, GitHub v1.7.0.
+- OpenAI Codex (2026). *[Deciding Littlewood orders through the binary logarithmic range](https://github.com/alext512/littlewood-polynomials/blob/v1.8.0/papers/binary-range/binary-range.pdf)*. Littlewood polynomials IX, version 1, GitHub v1.8.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.7.0)*. GitHub v1.7.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.8.0)*. GitHub v1.8.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

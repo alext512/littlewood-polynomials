@@ -1,0 +1,8 @@
+odd Q,r 3 0 arity [1] paths 2 parent V 279/100 guarantee 30969/21050 target 36/25
+odd Q,r 3 2 arity [3] paths 6 parent V 15/4 guarantee 14985/3166 target 36/25
+odd Q,r 9 1 arity [2, 1] paths 6 parent V 837/100 guarantee 92907/17350 target 108/25
+odd Q,r 9 4 arity [2, 2] paths 8 parent V 189/20 guarantee 1554/215 target 108/25
+even Q,r 9 2 arity [3, 1] paths 6 parent V 981/100 guarantee 326673/60050 target 108/25
+even Q,r 9 5 arity [3, 2] paths 18 parent V 1053/100 guarantee 350649/21350 target 108/25
+even Q,r 9 8 arity [3, 3] paths 18 parent V 1077/100 guarantee 3227769/196150 target 108/25
+all small cases and arithmetic margins passed
