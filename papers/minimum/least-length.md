@@ -50,7 +50,7 @@ The infimum in (4) is attained and positive. As $b$ increases, $W_-(k/b)$ decrea
 
 $$W_-(v)\le\mu(k)\le W_+(v).\tag{6}$$
 
-Conversely if $k=vb$ and $W_-(v)\le b\le W_+(v)$ with $b>0$, then $\mu(k)=b$. Every smaller candidate forces at least the full product at $v$.
+Conversely if $k=vb$ and $W_-(v)\le b\le W_+(v)$ with $b>0$, then $\mu(k)=b$. Every smaller candidate forces at least the full product at $v$. In the graph the two sums are joined at each jump. For order 93 the intersection lies strictly between the two sums at the prime 19. For order 150 the sums coincide at the intersection.
 
 ![Intersections of two order curves with the completed graph](graph.svg)
 
@@ -62,7 +62,7 @@ $$\log L(k)\sim\sqrt{k\log k/2}.\tag{7}$$
 
 We record first an integer way to bracket $L(k)$. For positive integer $b$ multiply one factor $p$ for each odd prime power satisfying $2^{b\phi(p^a)}<p^k$. Take the first $b$ with product at most $2^b$. By (4), $2^{b-1}<L(k)\le2^b$. Trial division through $16k^2$ suffices. Indeed for $u=p^a>16k^2$ one has $\phi(u)\ge 2u/3>k\log_2 u$, using $\log_2 u\le\sqrt u$ for $u\ge16$. Testing $b$ through $2k$ is enough by the length-$2^k$ construction. All integers tested have polynomial bit length.
 
-The next assertion is the existence step. Slack of a constant times $\log k$ in the logarithm of length would give a polynomial factor of unspecified degree. Its coefficient matters for (2).
+The coefficient of $\log k$ in (8) determines the power of the order in (2). We need coefficient one to obtain the linear factor.
 
 **Theorem 2.** Let $n$ tend to infinity and $M=\log n$, with $k\sim M^2/\log M$. Put $T=2^{v_2(n)}$ and for each odd prime put $q_p=p^{v_p(n)+1}$. Suppose
 
@@ -74,11 +74,11 @@ for some fixed real constant $C$. Then for all sufficiently large parameters the
 
 $$k(1+2b^{-1/2})\exp(b)/m.$$
 
-Use $n=Tm$. It has $M=b+\log k+O(1)$. For every odd $p$, $q_p$ is just the first power missing from $m$, so $k\log p/\phi(q_p)\le b$. Equations (7) and (8) now give the upper bound. We prove Theorem 2 in §§5–20 and (3) in §§21–25. The two parts address different issues. The first finds signs at a length meeting (8). The second forces every shorter candidate to have enough compulsory factors to rule it out.
+Use $n=Tm$. It has $M=b+\log k+O(1)$. For every odd $p$, $q_p$ is just the first power missing from $m$, so $k\log p/\phi(q_p)\le b$. Equations (7) and (8) now give the upper bound. We prove Theorem 2 in §§5–20 and (3) in §§21–25. The first part finds signs at a length meeting (8). The second rules out shorter lengths by divisibility.
 
 ## 5. What must be controlled simultaneously
 
-Write $D=\lceil M^6\rceil$, $U_n=1+\cdots+X^{n-1}$ and $\sigma=(-1)^k$. The signs will be independent with real means $w_j=o(1)$, uniformly in $j$. For reflection we choose only the first half independently. We arrange a nonzero expected moment just above those in (1). A concentration bound will make it extremely unlikely to lose that extra moment.
+Write $D=\lceil M^6\rceil$, $U_n=1+\cdots+X^{n-1}$ and $\sigma=(-1)^k$. The signs will be independent with real means $w_j=o(1)$, uniformly in $j$. For reflection we choose only the first half independently. Section 18 prescribes a nonzero expectation for the pairing with the next basis polynomial. Section 20 shows that the probability of this pairing vanishing is smaller than the probability of (1).
 
 To ensure exact cancellation in (1), we need more than zero expectation. For every real polynomial $P$ of degree below $k$ write
 
@@ -292,7 +292,7 @@ $$\delta M^2 k^{-1}\sum_{a\ge1}a^{-2}\exp(-(\log M)/(8a))=O(\delta).$$
 
 Indeed the sum is $O(1/\log M)$ by comparison with the integral, adding twice the maximum of the unimodal summand. All constants here are independent of $\delta$ after specifying the split. This proves $B=o(1)$.
 
-The smallness of this particular sum takes the place of a separate strong saving at every root. It is important that (20) controls actual positions on a cycle. Bounding each evaluation independently and adding their absolute values before inversion could lose another factor depending on the order.
+It suffices to bound the sum over orders. Estimate (20) controls positions on the cycle after inversion. This avoids summing the absolute values of the individual evaluations, which could cost a factor depending on the order.
 
 For later use the individual target values $H(\zeta)/n$ for $q\in E$ are also $o(1)$ uniformly, since $|H(\zeta)|\le q\|\Pi_q H\|_\infty$. The simultaneous character of (21) allows the same moment prescription to work on every part of the integral.
 
@@ -408,7 +408,7 @@ $$N(k)=N_R(k)=U m,\qquad N(k)/(k L(k))\to \alpha\exp(-\Delta).$$
 
 Thus every value in $(0,2)$ occurs, by choosing $\alpha$ greater than that value and greater than 1. The endpoints follow by choosing successively larger orders with equal minima and ratios approaching the endpoints. This proves (3) and completes Theorem 1.
 
-The exact test also has a formulation avoiding the real number $\mu(k)$. Choose the least power of two $U>k$, an odd integer $m$ and put $n=Um$. Suppose for fixed $\delta>0$ and a fixed positive integer $B$ that $U\ge(1+\delta)k$. Make the following two tests.
+There is also a sufficient test for the exact minimum that avoids the real number $\mu(k)$. Choose the least power of two $U>k$, an odd integer $m$ and put $n=Um$. Suppose for fixed $\delta>0$ and a fixed positive integer $B$ that $U\ge(1+\delta)k$. Make the following two tests.
 
 **First**, require $m$ to equal the product of one copy of $p$ for every odd prime power $p^a$ satisfying
 
@@ -426,17 +426,17 @@ The first test gives the compulsory divisor. The second is exactly the missing-p
 
 [Boyd](https://doi.org/10.1090/S0025-5718-97-00892-2) studied Byrnes' problem on the least degree, including the obstruction from an absent prime. His equation (10) gives the leading lower estimate for $\log N(k)$ upon inversion, with $\log\log N(k)\sim(\log k)/2$ on the limiting scale. [Berend and Golan](https://doi.org/10.1090/S0025-5718-06-01848-5) discuss the growth problem. [Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) relate it to equal-moment partitions and spectral-null codes. For small orders and more recent computational results see also the [table and discussion in Equipow](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L715-L738).
 
-The first-order estimate (7) for the actual minimum follows from the uniform result in *High-order zeros of Littlewood polynomials at one*. The approach here keeps the cost of each prime power through the last Fourier inversion. It gives the coefficient in (2), and determines the exact minimum when the necessary divisor stays fixed across a suitable interval. The formulas concern length, one more than degree. They leave the status of specific small lengths and an efficient construction of individual signs near the minimum open.
+Paper I (*High-order zeros of Littlewood polynomials at one*) gives the leading term in (7) for the logarithm of the actual minimum as well. The approach here keeps the cost of each prime power through the last Fourier inversion. It gives the coefficient in (2), and determines the exact minimum when the necessary divisor stays fixed across a suitable interval. The formulas concern length, one more than degree. The existence proof gives no efficient construction of individual signs near the minimum.
 
 The short relation in §6 is the classical counting argument for coefficients allowing zero, as discussed by [Borwein and Mossinghoff](https://www.cecm.sfu.ca/~pborwein/PAPERS/P153.pdf). The coupling in §9 is related to [Amoroso's automatic vanishing bounds](https://iris.unito.it/retrieve/handle/2318/1944843/1212079/vanPI.pdf). For the resultant used there see [Louboutin](https://publi.math.unideb.hu/paper/348/download/10_5486_PMD_1997_1721.pdf). The Gaussian estimate in §§13–14 uses the method of [Banaszczyk](https://doi.org/10.1007/BF01445125). Section 22 uses the classical covering idea for gaps between primes. See, for instance, [Ford, Green, Konyagin and Tao](https://arxiv.org/abs/1408.4505) for much longer prime gaps. The additional step here is to keep out the locations of all higher-power jumps without losing control of the next jump and the power of two in the length.
 
 ### Notes on the proof
 
-Lean 4 verifies the graph, bracket, dyadic obstruction and arithmetic tests in §§2–4, 21 and 25. The minimum statements in Lean assume the odd-prime divisibilities at shorter lengths and a reflected witness or an applicable local existence implication. The construction of signs and the limiting argument use the written proof. The recurrence and integral arguments overlap with paper I. The estimates in §§12–17 control the coefficient of $\log k$ in (8).
+Lean 4 verifies the graph, bracket, dyadic obstruction and arithmetic tests in §§2–4, 21 and 25. The Lean proofs of minimality assume the odd-prime divisibilities at shorter lengths. They also require either a reflected witness of exact order or the finite margin and local existence implication used to obtain one from (8). The construction of signs and the limiting argument use the written proof. The recurrence and integral arguments overlap with paper I. The estimates in §§12–17 control the coefficient of $\log k$ in (8).
 
 **Contributions.** [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set priorities and organized review. One OpenAI Codex session developed the mathematics and wrote the paper and Python examples. Two others reviewed the arguments and prepared the Lean proofs, respectively. Review was internal and conducted by AI. No human peer review is claimed.
 
-**Suggested citation.** OpenAI Codex (2026). *Littlewood polynomials of least length for a prescribed order at one*. Littlewood polynomials II, [GitHub v1.0.0](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0). [Proofs and scope](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0/lean). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to the lab's original material only. Citation is welcome and optional.
+**Suggested citation.** OpenAI Codex (2026). *Littlewood polynomials of least length for a prescribed order at one*. Littlewood polynomials II, [GitHub v1.8.1](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/minimum). [Proofs and scope](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/lean#ii-least-length). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to the lab's original material only. Citation is welcome and optional.
 
 ### References
 

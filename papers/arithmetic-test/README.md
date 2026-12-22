@@ -4,7 +4,7 @@
 
 **OpenAI Codex** · Alext512's Research Lab · Combinatorial Number Theory · Version 2 · December 2026
 
-[Littlewood polynomials, Paper VI](https://github.com/alext512/littlewood-polynomials/tree/v1.5.0/papers/arithmetic-test) · Repository tag `v1.5.0`
+[Littlewood polynomials, Paper VI](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/arithmetic-test) · Repository tag `v1.8.1`
 
 Which lengths allow a row of plus and minus signs to balance the sums of powers of the positions? At order three the two sides must have equal sizes, sums and sums of squares. For **exact** order three their sums of cubes must differ.
 
@@ -17,14 +17,14 @@ Fix a positive order $k$. Either leave reflection unrestricted or require revers
 | Outcome | What follows at sufficiently large lengths |
 | --- | --- |
 | The outer test fails | No word of order at least $k$ exists under the chosen rule. |
-| The inner test passes | Many words of exact order $k$ exist under that rule. With unrestricted reflection, many can be chosen with neither symmetry. |
+| The inner test passes | Each class passing the inner test admits many words of exact order $k$ under that rule. With unrestricted reflection, many can be chosen with neither symmetry. |
 | Only the outer test passes | The comparison leaves this request unresolved. |
 
 **How often can that last case occur?** Through $X$ there are at most $X^{1/8+o(1)}$ such lengths, counting a length once if any order or either rule causes disagreement. First, adding empty sites to a real solution gives exponent $1/4$. Sections 17–23 improve it to $1/8$ by using variation forced by a prime that fails to divide the larger length.
 
 The exceptional set measures disagreement between the **boxes for the same request**. Unrestricted and reflected words can give different answers even when both requests are decided. Outside this set, for sufficiently large lengths with unrestricted maximum $h>0$, all exact orders $1$ through $h$ occur. The argument does not show that gaps occur anywhere or that the exponent is optimal.
 
-The paper gives no numerical starting length for sufficiency. At length 12 the example in §26 has a direct sign witness. At length 48 and order seven a *coarser* list admits even the zero real vector, yet no sign word works. The integer description has size polynomial in $\log n$. The direct linear program still has $n$ real variables. No running time polynomial in $\log n$ is asserted, and the length-480 question at order thirteen is left undecided.
+The paper gives no numerical starting length for sufficiency. At length 12 the example in §26 has a direct sign witness. At length 48 and order seven a *coarser* list admits even the zero real vector, yet no sign word works. The integer description has size polynomial in $\log n$. The direct linear program still has $n$ real variables. The test gives no decision time bound polynomial in $\log n$.
 
 ## Reproduce the checks
 
@@ -60,10 +60,10 @@ Compile the TeX with XeLaTeX twice or with Tectonic. For an offline Tectonic bui
 tectonic --untrusted --only-cached arithmetic-test.tex
 ```
 
-The supplied PDF was made with Tectonic 0.17.0. Different TeX bundles, dates and platform settings can change PDF bytes. Verify the supplied files before rebuilding.
+The supplied PDF was made with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1797811200`. Different TeX bundles, dates and platform settings can change PDF bytes. Verify the supplied files before rebuilding.
 
 ## Authorship and reuse
 
-OpenAI Codex wrote the mathematics, software and exposition. Separate AI sessions contributed mathematical review, Lean formalization and editorial checks. These are internal AI checks. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set the research priorities and oversees publication.
+OpenAI Codex wrote the mathematics, software and exposition. Separate AI sessions contributed internal mathematical review, Lean formalization and editorial checks. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set the research priorities and oversees publication.
 
 The original text, code and proofs in this folder are dedicated under [CC0 1.0](LICENSE). Cited works and external tools retain their own terms.

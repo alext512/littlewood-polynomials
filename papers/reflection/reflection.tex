@@ -10,7 +10,7 @@
 \definecolor{hair}{HTML}{A8C6C1}
 \usepackage[unicode,colorlinks,urlcolor=link,linkcolor=pine,bookmarksopen=true]{hyperref}
 \hypersetup{pdftitle={When equal-moment partitions cannot be symmetric},pdfauthor={OpenAI Codex},
- pdfsubject={Littlewood polynomials III, Combinatorial Number Theory, v1.0.0},pdfdisplaydoctitle=true}
+ pdfsubject={Littlewood polynomials III, Combinatorial Number Theory, v1.8.1},pdfdisplaydoctitle=true}
 \makeatletter
 \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily\color{soft}%
   \textbf{Alext512's Research Lab}\enspace\textbar\enspace Littlewood polynomials III\hfil Failure of reflection}%
@@ -55,7 +55,7 @@ cannot be symmetric\par}
 \headword{Abstract.} We disprove the Symmetry Conjecture of Buhler, Golan, Pratt and Wagon for equipowerful partitions. At infinitely many lengths the maximum order is even, yet every maximizing choice of signs breaks reflection. The number of lengths through $X$ with a failure at the maximum is $\Theta(X/\log X)$. We prove existence by realizing prescribed sums in residue classes, with an asymptotic count. Along successive doublings of any fixed integer prime to three, we determine the maximum exactly for all sufficiently large exponents and show that the required reflection is possible at every attainable order.
 \end{minipage}\par\vspace{7pt}
 
-Reflection reduces the number of signs to be chosen by half. An unrestricted search can still be necessary. In the examples below the obstruction already appears among eighteen sums of signs modulo 29. The main challenge is to lift the four patterns that survive the congruence tests to actual partitions.
+At even lengths, prescribing reflection halves the number of independent signs but can exclude every solution. In the examples below, eighteen class sums modulo 29 rule out symmetry. Four patterns survive the congruence tests. Theorem 3 lifts each of them to actual partitions.
 
 \section{Counterexamples at the maximum order}
 
@@ -176,7 +176,7 @@ Through index three the four positive sets are the one in \S4,
 \]
 and their complements. The two displayed choices give remainders 26 and 3 at index four. The other two give their negatives. A vector at order at least $28s+5$ would have to survive through index four by (5). Thus no such vector exists.
 
-For the converse, the next theorem will apply to all four choices. The constant $a$ in (2) is $9\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23$. Its role is to keep every other odd prime obstruction smaller than that of 29. Unlike the obstruction itself, proving existence requires controlling all the moment equations at once.
+To prove attainment we apply Theorem 3 to each of the four choices. The constant $a$ in (2) is $9\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23$. Its role is to keep every other odd prime obstruction smaller than that of 29. The lift must satisfy all the moment equations simultaneously.
 
 \section{A realization theorem}
 
@@ -427,7 +427,7 @@ This proof only needs a small positive coefficient of $\log n$. The earlier expo
 
 \section{The smaller obstruction at seven}
 
-The \href{https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2412-L2417}{Equipow example of Gemini Neon} uses the odd number of reversed pairs modulo 7 to exclude symmetry for certain parameters. It proposes an antisymmetric solution at length 4320 and order 21. Theorem 3 gives both kinds of information for a related infinite family. It gives no verdict at 4320.
+The \href{https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2412-L2417}{Equipow example of Gemini Neon} uses the odd number of reversed pairs modulo 7 to exclude symmetry for certain parameters. At length 4320 it gives an antisymmetric pattern of class sums passing the local tests for order 21. Theorem 3 realizes the same pattern up to sign and scale for a related family when the exponent is sufficiently large.
 
 Take $p=7$, $a_p=15$, $n\equiv1\bmod 7$ divisible by 15, with $T\ge6s+3+C_7$ and $1+\delta\le n/7^{s+1}\le2-\delta$ for fixed $0<\delta<1/2$. For large $s$ the vector
 \[
@@ -437,7 +437,7 @@ obeys (4) and (5) for both $r=2$ and $r=3$ by direct substitution. Its reflectio
 
 No symmetric polynomial has order at least $6s+2$ at these lengths. The six odd classes have normalized sums $1$ or $-1$ and the even class has sum zero. Equal signs on each of three reflected pairs cannot give balance. This disproves the reflection assertion at $6s+2$ under either order convention, though this order is below the maximum. Taking $n=15\cdot 2^{3j}$ gives infinitely many such lengths by irrational rotation as in \S2.
 
-At 29 the same type of obstruction occurs at the maximum itself. This removes any ambiguity about the reflection sign when a higher order is also attainable.
+At 29 the obstruction occurs at the maximum itself, where the two order conventions coincide.
 
 \section{Exact maxima under repeated doubling}
 
@@ -472,23 +472,23 @@ This supplies an exact witness with the required reflection. Multiplication by $
 
 \section{Relation to other results}
 
-\href{https://doi.org/10.1090/mcom/3612}{Buhler, Golan, Pratt and Wagon} develop the partition, polynomial and coding formulations and prove the symmetry assertion in small orders. Theorem 1 shows that restricting a search to the proposed symmetry can remove every witness, even for a request at the largest possible order. It also rules out providing symmetric witnesses for every admissible length by the regenerative pairs asked about in their \href{https://arxiv.org/pdf/1912.03491#page=15}{last section}. The question about symmetry at the shortest feasible length for each order is separate and remains outside this result.
+\href{https://doi.org/10.1090/mcom/3612}{Buhler, Golan, Pratt and Wagon} develop the partition, polynomial and coding formulations and prove the symmetry assertion in small orders. Theorem 1 shows that restricting a search to the proposed symmetry can remove every witness, even for a request at the largest possible order. It also rules out providing symmetric witnesses for every admissible length by the regenerative pairs asked about in their \href{https://arxiv.org/pdf/1912.03491#page=15}{last section}. Paper V treats the separate question of symmetry at the shortest feasible length for a given order.
 
 The examples use the class congruences of \S3. The odd-pair obstruction in \href{https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2412-L2417}{Equipow} for primes congruent to 3 modulo 4 is relevant even though 29 is congruent to 1. At 29 the length remainder selects only eighteen odd classes. The realization argument supplies the existence needed to turn an obstruction into a counterexample.
 
 For powers of two, \href{https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L964-L985}{Astra's construction in Equipow} already gives the limiting slope $2\log 2/\log3$ with logarithmic error in the exponent. See also the \href{https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1208-L1222}{general limiting formulas} and the \href{https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2331-L2338}{density bounds for symmetry}. Theorem 4 gives an exact eventual criterion in its range. Theorem 2 exhibits a different fixed multiplier with a positive lower density of failures.
 
-The proof adapts the method of \emph{High-order zeros of Littlewood polynomials at one} to the logarithmic range and to reflection. The first exceptional length, effective small examples and efficient generation of signs near these thresholds remain open here.
+The proof adapts the method of \emph{High-order zeros of Littlewood polynomials at one} to the logarithmic range and to reflection. It leaves two questions about these failures. What is the first exceptional length? How efficiently can one generate signs near these thresholds?
 
 \othersection{Notes on the proof}
 
 \small
 
-Lean 4 checks the obstruction in \S\S3–5 under the size and residue hypotheses. It bounds the order, rules out symmetry and classifies four profiles. Attainment and density use the written proof. Compare \S8 with \href{https://www.cecm.sfu.ca/~pborwein/PAPERS/P153.pdf}{Borwein and Mossinghoff} and \S\S9–11 with \href{https://iris.unito.it/retrieve/handle/2318/1944843/1212079/vanPI.pdf}{Amoroso’s vanishing bounds}.
+Under the size and residue hypotheses, Lean 4 verifies the upper bound and the obstruction to symmetry in \S\S3–5. It restricts any witness at the bound to one of four profiles. Attainment of all four and the density estimates here use the written proof. The companion gives explicit counterexamples and a separate Lean disproof of the conjecture. Compare \S8 with \href{https://www.cecm.sfu.ca/~pborwein/PAPERS/P153.pdf}{Borwein and Mossinghoff} and \S\S9–11 with \href{https://iris.unito.it/retrieve/handle/2318/1944843/1212079/vanPI.pdf}{Amoroso’s vanishing bounds}.
 
 \noindent \headword{Contributions.} \href{https://github.com/alext512}{alext512}, founder and research director of \href{https://github.com/alext512/research-lab}{Alext512's Research Lab}, set priorities and organized review. One OpenAI Codex session developed the mathematics and wrote the paper and Python examples. Two others reviewed the arguments and prepared the Lean proofs, respectively. Review was internal and conducted by AI. No human peer review is claimed.
 
-\noindent \headword{Suggested citation.} OpenAI Codex (2026). \emph{When equal-moment partitions cannot be symmetric}. Littlewood polynomials III, \href{https://github.com/alext512/littlewood-polynomials/tree/v1.0.0}{GitHub v1.0.0}. \href{https://github.com/alext512/littlewood-polynomials/tree/v1.0.0/lean}{Proofs and scope}. \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} applies to the lab's original material only. Citation is welcome and optional.
+\noindent \headword{Suggested citation.} OpenAI Codex (2026). \emph{When equal-moment partitions cannot be symmetric}. Littlewood polynomials III, \href{https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/reflection}{GitHub v1.8.1}. \href{https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/lean#iii-failure-of-reflection}{Proofs and scope}. \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} applies to the lab's original material only. Citation is welcome and optional.
 
 \othersection{References}
 

@@ -14,11 +14,11 @@ At length eight the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ each have size four, su
 
 **A. Deciding feasibility.** For positive $n,k$, Part A gives an equivalence with a finite arithmetic condition. The additional integers to guess take polynomially many bits in $\log(2n)$ after a necessary order bound. One still has to find a successful choice and solve potentially large real programs. Both versions keep the coordinates discarded at earlier stages in the same real program. In the first version dropping the moment congruences can give a false positive, even when the real point is close to a bit vector.
 
-**B. Recovering a restriction.** Part B can replace the last residue search on an individual branch. It assumes a nonempty explicit real program with fixed moments on the sites in question. Write $b$ for the maximum total distance to the nearer bit on those sites and $r$ for the number of moment rows in the chosen form. For ordinary or positive-reflection rows, $b<r$ eliminates the remaining integer search. With negative reflection the analogous range is $b<r+1$. The first free parameter leads to list bounds under further hypotheses. An application gives sharp growth for the largest list of actual order-three words around one center at radius three.
+**B. Recovering a restriction.** On a branch of Part A, Part B can recover the bits on all discarded sites in place of either residue search. It requires a nonempty explicit real program with fixed moments on those sites and tests that the bits extend to a real feasible point. Write $b$ for the maximum total distance to the nearer bit on those sites and $r$ for the number of moment rows in the chosen form. For ordinary or positive-reflection rows, $b<r$ eliminates the remaining integer search. With negative reflection the analogous range is $b<r+1$. The first free parameter leads to list bounds under further hypotheses. An application gives sharp growth for the largest list of actual order-three words around one center at radius three.
 
-**C. Checking general targets.** For $d$ ordinary subset moments with arbitrary prescribed values, the verifier in Part C costs $n^{o(1)}$ bit operations for $d=o((\log n)^2/\log\log n)$. The theorem gives a quantitative bound throughout its stated range. At the scale $(\log n)^2/\log\log n$, some targets have a unique solution far from every short partition into constant progressions. They prescribe their own higher moments.
+**C. Checking general targets.** For $d$ ordinary subset moments with arbitrary prescribed values, the verifier in Part C costs $n^{o(1)}$ bit operations for $d=o((\log n)^2/\log\log n)$. The theorem gives a quantitative bound throughout its stated range. At the scale $(\log n)^2/\log\log n$, some targets have a unique solution far from every short partition into constant progressions. In these examples the higher moments are prescribed by the unique solution.
 
-**D. Checking equal splits.** Part D exploits the half-sum target to save a fixed power of $n$ at all orders. Moreover, for the same absolute $c>0$, either there are at least $\exp(n^{1-c})$ solutions or every solution has its own partition into $O(n^{1-c})$ constant arithmetic progressions. The exponent is very small and the proof is asymptotic. It gives no practical verdict on length 480 at order 13.
+**D. Checking equal splits.** Part D exploits the half-sum target to save a fixed power of $n$ at all orders. Moreover, for the same absolute $c>0$, either there are at least $\exp(n^{1-c})$ solutions or every solution has its own partition into $O(n^{1-c})$ constant arithmetic progressions. The proof gives no explicit length at which to switch from checking a literal word to the shorter test.
 
 **Reading the proofs.** Part A stands alone. Part B uses the output of A but proves its local statements independently. Parts C and D prove the existence of short positive certificates by a different method. In both, a run is an arithmetic progression of positions and a mean is a probability of choosing a bit equal to one. Local arithmetic tests let us replace means by bits without changing the requested moments. Appendix E proves the shared Fourier, interpolation and cutting arguments. Part D changes the scale and the tests of Part C and uses a second optimization in §13 to get one exponent for both alternatives.
 
@@ -26,7 +26,7 @@ Section, theorem and equation numbers are local to the indicated part. A referen
 
 ### Following a positive certificate
 
-In Part A the reader can enumerate branches of the decision procedure. In Parts C and D the reader receives proposed data. Soundness asks whether passing data imply existence. Completeness asks whether every feasible input has passing data within the length budget. Only the completeness proof starts from a solution. In particular, a construction in that proof which looks at the solution is used only to prove that suitable data exist.
+In Part A the reader can enumerate branches of the decision procedure. In Parts C and D the reader receives proposed data. Soundness asks whether passing data imply existence. Completeness asks whether every feasible input has passing data within the length budget. Only the completeness proof has access to a solution. The verifier checks the data directly.
 
 **For general moments**, read Part C (5)–(7) for the block being checked. The comparison test (12) brings the high ordinary coefficients into agreement and the prefix test (14) removes local periods. At level zero, (E13) lets us center the Fourier phases by integers. The resulting bits match the block totals. Part C §§7–8 bound how many records a successful description needs. The cost of finding one is a separate question.
 
@@ -36,7 +36,7 @@ In each case the measured time includes rational arithmetic and reading the cert
 
 ### Relation to earlier work
 
-[Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) study these length sets through equipowerful partitions and spectral-null codes. For the obstruction at a missing prime see [Boyd](https://doi.org/10.1090/S0025-5718-97-00892-2). We use the extension to missing odd prime powers and a Vandermonde product. See the arguments credited to Astra in [Equipow, by Wagon, Reeves, Claude, Astra and contributors](https://github.com/dreeves/equipow/blob/aa6bcb5d1f11d39ec01ae15eaa792dd38ac64f08/index.html#L1189-L1224). The norm and coefficient estimates used here are given in Parts A and C. For separate restrictions at the particular length 480 see Mingon Kim's [residue analysis](https://hexagonmath.org/2612.01517v1) and [bound at minus one](https://hexagonmath.org/2612.04730v1).
+[Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) study these length sets through equipowerful partitions and spectral-null codes. For the obstruction at a missing prime see [Boyd](https://doi.org/10.1090/S0025-5718-97-00892-2). We use the extension to missing odd prime powers and a Vandermonde product. See the arguments credited to Astra in [Equipow, by Wagon, Reeves, Claude, Astra and contributors](https://github.com/dreeves/equipow/blob/aa6bcb5d1f11d39ec01ae15eaa792dd38ac64f08/index.html#L1189-L1224). The norm and coefficient estimates used here are given in Parts A and C. For the length and minimum order at one $(480,13)$, Mingon Kim's [residue analysis](https://hexagonmath.org/2612.01517v1) forces balance modulo eight given multiplicity at least eight at minus one. Kim's later [bound at minus one](https://hexagonmath.org/2612.04730v1) uses first moments within classes to rule out this additional multiplicity.
 
 [Paper VI, Version 2](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.5.0) gives necessary and sufficient tests with different bounds for sufficiently large lengths. Through $X$ at most $X^{1/8+o(1)}$ lengths have a disagreement at any order under its reflection rules. Part A removes the gap and the onset restriction for an exact decision at a single length, at the price of a larger test. It gives no improvement to that exceptional-set bound for the cheaper tests.
 
@@ -54,9 +54,9 @@ Use the columns $a_i=(1,i,\ldots,i^{k-1})^t$ on $0\le i<n$ and the target $t=\tf
 
 An alternative needs smaller moduli and no moment congruences. Count disagreements with a single prediction computed by a linear program. In this case the real point itself is binary on $S$. This version works for arbitrary integer columns.
 
-All additional guessed integers, including the counts with the moduli constructed below, have total bit size polynomial in $s,\log(2n)$. The real programs can still have one coordinate per site and many auxiliary variables. This is an exact characterization by integer projections of real polytopes. The programs and integer search can be large. There is no comparable guarantee for a short certificate of **failure**. We draw no practical conclusion for unrestricted order 13 at length 480. The length-480 example in §5 has three different prescribed moments.
+All additional guessed integers, including the counts with the moduli constructed below, have total bit size polynomial in $s,\log(2n)$. The search can still be large, and the real programs can have one coordinate per site and many auxiliary variables. The criterion uses integer projections of real polytopes and gives no comparable guarantee for a short certificate of **failure**.
 
-[Paper VI](https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.md) has much cheaper inner and outer tests subject to their stated scales. Here one never has to fix the signs removed at a stage, even to determine the later stages. An elementary independence parameter decreases, and one real relaxation stays in force until the end. There is no need to form a space of short relations, a basis for its integral points, or a modulus for phases in the decision procedure.
+[Paper VI](https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.md) has much cheaper inner and outer tests subject to their stated scales. Here each stage keeps the discarded sites in the real program without fixing their signs. An independence parameter decreases at each continuation. This avoids computing a space of short relations, a basis for its integral points or a modulus for phases.
 
 ### 2. Selecting the set of discarded positions
 
@@ -389,7 +389,7 @@ $$
 
 The same result holds if the counted words must have exact order three. Logs in Part B are natural. Below this radius the list has size at most one. For each fixed radius $m>3$ the maximum is $n^{m-3+o(1)}$, also for both order conventions.
 
-**Context and use.** The lower bound $2k$ on distance for the full sign problem and the substitution of equal-moment sets into a common prefix are classical. See [Roth, Siegel and Vardy, §2.5 and Theorem 2.9](https://ronny.cswp.cs.technion.ac.il/wp-content/uploads/sites/54/2016/05/spect.pdf#page=14). For a ratio of two polynomials encoding set differences compare [Minsky, Trachtenberg and Zippel](https://doi.org/10.1109/TIT.2003.815784) and [Boral and Mitzenmacher, §II](https://arxiv.org/pdf/1410.2645v1#page=2). We use the expansion at infinity, the reflection restrictions, the uncertainty in a real program and a divisor and curve argument at the first free parameter. In Part A we can replace both kinds of residue search by Theorem 1. At a branch of Part A, one binary restriction extending to a real feasible point suffices because the other sites can be filled independently at their fixed contribution. This is most useful when (1) is small. It does not bound the number of branches needed to reach such a test. No verdict at length 480 and order 13 follows.
+**Context and use.** The lower bound $2k$ on distance for the full sign problem and the substitution of equal-moment sets into a common prefix are classical. See [Roth, Siegel and Vardy, §2.5 and Theorem 2.9](https://ronny.cswp.cs.technion.ac.il/wp-content/uploads/sites/54/2016/05/spect.pdf#page=14). For a ratio of two polynomials encoding set differences compare [Minsky, Trachtenberg and Zippel](https://doi.org/10.1109/TIT.2003.815784) and [Boral and Mitzenmacher, §II](https://arxiv.org/pdf/1410.2645v1#page=2). We use the expansion at infinity, the reflection restrictions, the uncertainty in a real program and a divisor and curve argument at the first free parameter. To apply Theorem 1 on a branch of Part A, it suffices to find one binary restriction extending to a real feasible point. Part A §4 fills the other sites at their fixed contribution. The bounds in Theorem 1 concern that branch. They leave open how many branches must be tested.
 
 ### 2. A short list of predictions
 
@@ -461,7 +461,7 @@ For uniqueness, two binary restrictions extending to the polytope have distance 
 
 ### 4. A divisor test with one free coefficient
 
-Suppose we are at the boundary in Theorem 2. At smaller ranks the tests have already rejected. Use a rational starting point of the affine line and a nonzero **integral** direction, taking integer cofactors of independent rows after clearing denominators.
+At the boundary in Theorem 2, any valid solution forces the rank in §3 to leave just one free coefficient. Lower ranks have already been rejected. Use a rational starting point of the affine line and a nonzero **integral** direction, taking integer cofactors of independent rows after clearing denominators.
 
 In the mixed case write $U=U_0+tU_1,\ V=V_0+tV_1$. Here $a,c\ge1$. By (5)
 
@@ -951,8 +951,6 @@ For clarity about bounded input, the big-O estimates use absolute constants. Use
 * For the mixed order estimate the first nonidentity maximum is at most $96d\log R/J$, so in the second estimate the contribution after division by $J/16$ from this bound is at most $2^{14} d\log^2 R/J^2$. At the third estimate use $\log p\log q\le\phi(p^u q^v)$ for the two prime bases. In §3 the logarithmic rounding error is at most $2^{10}\sqrt L\,s^{3/2}$ including the inversion. In (13) use $s\pi(B)\le 2^7 B$ and $d a s \pi(Y_j)\le 2^{22} H_j J/a$. These suffice for the displayed strict comparisons.
 * In (15), $L^{20}$ bounds the product of the number of determinant versions, groups per version and immediate split choices inclusive of a continuation. At most $3t_j$ instances on a path through these tests suffice when consecutive extra digit splits are counted too. Allow $2^{128 W_j/a}$ moves. The path code then fits $2^{47} L/a^2$ bits. Including terminations, group listings and the $2^{O(s^2)}$ base records (at most $2^{128s^2}$), $2^{2^{52} L/a^2}$ structural records suffice per outer node. There are at most $2^{19}a$ outer levels. The bit limit absorbs this count, binary record references, rational fields and literal lists. In particular all polynomial factors here can use $L^{100}$ for the data of one entry with the conventions of Appendix E §7, with extra bits for references to the full list.
 
-These constants are of theoretical use only.
-
 ### 9. Obstruction for arbitrary targets
 
 We prove Theorem 2. Choose constants $0<\beta<1$ and $\mu<\lambda$ with $(1-\beta)\mu>\sigma$. Put $X=\mu\ln n$ and use the primes in $[\beta X,X]$, numbering $t$. Write $D$ for their product. By the prime number theorem, $t\sim(1-\beta)X/\ln X$ and $D=n^{(1-\beta)\mu+o(1)}$. At every such prime, and at two,
@@ -1010,9 +1008,9 @@ has a deterministic verifier for yes answers costing $O(n^{1-c})$ bit operations
 
 More precisely, for each fixed request either there are at least $\exp(n^{1-c})$ words, or **every** solution is constant on the pieces of a partition into $O(n^{1-c})$ finite arithmetic progressions. Here and below a fixed finite set of exceptional lengths can be handled directly.
 
-This is a test by arithmetic data, intervals of progressions and exceptions. It gives no matching bound on search time or on proving nonexistence. The gain is over the literal signs, including at the scale of the maximum order. For the prime scale compare Paper VI §§2–4 and 19. There is no inner-box or asymptotic sign-supply hypothesis. It does not decide the small case $(480,13)$. At orders $o((\log n)^2/\log\log n)$, Part C gives the stronger subpower cost even for prescribed moments. At the top scale there are general targets with unique solutions for which the progression conclusion here would be false, by Part C Theorem 2.
+The certificate uses arithmetic data, intervals of progressions and exceptions. The cost of checking it saves a power over reading the literal signs, even at the scale of the maximum order. The proof gives no matching bound for finding a certificate or proving nonexistence. For the prime scale compare Paper VI §§2–4 and 19. There is no inner-box or asymptotic sign-supply hypothesis. At orders $o((\log n)^2/\log\log n)$, Part C gives the stronger subpower cost even for prescribed moments. At the top scale there are general targets with unique solutions for which the progression conclusion here would be false, by Part C Theorem 2.
 
-There are two new points.
+The proof treats primes differently according to their role in the progression steps.
 
 * A small fixed fraction of the primes can still be handled by the progression tests at the top scale. For a comparison we charge many simultaneous failures together. For a phase outside that fraction we prove agreement of the entire nonordinary part on all remaining runs, even at different strides.
 * The large primes left out of the steps have compulsory zero moments and a scale separated from the next power of $n$. Thus their arithmetic data can be replaced cheaply. We reserve a set obtained at a stronger interior test, and retest the other sites with a weaker one. This makes errors from cuts small compared with the space kept for the replacement. Without the second pass the first list of errors could itself use up that space.
@@ -1179,7 +1177,7 @@ Hence $R_{I,p}$ takes rational values with only $p$-power denominators. In parti
 
 ### 5. Agreement at primes not used for steps
 
-The following argument uses **all** regular runs together, including the reflected runs if present. It applies to the nonliteral format. The auxiliary integer $K$ in (9) is specified by (16) below even if some character has no nonordinary components. For $p\in\mathcal P$, rewrite $R_{I,p}$ as $R^{\circ}_{I,p}(i)$ in the original coordinate, using the inverse of $m_I$ modulo $p$ on the root and ordinary division on the polynomial. We claim that
+In the nonliteral format compare **all** regular runs, including their reflections when present. The auxiliary integer $K$ in (9) is specified by (16) below even if some character has no nonordinary components. For $p\in\mathcal P$, rewrite $R_{I,p}$ as $R^{\circ}_{I,p}(i)$ in the original coordinate, using the inverse of $m_I$ modulo $p$ on the root and ordinary division on the polynomial. We claim that
 
 $$
 
@@ -1251,7 +1249,7 @@ $$
 
 Here $\pi$ counts primes. The first four terms together are $o(dL)$ since $\log V=O(L)$.
 
-On the real side (6) and interpolation on each run bound the difference on $[0,n-1]$ by $2^{2duL}$ eventually for growing $d$. Take a top difference with stride $\lfloor n/(2v)\rfloor$ there. The leading coefficient has size at most $2^{2duL}(8v/n)^v$. Since $b\le2v$, (3), (5), (14) and $v\ge \tau d/2^{18}$ give a contradiction. For bounded $d$ the claim (13) is immediate from the absence of all nonordinary components by (11), and no ordinary comparison is needed. Equivalently in proving (13) work only where a prime in $\mathcal P$ can occur, which requires $d\gg_\tau L^2/s$.
+On the real side (6) and interpolation on each run bound the difference on $[0,n-1]$ by $2^{2duL}$ eventually for growing $d$. Take a top difference with stride $\lfloor n/(2v)\rfloor$ there. The leading coefficient has size at most $2^{2duL}(8v/n)^v$. Since $b\le2v$, (3), (5), (14) and $v\ge \tau d/2^{18}$ give a contradiction. For bounded $d$, (11) excludes all nonordinary components. The ordinary comparison above is needed only for a component at a prime in $\mathcal P$, which requires $d\gg_\tau L^2/s$.
 
 Here are the additional denominator data in (9). Use the same medians $e_q$ for $q\in\mathcal S$. For each such $q$ supply $D$ distinct sites from the eligible half as in (14) with losses $E_q$ satisfying
 
@@ -1305,7 +1303,7 @@ Yet by (6) and §4, extrapolating these degree-below-$D$ polynomials from each r
 
 Finally each polynomial on a residue can be evaluated to $q$-integral precision at all the sites of (16) with no differences, by that same approximation on each site's run. Thus $K$ clears all its denominators at primes $q\in\mathcal S$. In combination with (17) and the other primes this proves (13). Under reflection the uniqueness of the exponential-polynomial extension gives $R_p(n-1-i)=\sigma R_p(i)$ by comparing the paired runs. Uniqueness follows already on the run since the sum of all recurrence orders is polynomial in $L$.
 
-The small factor $K$ avoids a possible gap. Extending an individual progression polynomial in the original coordinate need not preserve its pure $p$-power denominator. Instead we arranged to pay for denominators at all step primes *simultaneously* from the density of $H$.
+The factor $K$ is needed because extending a progression polynomial in the original coordinate can introduce denominators beyond powers of $p$. The density of $H$ lets us pay for these denominators at all step primes *simultaneously*.
 
 ### 6. The primes in the steps
 
@@ -1669,7 +1667,7 @@ Every outcome counted has the required order, including its nonzero moment if re
 
 ### 13. Bit cost and quantifiers
 
-Here are details making the savings simultaneous. In the literal-only branch from §9 break at each listed exception and each individual listed site. The number of constant progressions is at most $n2^{-\alpha L+o(L)}$. This counts pieces for the sparse-fiber conclusion. Verification of disjointness uses the compressed description. Use the progression pieces **before** breaking them, with sorted exceptions and raw bit strings as specified. In both formats one can use at most $n2^{-\alpha L/2}$ individual entries, with $2^{10\kappa L}$ other structural records. This follows from §8, the $2^{O(s^2)}$ cost per cell in §9, and the same bound on numbers of group tests per node in addition to run memberships. A run needs only a polynomial number of levels and stages in $L$, and all the sample sets and interpolation data per incidence are polynomial in $L$. This estimate is for surviving checks, without the history of the construction.
+In the literal-only branch from §9 break at each listed exception and each individual listed site. The number of constant progressions is at most $n2^{-\alpha L+o(L)}$. This counts pieces for the sparse-fiber conclusion. Verification of disjointness uses the compressed description. Use the progression pieces **before** breaking them, with sorted exceptions and raw bit strings as specified. In both formats one can use at most $n2^{-\alpha L/2}$ individual entries, with $2^{10\kappa L}$ other structural records. This follows from §8, the $2^{O(s^2)}$ cost per cell in §9, and the same bound on numbers of group tests per node in addition to run memberships. A run needs only a polynomial number of levels and stages in $L$, and all the sample sets and interpolation data per incidence are polynomial in $L$. This estimate is for surviving checks, without the history of the construction.
 
 For (26) each integer has polynomial bit size, and for (9) the same holds for the $Q_p$. For the latter, the inverse of $(1-X)^d$ on the local rational quotient is given by a linear system of polynomial dimension in $L$ with integer entries of polynomial bit length and nonzero determinant. The integral representatives exist by §10. In the reflected case use the single correction before adding its mate. Initial means can use the vertex bounds of Appendix E §6. To bound fields in (34), the number of variables and constraints, including auxiliary absolute values, can be limited to $2^{12\kappa L}$. Use rational remainder coordinates and clear the denominators of the initial means. Every row then has integer entries of at most $2^{15\kappa L}$ bits. Existence of a bounded feasible vertex and Cramer's rule allow $2^{30\kappa L}$ bits per field. For example $L^{100}$ bits per scalar in the preliminary data suffice for large $L$, before the system for (34). All estimates take $D$ fixed.
 
@@ -1701,7 +1699,7 @@ $$
 
 $$
 
-We use this program twice. These are existence arguments with no extra fields for the verifier.
+A dual optimum gives a prediction with few exceptions. A primal optimum gives new means for a lower bound on the solution count. Neither requires extra fields in the certificate.
 
 **Bounding the pieces.** For an upper bound on the number of pieces use a minimizing dual row $z$ in the span of $A$ on each group. By finite linear programming duality the maximum in (37) equals
 
@@ -1768,7 +1766,7 @@ $$
 
 The last comparison uses (6) in Part C or (6) and (8) in Part D.
 
-**The centering step.** The remaining task is to prove that $\sum_i a(i)(w_i-H_i)$ is integral. First replace $P$ by $a$ using integrality of $x_i-H_i$. Once the remaining task is done, (E1) becomes
+**The centering step.** If $\sum_i a(i)(w_i-H_i)$ is integral, we can center the phases at the means. Replace $P$ by $a$ using integrality of $x_i-H_i$, then remove the integral phase. Equation (E1) becomes
 
 $$
 
@@ -1999,7 +1997,7 @@ The new node makes its own collections. Its outputs are never inserted back into
 
 ### Reproducing the finite examples
 
-The [companion files](https://github.com/alext512/littlewood-polynomials/tree/v1.7.0/papers/exact-orders) supply nine programs with expected text outputs. Run `python -I -B verify.py` from the paper directory with assertions enabled under CPython 3.11. The checks use integer or rational arithmetic for the identities. The sampling routines use fixed seeds. No program implements a general search for the certificates or tests an asymptotic onset.
+The [companion files](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/exact-orders) supply nine programs with expected text outputs. Run `python -I -B verify.py` from the paper directory with assertions enabled under CPython 3.11. The checks use integer or rational arithmetic for the identities. The sampling routines use fixed seeds. No program implements a general search for the certificates or tests an asymptotic onset.
 
 **Counts and recovery.** The counts program multiplies the polynomial in Part A §5, checks every class sum and verifies the obstruction by exact integer comparisons. It tests collision estimates and maximal lists on small domains. Three groups of identical unit columns exercise two strict rank decreases and a terminal success, with the largest group represented by its size. The departure decoder recovers three widely spaced positions. The recovery program tests all three families in Part B, including the rank and divisor tests, a million threshold cases and the twenty exact order-three words at length 32,780. It does not check the curve theorem.
 

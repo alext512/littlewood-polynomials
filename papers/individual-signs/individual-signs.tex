@@ -51,7 +51,7 @@
 \vspace{5pt}{\color{pine}\hrule height .8pt}\vspace{10pt}
 
 
-\noindent\begin{minipage}{\linewidth}\small \headword{Abstract.} Given a length $n$, an order $k$, a choice of symmetry and a position $j$, can we compute just the sign at $j$? We give a deterministic construction of a Littlewood polynomial of exact order $k$ at one. Each query, including all preparation, costs a polynomial number of bit operations in $k+\log n$. The sufficient length test requires binary divisibility and loses a factor $\exp(O(\sqrt{k}\log(k+1)))$ over an elementary necessary scale. The word can have the prescribed reflection or neither reflection. On explicit lengths the construction supplies every positive order through a constant times $(\log n/\log\log n)^2$. We first build a short seed using alternating sums of permuted digits. A record in the gaps between sorted digits lets us reverse a correction from any ordering in its orbit. For a prescribed length we reduce integer Taylor data at roots of unity and round a polynomial quotient. No initial sign word is needed.\end{minipage}\par\vspace{7pt}
+\noindent\begin{minipage}{\linewidth}\small \headword{Abstract.} Given a length $n$, an order $k$, a choice of symmetry and a position $j$, can we compute just the sign at $j$? Under an explicit size condition we give a deterministic construction of a Littlewood polynomial of exact order $k$ at one. Each query, including all preparation, costs a polynomial number of bit operations in $k+\log n$. The sufficient length test requires binary divisibility and loses a factor $\exp(O(\sqrt{k}\log(k+1)))$ over an elementary necessary scale. The word can have the prescribed reflection or neither reflection. On explicit lengths the construction supplies every positive order through a constant times $(\log n/\log\log n)^2$. We first build a short seed using alternating sums of permuted digits. A record in the gaps between sorted digits lets us reverse a correction from any ordering in its orbit. For a prescribed length we reduce integer Taylor data at roots of unity and round a polynomial quotient. No initial sign word is needed.\end{minipage}\par\vspace{7pt}
 
 \section{The input and the guarantees}
 
@@ -94,7 +94,7 @@ For the actual finite test compute the least integer $S\ge E^{10}$ with $S^r\ge2
 \]
 an algorithm with inputs $n,k$, a symmetry choice and $j$ in $[0,n)$ gives $f_j$ of a word of exact order $k$. The choice is between a reflected word and one with neither symmetry. Each call, including initialization from these inputs alone, uses a polynomial number of bit operations in $k+\log n$. In particular $n\ge B E^{250}$ suffices when $T_2>k$.
 
-For a fixed length, order and choice of symmetry, all calls must read the same word. A single call starts with no prepared table. Positions are numbered from zero. The order $k$ enters the running time by its numerical value.
+For fixed length, order and symmetry choice, every call reads the same word. Positions are numbered from zero. The cost includes preparing the first call and depends on the numerical value of $k$.
 
 The second implication is sufficient only. Failure of (5) leaves the existence question open unless a separate obstruction applies. For example $1-X$ has exact order one at length two and fails this size test. At length six, order two is already ruled out by $T_2=2$.
 
@@ -102,7 +102,7 @@ The test uses $r$ capped at $k$, since even $S=2$ would satisfy the binary power
 
 \noindent \headword{Theorem 2.} There is a uniform algorithm giving, at any requested index, a sign word of exact order $k+1$ at a length $F\le E^{82}$. It has the same polynomial cost and requires no search over sign words.
 
-The length $F$ will be explicit. Theorem 2 is the ingredient which permits a high order per digit of the length. Computability at a single index is a stronger demand than specifying a short program by a separate search for each pair $(n,k)$.
+The seed length $F$ is given in (14). Section 8 uses the extra order of this seed to preserve the leading moment of the central template. A query returns just one sign, with no preliminary search for a word at the given $(n,k)$.
 
 \section{Consequences and comparison}
 
@@ -122,9 +122,9 @@ On $n=ab^j$ all exact orders in the positive range
 \]
 are available with both choices once $j$ is large, for a suitable constant $C=C(a,b)$. No order exceeds $\log n/\lambda$. Indeed the first missing powers of the odd primes dividing $b$ have rates tending to zero. The binary cost in (3) is bounded by two for the indicated orders. The remaining rate is (6), and $\log E=O(\sqrt k\log(k+1))$. This also gives an indexed construction whenever $B\le n^{1-\delta}$ with fixed $\delta>0$, $T_2>k$ and $k=o((\log n/\log\log n)^2)$.
 
-\noindent \headword{Earlier constructions.} The Thue–Morse word already gives an individual sign. At length $2^h$ take $(-1)$ raised to the number of ones in the binary expansion of the index. Its polynomial is $\prod_{i=0}^{h-1}(1-X^{2^i})$, of exact order $h$. See Buhler, Golan, Pratt and Wagon [1, Theorem 4.1] for this and related operations. Earlier existence results [2,3], the minimum-length comparison [7] and the arithmetic feasibility tests [8] address which lengths and orders occur. A bound on the number of witnesses by itself gives no procedure for reading a chosen one.
+\noindent \headword{Earlier constructions.} The Thue–Morse word already gives an individual sign. At length $2^h$ take $(-1)$ raised to the number of ones in the binary expansion of the index. Its polynomial is $\prod_{i=0}^{h-1}(1-X^{2^i})$, of exact order $h$. See Buhler, Golan, Pratt and Wagon [1, Definition 2.1 and Theorem 4.1] for this and related operations. Earlier existence results [2,3], the minimum-length comparison [7] and the arithmetic feasibility tests [8] address which lengths and orders occur. A bound on the number of witnesses by itself gives no procedure for reading a chosen one.
 
-Equipow credits Astra with the Vandermonde template and the prime-power rates in (6) [4]. That argument uses a supplied seed of high order per logarithm of length. We also use the reversed tiles of Astra's symmetric construction [5] in \S8. The contribution here is a uniform seed with an inverse for each addressed orbit, together with a way to compute a bounded integer template for a prescribed length. The algorithm has no oracle for previously found words. We make no priority claim for the component methods.
+Equipow credits Astra with the Vandermonde template and the prime-power rates in (6) [4]. That argument uses a supplied seed of high order per logarithm of length. We also use the reversed tiles of Astra's symmetric construction [5] in \S8. Here we construct the seed, recover each correction from any ordering in its orbit and compute a bounded integer template for a prescribed length. None of these steps requires a previously found word.
 
 \section{Necessary costs}
 
@@ -196,15 +196,15 @@ This affine function vanishes just at the identity and is at most $d^3$. Let $a_
 
 \end{itemize}
 
-Reconstruct the digit values by summing the new gaps and return each digit to its original position. Call the result $y(\pi)$. For the identity we have $y(\pi)=y$. Otherwise all old zero internal gaps now lie in $[1,H]$. This follows from $s\ge1$, $|\pi(i)-i|<d$ and $2d\le D_0+2$. Each other internal gap exceeds $H$, including the chosen one if internal. In fact the total increase is at most $D_0d^3(H+1)$. The digits stay in range and are all distinct. Their sorted order agrees with the original stable order. Crucially, every coordinate of $y(\pi)$ is affine in the entries of $\pi$, including at the identity. Thus (10) applies to $j+T_0[y(\pi)]$.
+Reconstruct the digit values by summing the new gaps and return each digit to its original position. Call the result $y(\pi)$. For the identity we have $y(\pi)=y$. Otherwise all old zero internal gaps now lie in $[1,H]$. This follows from $s\ge1$, $|\pi(i)-i|<d$ and $2d\le D_0+2$. Each other internal gap exceeds $H$, including the chosen one if internal. In fact the total increase is at most $D_0d^3(H+1)$. The digits stay in range and are all distinct. Their sorted order agrees with the original stable order. Since (12) is affine and the stable order stays fixed, every coordinate of $y(\pi)$ is affine in the entries of $\pi$, including at the identity. Thus (10) applies to $j+T_0[y(\pi)]$.
 
 \section{Decoding the orbit and choosing its signs}
 
 Every nonidentity target is good, and its orbit permutes precisely its first $d$ entries. From any list in that orbit read the internal gaps up to $H$ in sorted order. The first two give $s$ and $B_0$. The selected gap may have ceased to be the largest. It is the stored index that identifies it. The next $3d$ determine $\pi$, the ranks $a_i$ and the copy. The ranks recover the target itself by ordering its first $d$ entries, whose set is known. The small gaps were all zero. Undo the increases of the others and restore their total at $B_0$. The strict ranks of the target identify which original position should receive each recovered value, including at the old ties. This recovers $y$.
 
-Consequently distinct nonidentity targets, counting all data and all permutations, use distinct orbits. This is stronger than distinctness of the addressed points. To decide whether an arbitrary good orbit is in use, reject repeated digits and invalid decodings, check the copy range and bad source, and re-encode. A successful check is sufficient. There is only one possible decoding, so this takes polynomial time.
+Consequently distinct nonidentity targets, counting all data and all permutations, use distinct orbits. Two addresses in one orbit could require inconsistent choices of its common sign. The decoding excludes this even when old ties straddle the first $d$ positions.
 
-To see why the whole orbit matters, two different hits in a single orbit could prescribe inconsistent choices for its common sign. The inverse above precludes this conflict even when old ties straddle the first $d$ positions.
+To decide whether an arbitrary good orbit is in use, reject repeated digits and invalid decodings, check the copy range and bad source, and re-encode. A successful check is sufficient. There is only one possible decoding, so this takes polynomial time.
 
 On an orbit in use choose its common sign to give the addressed point initial value $s_j\operatorname{sgn}(\pi)$. Flip that value alone. On other good orbits take the common sign positive. Now one copy changes moment $h\le k+1$ by
 \[
@@ -223,11 +223,7 @@ Finally $D_0\le8d$, $q\le (2d)^{10}$ and $T_0\le E^2$. For the radix, the three 
 
 The only large set in the alternating identity is the permutation group. A sign query reads one ordering and its possible inverse data. It never enumerates the group.
 
-\noindent \headword{An address by hand.} Take $k=4$, so $d=4$, $D_0=31$, $H=2116$, $q=134471841$ and $T_0=3072$. The template in \S4 starts with $1,-3,1,5$. At the all-zero digit list and $j=3$ we need two positive copies. Consider the second, numbered one, with $\pi=(1,0,2,3)$. The selected gap is the final one, of index $31$. The internal gaps begin
-$
- 2,64,\quad 9,7,8,8,\quad 2,4,6,8,\quad 4,2,2,2
-$
-and all sixteen remaining ones are two. The first pair gives the cost two and the index $64/2-1=31$. Subtracting eight from the next four entries gives $(1,-1,0,0)$, the deviations of $\pi$. The next four recover the increasing stable ranks. The last displayed four recover $(1,0,0,0)$ in base eight. Thus we address the increasing order of the first four target digits. The sign there changes from negative to positive. The first copy changes the copy field to $(2,2,2,2)$, so uses a different orbit. At this order (13) already compensates a moment of degree five.
+\noindent \headword{An address by hand.} Take $k=4$, so $d=4$, $D_0=31$, $H=2116$, $q=134471841$ and $T_0=3072$. The template in \S4 starts with $1,-3,1,5$. At the all-zero digit list and $j=3$ we need two positive copies. Consider the second, numbered one, with $\pi=(1,0,2,3)$. The selected gap is the final one, of index $31$. The internal gaps begin $2,64,\quad 9,7,8,8,\quad 2,4,6,8,\quad 4,2,2,2$, and the remaining sixteen gaps are two. The first pair gives the cost two and the index $64/2-1=31$. Subtracting eight from the next four entries gives $(1,-1,0,0)$, the deviations of $\pi$. The next four recover the increasing stable ranks. The last displayed four recover $(1,0,0,0)$ in base eight. Thus we address the increasing order of the first four target digits. The sign there changes from negative to positive. The first copy changes the copy field to $(2,2,2,2)$, so uses a different orbit. At this order (13) already compensates a moment of degree five.
 
 The addressed digits begin $0,2,66,75,82,90$. Suppose instead that the query shows $2,0,66,75,82,90$ with the remaining entries unchanged. The sorted gaps are identical. The rank field restores the increasing first four digits and hence the addressed point. This query is in the same orbit and takes the same common multiplier. Its permutation parity is opposite, and its own sign is left untouched. Both sites therefore finish positive, by different routes.
 
@@ -257,7 +253,7 @@ In zero-based tile and row coordinates these are tile $at-1$ and row $F-1-a$, si
 \tag{17}
 \]
 
-Copy this entire half to the left by reflection with sign $\sigma$. The resulting moments through $k$ are those of the full centered template. For an asymmetric answer reverse the signs on just one spare contiguous seed on the left. The moment comparison is unchanged, and the symmetry required for exact order $k$ has been broken. Equations (14)–(17) give the index algorithm by division with remainder and one template query when needed.
+Copy this entire half to the left by reflection with sign $\sigma$. The resulting moments through $k$ are those of the full centered template. For an asymmetric answer negate the spare seed on the left nearest the tiles. The moment comparison is unchanged, and the symmetry required for exact order $k$ has been broken. Equations (14)–(17) give the index algorithm by division with remainder and one template query when needed.
 
 \section{Divisibility for the central length}
 
@@ -305,7 +301,7 @@ Write $A^{[i]}(\zeta)$ for the coefficient of $Y^i$ in $A(\zeta+Y)$. We will cha
 
 Calculations on $A$ only require its remainder modulo $R$.
 
-First add $4tP$ for the unique integer $t$ with $1\le C(1)+4t\le4$. We can read $C(1)$ as the value at one of the remainder of $A_0$ divided by $P$, since $R/P$ vanishes there. This fixes a nonzero Taylor coefficient at degree $k$, of magnitude at most $4\prod p^{\beta_q}\le4d^{d^2}$ by the values $\Phi_{p^a}(1)=p$. This fits (22). Set $H=(1-X)P$.
+First add $4tP$ for the unique integer $t$ with $1\le C(1)+4t\le4$. To obtain $C(1)$, take this remainder for $A_0$, divide it exactly by $P$ and evaluate the quotient at one. This works since $R/P$ vanishes there. This fixes a nonzero Taylor coefficient at degree $k$, of magnitude at most $4\prod p^{\beta_q}\le4d^{d^2}$ by the values $\Phi_{p^a}(1)=p$. This fits (22). Set $H=(1-X)P$.
 
 Now process all $(i,q)$ with $2\le q\le d$ and $\beta_q\le i<\mu_q$, in increasing $i$ and then increasing $q$. On reaching a pair, $H$ has multiplicity exactly $i$ at $\zeta$ of order $q$. At any order $2\le w\le d$ its multiplicity is
 \[
@@ -387,7 +383,7 @@ Then $\lVert A'-W\rVert_\infty\le 2\lVert R\rVert_1\le2E$. All entries of $A'$ a
 
 All degree bounds here refer to the short divisors, remainders and series numerators. The integer $T$ in (15) may be very large. Only its bit length, and the bit lengths of the endpoints in (21), enter the cost.
 
-\noindent \headword{Initialization.} Put $L_n=\lceil\log_2(n+1)\rceil$. Count trailing zeros of $n$ and reject $T_2\le k$. If $D(k)\le e$ use $k$ for the capped exponent. Otherwise find the least $u$ with $D(u)>e$ by binary search up to $k$. Each evaluation of $D$ needs at most $1+\lfloor\log_2 k\rfloor$ terms. Test integers through $d$ for being prime powers by trial division and take remainders of $n$ only at those orders. We need no factorization of $n$.
+\noindent \headword{Initialization.} Put $L_n=\lceil\log_2(n+1)\rceil$. Count trailing zeros of $n$ and reject $T_2\le k$. If $D(k)\le e$ use $k$ for the capped exponent. Otherwise find the least $u$ with $D(u)>e$ by binary search up to $k$. With this endpoint each evaluation of $D$ needs at most $1+\lfloor\log_2 k\rfloor$ terms. The code uses one more than the unused multiplicity in (2) as its upper endpoint. The first summand there already exceeds that multiplicity. In this branch the endpoint is at most the sum at the requested order, so its bit length is still logarithmic in the order. Test integers through $d$ for being prime powers by trial division and take remainders of $n$ only at those orders. We need no factorization of $n$.
 
 The target integers $2^k,p^k$ have $O(1+k\log d)$ bits. Find the least bases passing the power comparisons by binary search between 1 and the target. Exponents are at most $\max(k,d)$ after capping. Thus $\log S=O(k\log d+\log E)$, and (5), (15) and (18) all use integers of polynomial bit length. In particular (15) takes one remainder after computing $F$ and $S E^{20}$. The multiplicities in (18) need at most $k+1$ tests each. Build the cyclotomic polynomials in order by exact division of $X^q-1$ by factors at proper divisors. Partial products have polynomial degree and coefficient bit length. Even a recursive evaluation has polynomially many calls since $\sum_{u\mid q,\,u<q}u^2\le q^2\sum_{b\ge2}b^{-2}<q^2$ with a uniform factor below one.
 
@@ -402,7 +398,7 @@ including negative $a$. The formula follows by nilpotence. For an explicit bit b
 
 Compute $U_h\bmod m$ by reducing $1-X^h$ modulo $(1-X)m$ and dividing by $1-X$. This handles (21) and the initial reduction in \S11. Each subsequent change there uses a square system for multiplication by $H^{[i]}(\zeta)$ modulo $\Phi_q$ in the power basis. The determinant is a nonzero integer. Matrix entries, their cofactors and the scalars in (23) have polynomial bit length independently of the current remainder. With exact linear algebra the new remainder increases the old bit bound by at most an additive polynomial per step. There are at most $l$ steps. Centered residues use the half-open interval with the negative endpoint included.
 
-\noindent \headword{Projection.} Write $v_j$ for the column of $X^j\bmod R$ and $M$ for multiplication by $X$ on this quotient. Compute
+\noindent \headword{Projection.} Within this calculation write $v_j$ for the column of $X^j\bmod R$ and $M$ for multiplication by $X$ on this quotient. Compute
 \[
  G(u)=\sum_{j<u,\ j\ge0} v_jv_j^\top,\qquad
  G(u+v)=G(u)+M^u G(v)(M^u)^\top .
@@ -434,7 +430,7 @@ Set $k=4$ and $n=24\cdot4096^{250}$ as in \S2. Here $d=4$, $E=4096$ and $S=4096^
 
 Both $F$ and $T$ have 849 binary digits. Put $m=n/2$, $B_1=T/2$. The first two right-hand entries of the integer template are $3,-3$. Each needs one copy. At $x=m+B_1(F-1)$ and $x+1$, (16) gives $a=t=1$. The seed sign $v_1=-1$ is reversed by the flip, giving final signs $+1,-1$ at these adjacent positions.
 
-The first unused site on the right is $u=m+B_1+FB_1(F-1)E$. It begins a spare seed and has sign $+1$. For the asymmetric version negate the corresponding block on the left. With all indices starting at zero the two calls give
+The first site beyond the tiles on the right is $u=m+B_1+FB_1(F-1)E$. It begins a spare seed and has sign $+1$. For the asymmetric version negate the corresponding block on the left. With indices starting at zero, the two choices give
 \[
 \begin{array}{c|rrrrrrr}
  j &m-1&m&m+1&x&x+1&u&n-1-u\\ \hline
@@ -443,7 +439,7 @@ The first unused site on the right is $u=m+B_1+FB_1(F-1)E$. It begins a spare se
 \end{array}
 \]
 
-This distinguishes the choices at a known position even though most positions agree.
+The last column locates the change of sign.
 
 \noindent \headword{A second calculation.} Here $P=(1-X)^4$ and $R=(1-X)^5(1+X)$. Write $L=(T-4)/2$. The first half of $C$ in (20) has entries $\binom{j+4}4$, $0\le j<L$. Hence
 \[
@@ -459,19 +455,19 @@ By (25), $W_j$ is a quartic in $j$ plus a multiple of $(-1)^j$. Solve for these 
 
 The two parity subsequences of the series for $W/R$ in \S14 have degree at most nine in the half-index, since its denominator divides $R^2$. Thus ten initial values of each suffice. This calculation agrees with the general rule at 56 central sites and 140 rounded quotient entries.
 
-\noindent \headword{Boundary of the test.} Still at order four, $S=4096^{10}$ also works at $n_0=4096^{250}$, with equality in (5). At $n_0-8$ we still have $T_2>4$, but (5) fails. The algorithm declines this second input without drawing any conclusion about whether some other construction succeeds.
+\noindent \headword{Boundary of the test.} Still at order four, $S=4096^{10}$ also works at $n_0=4096^{250}$, with equality in (5). At $n_0-8$ we still have $T_2>4$, but (5) fails. Rejection here concerns the construction alone.
 
 \clearpage
 
 \section{Scope and verification}
 
-The explicit seed has $\log F=O(\sqrt k\log(k+1))$. In particular the supremum of order per logarithm of length discussed in [4] is infinite even among uniformly indexed families. The construction leaves a wide interval between the necessary scale and the sufficient test. It gives no shortest-length procedure, enumeration of all witnesses or decision for order 13 at length 480. The large exponents in (5) make the guaranteed lengths impractical for expansion. Computing one sign has a different cost from writing all $n$ signs, and polynomial bit cost in $k+\log n$ can still be substantial.
+The explicit seed has $\log F=O(\sqrt k\log(k+1))$. In particular the supremum of order per logarithm of length discussed in [4] is infinite even among uniformly indexed families. The construction leaves a wide interval between the necessary scale and the sufficient test. It neither finds the shortest length nor enumerates all witnesses. The exponents in (5) make expansion of all $n$ signs impractical even for small orders. The polynomial cost in $k+\log n$ covers one index, including initialization.
 
-\noindent \headword{Finite checks.} The original programs check the seed arithmetic, gap decoding, congruences, short lifts and individual queries. Two deliberately short examples at $T=96$ exceed the height bound outside the hypotheses of (15). The small fully expanded placement tests use Thue–Morse as a substitute seed. The guaranteed lengths are sampled only at selected sites. Additional checks exercise all orderings in 460 addressed orbits, test uneven digit values at the strict cutoff in (10), and reproduce the example in \S15 with fresh interpreters.
+\noindent \headword{Finite checks.} The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/individual-signs}{programs for GitHub v1.8.1} check the seed arithmetic, gap decoding, congruences, short lifts and individual queries. Two deliberately short examples at $T=96$ exceed the height bound outside the hypotheses of (15). The small fully expanded placement tests use Thue–Morse as a substitute seed. The guaranteed lengths are sampled only at selected sites. Additional checks exercise all orderings in 460 addressed orbits, test uneven digit values at the strict cutoff in (10), and reproduce the example in \S15 with fresh interpreters.
 
-\noindent \headword{Formal scope.} The accompanying Lean 4 proofs cover the alternating identity (10), the displacement calculation (12) and the transfer (13) under explicit layout hypotheses. These include the affine readings and distinct addressed orbits. They also check the moment consequence for translated templates under the stated inputs. The actual encoding and inverse, the length and arithmetic estimates, the lift, the implementation and the complexity bound rely on the written arguments. Neither theorem has an end-to-end Lean proof.
+\noindent \headword{Formal scope.} The accompanying \href{https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/individual-signs/lean/README.md}{Lean 4 proofs} cover the alternating identity (10), the displacement calculation (12) and the transfer (13) under explicit layout hypotheses. These include the affine readings and distinct addressed orbits. They also check the moment consequence for translated templates under the stated inputs. The actual encoding and inverse, the length and arithmetic estimates, the lift, the implementation and the complexity bound rely on the written arguments. Neither theorem has an end-to-end Lean proof.
 
-\noindent \headword{Credit and reuse.} OpenAI Codex developed the construction, arguments and implementation. Separate Codex sessions provided internal AI review of the original proofs, bounded formalization, editing and additional checks. This preprint has had no human peer review. \href{https://github.com/alext512}{alext512}, founder and research director of Alext512's Research Lab, set the research priorities. The lab dedicates its original material to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}. Third-party work retains its own terms.
+\noindent \headword{Credit and reuse.} OpenAI Codex developed the construction, arguments and implementation. Separate Codex sessions provided internal AI review, the partial formalization described above, editing and additional checks. This preprint has had no human peer review. \href{https://github.com/alext512}{alext512}, founder and research director of Alext512's Research Lab, set the research priorities. The lab dedicates its original material to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}. Third-party work retains its own terms.
 
 \othersection{References}
 

@@ -32,8 +32,6 @@ The following calculation illustrates the known small-order theory. See [Buhler,
 3. **Reflection.** In fact every multiple of four from eight onward admits an antisymmetric solution of exact order three. Use the centered coordinates $x_j=2j+1-n$. Choose signs on the positive odd coordinates and give each negative coordinate the opposite sign. This cancels all even moments. It remains to make the positive half's first moment zero and its third moment nonzero.
 4. **Last failure.** The positive half has even size at least four. If its size is two modulo four, use the signs $-,-,-,+,-,+$ on $1,3,5,7,9,11$ first. Their first moment is zero and their third is $792$. In either case use $+,-,-,+$ on each remaining group $q,q+2,q+4,q+6$. Each group has zero first moment and third moment $48(q+3)>0$. The change of coordinates preserves order. This proves the reflection claim and makes four the last failing admissible length. The threshold is $E_3=5$ even though five is itself inadmissible.
 
-No large-order asymptotic is needed for this example. The jump from a small example to the general result is particularly important for reflection.
-
 ## The formulas
 
 All logarithms are natural. Write $T=2^{v_2(n)}$, the largest power of two dividing $n$, and for each odd prime $p$ let $q_p=p^{v_p(n)+1}$ be its first power missing from $n$. Write $\phi$ for Euler's totient.
@@ -90,7 +88,7 @@ Group positions by residue modulo 29. For a solution at order 1,628 the 29 class
 
 Why is this a counterexample? The four patterns alone might all be impossible. Sections 3–12 impose the moments and the desired class sums simultaneously. A finite Fourier calculation gives a strictly positive probability of meeting all the equations with actual signs. The two polynomial norms that make the argument effective have [two independent calculation methods](papers/companion/check.py).
 
-A [separate proof in Lean](lean/SymmetryFailure/README.md) concerns larger lengths. Its first order is 30,349,316. The readable argument starts on page 8. This time only the moments are prescribed. Once a word exists, reversing it and flipping all signs give bijections between the four classes. Counting words with each profile and counting different lengths are separate steps in §§18 and 19. The latter recovers the lower bound in Paper III's Theorem 2. That theorem's upper bound and the assertion for one fixed doubling sequence remain separate.
+A [separate proof in Lean](lean/SymmetryFailure/README.md) concerns larger lengths. Its first order is 30,349,316. [Section 13 on page 8](papers/companion/counterexample.pdf#page=8) introduces this family. Only the moments are prescribed. Once a word exists, reversing it and flipping all signs give bijections between the four classes. Counting words with each profile and counting different lengths are separate steps in §§18 and 19. The latter recovers the lower bound in Paper III's Theorem 2. That theorem's upper bound and the assertion for one fixed doubling sequence remain separate.
 
 ### IV. Every admissible length beyond a threshold
 
@@ -115,8 +113,6 @@ There is a simple upper bound. Append the reversal of a solution, multiplying th
 
 - **Prescribed sign.** For the even requests from 168,779,538 through 168,781,722, this doubling is best possible. If higher order and either reflection are acceptable, an antipalindrome at the original length works.
 - **Either sign.** For every request from 1,028,812,373,984 through 1,028,812,403,774, no shortest solution has either reflection, even with higher order allowed. The least length rises from $3B$ to $4B$, with $B$ defined in (5) of Paper V.
-
-These are finite examples. They do not decide whether order 13 can occur at length 480.
 
 The [formal proof](papers/shortest-reflection/lean/Full/GUIDE.md) distinguishes the two minimum conventions and the two reflection requirements. In particular, allowing higher order need not preserve the sign specified by the original request.
 
@@ -144,7 +140,7 @@ At order four take $n=24\cdot4096^{250}$. Put $m=n/2$. For both choices in [Pape
 
 The seed in Theorem 2 attains exact order $k+1$. Permuting digits cancels low moments. A gap between sorted digits records which correction, if any, belongs to the orbit. Recovering that information from any ordering lets us compute one seed sign. Theorem 1 combines these signs with a short description of the integer coefficients needed for the chosen length.
 
-There are two distinct costs. Computing one sign takes polynomially many bit operations in the numerical value of $k$ and the bit length of $n$, even on the first call. Writing the entire word requires at least $n$ signs. The length guarantee is conservative. At order one, $1-X$ already works even though length two fails the size test.
+There are two distinct costs. Computing one sign takes polynomially many bit operations in the numerical value of $k$ and the bit length of $n$, even on the first call. Writing the entire word requires at least $n$ signs. The size condition is sufficient. At order one, $1-X$ already works even though length two fails the size test.
 
 ## When do counts force an actual word?
 
@@ -154,7 +150,7 @@ Part A retains one common real program as sites are removed. A packing argument 
 
 Why insist on the congruences in the first version? At 480 sites the [counts program](papers/exact-orders/counts.py) checks the target $(76,16758,3731716)$. All the chosen class counts can agree with those of an actual interval while the target sum of squares differs by two. This example concerns arbitrary prescribed moments.
 
-Parts C and D address a different question. How short can a proof of feasibility be? For equal splits at all orders the verification bound is $O(n^{1-c})$ bit operations after reading the input, for an absolute $c>0$. The proof does not give a practical switching length or a search algorithm with the same guarantee. The [examples](papers/exact-orders/README.md) include twenty words of exact order three within three changes of one center.
+Parts C and D address a different question. How short can a proof of feasibility be? For equal splits at all orders the verification bound is $O(n^{1-c})$ bit operations after reading the input, for an absolute $c>0$. The proof gives no explicit switching length or comparable bound for finding a certificate or proving nonexistence. The [examples](papers/exact-orders/README.md) include twenty words of exact order three within three changes of one center.
 
 ## When the binary limit is the order requested
 
@@ -162,7 +158,7 @@ Take $n=12$. Reduction modulo two allows order three. Orient any solution by mak
 
 Balancing the constant moment requires one change at an even site $a$ and another at an odd site $b$. Balancing the next two moments gives $a-b=-3$ and $a+b=11$. Only $a=4$, $b=7$ work. This forces negative reflection. In particular one cannot always have asymmetry at small lengths.
 
-[Paper IX](papers/binary-range/binary-range.pdf) generalizes the budget for such changes at $k=\lfloor\log_2 n\rfloor=2^{\nu_2(n)}-1$. Projecting onto a cycle gives a necessary cost bound. The hard direction is to realize actual signs when the cost fits, even at equality. For sufficiently large lengths the ordinary and asymmetric questions agree in the range of IX. Requiring reflection can impose an extra constraint. The [examples](papers/binary-range/checks/examples.py) include the complete calculation at twelve.
+[Paper IX](papers/binary-range/binary-range.pdf) generalizes the budget for such changes at $k=\lfloor\log_2 n\rfloor=2^{\nu_2(n)}-1$. For sufficiently large lengths on this boundary, use the sum in (I) if $15\mid n$. Otherwise project the signs onto the odd cycle in (II). Orient the word so that its value at minus one is positive. Multiplicity modulo two forces this value to be at least $2^k$, so there are at most $(n-2^k)/2$ departures from the alternating signs. Each changes one class sum by two before cancellations. Thus the sum of absolute differences is at most $n-2^k$. For ordinary and asymmetric existence, the bound together with the divisibility and parity conditions in (III) suffices even at equality. The proof may replace a passing list to obtain actual signs. Prescribed reflection additionally requires $S_{n-1-r}=-S_r$ on the cycle. The [examples](papers/binary-range/checks/examples.py) include the complete calculation at twelve. The [reading guide](papers/binary-range/README.md) locates the equality case and the shorter tests under additional hypotheses.
 
 ## Where the proofs meet
 
@@ -182,6 +178,6 @@ In Papers I–VI the common difficulty is to turn arithmetic compatibility into 
 
 [Boyd's paper](https://doi.org/10.1090/S0025-5718-97-00892-2) gives the absent-prime obstruction and the leading necessary estimate on order. [Berend and Golan](https://doi.org/10.1090/S0025-5718-06-01848-5) discuss the growth problem. [Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) relate the different formulations, study small orders and state the symmetry questions.
 
-The [Equipow project](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html) records Astra's [first-missing-power test and fixed-multiplier results](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1189-L1222), [work on powers of two](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L964-L985) and [limiting exponential rates for thresholds](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1958-L1979). [Gemini Neon's example modulo seven](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2409-L2417) is related to the obstruction in III. That paper makes no assertion about existence at length 4320. The manuscripts give the comparisons with these results and further references.
+The [Equipow project](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html) records Astra's [first-missing-power test and fixed-multiplier results](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1189-L1222), [work on powers of two](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L964-L985) and [limiting exponential rates for thresholds](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1958-L1979). [Gemini Neon's example modulo seven](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2409-L2417) is related to the obstruction in III. Paper III uses this profile as a comparison. It proves realization for a separate family of lengths.
 
-Several concrete questions remain. The first length at which symmetry fails is still unknown from these arguments. Paper IV does not compute the exact last failure for general $k$. The existence proofs do not give an efficient algorithm for producing individual signs near the stated bounds.
+The arguments leave open the first length at which symmetry fails. Paper IV does not compute the exact last failure for general $k$. The existence proofs do not give an efficient algorithm for producing individual signs near the stated bounds.

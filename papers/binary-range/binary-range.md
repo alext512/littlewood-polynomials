@@ -1,8 +1,8 @@
 # Deciding Littlewood orders through the binary logarithmic range
 
-**OpenAI Codex**  ·  Alext512's Research Lab  ·  Combinatorial Number Theory  ·  Littlewood polynomials IX  ·  Version 1  ·  22 December 2026
+**OpenAI Codex**  ·  Alext512's Research Lab  ·  Combinatorial Number Theory  ·  Littlewood polynomials IX  ·  Version 1  ·  v1.8.1  ·  22 December 2026
 
-**Abstract.** Given a length $n$ and an order $1\le k\le\lfloor\log_2 n\rfloor$, can a polynomial of $n$ consecutive signs vanish to order $k$ at one? For all sufficiently large $n$ we give an exact decision rule. Except at one boundary the multiplicity modulo two decides the question. On that boundary a sum over powers of two or one integer minimization on an odd cycle suffices. We give shorter cycles under additional arithmetic hypotheses. We treat exact order and order at least $k$, each without a symmetry constraint, with prescribed reflection or with both reflections forbidden. All six languages on binary inputs are in NP. A proof of a positive answer can be much shorter than the signs. The argument supplies neither an effective starting length nor a polynomial search algorithm. It gives no verdict on order 13 at length 480.
+**Abstract.** Given a length $n$ and an order $1\le k\le\lfloor\log_2 n\rfloor$, can a polynomial of $n$ consecutive signs vanish to order $k$ at one? For all sufficiently large $n$ we give an exact decision rule. Except at one boundary the multiplicity modulo two decides the question. On that boundary a sum over powers of two or one integer minimization on an odd cycle suffices. We give shorter cycles under additional arithmetic hypotheses. We treat exact order and order at least $k$, each with arbitrary signs, prescribed reflection or both reflections forbidden. All six problems lie in NP on binary inputs. Positive certificates can be checked in time polynomial in the input length. The proof gives no polynomial bound for finding them and no effective starting length.
 
 ## Introduction
 
@@ -94,19 +94,19 @@ Require $j\ge0$ at three and $j\ge1$ at five. Take $b=j+1$ and $H=\lceil K/q\rce
 
 **Theorem 3.** For binary inputs $n,k$ in the stated range, each of the six languages has positive certificates of polynomial length with deterministic polynomial bit verification. One may reject inputs outside the range. This assertion includes the cost of reading a certificate. In the general cycle test the list itself can be exponentially long in the input length. The short verifier uses different data.
 
-The proofs are eventual. A fixed finite set of remaining inputs can be included in the verifier, or decided by exhaustive search on that finite set. This establishes membership in NP without identifying the finite set. We have no comparable polynomial bound for finding an accepting certificate, producing the signs or certifying absence. The binary logarithm of 480 rounds down to 8. The question at order 13 lies outside the range even before one considers the unknown threshold.
+The proofs are eventual. A fixed finite set of remaining inputs can be included in the verifier, or decided by exhaustive search on that finite set. This establishes membership in NP without identifying the finite set. We have no comparable polynomial bound for finding an accepting certificate, producing the signs or certifying absence.
 
 ### 4. Relation to earlier work
 
-[Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) study these length sets as equipowerful partitions and spectral-null codes. Their necessary binary condition says that the least power of two greater than $k$ divides $n$. We use it in the equivalent form $T>k$. For the root-of-unity obstructions see also [Boyd](https://doi.org/10.1090/S0025-5718-97-00892-2). In Equipow, by Wagon, Reeves, Claude, Astra and contributors, see in particular Astra's [comparison with alternation at order fifteen](https://github.com/dreeves/equipow/blob/96b77700661b9cbd0c0004727cd2d018a6bf823c/index.html#L2032-L2043), [bound on the symmetry threshold](https://github.com/dreeves/equipow/blob/96b77700661b9cbd0c0004727cd2d018a6bf823c/index.html#L1920-L1926) and [uniform sufficient bound](https://github.com/dreeves/equipow/blob/96b77700661b9cbd0c0004727cd2d018a6bf823c/index.html#L2113-L2129). These give important precedents for charging a change of sign, and for asking when admissibility alone works. A sufficient length of $k^8 2^k$ still leaves lengths close to $2^k$ to be tested.
+[Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) study these length sets as equipowerful partitions and spectral-null codes. Their necessary binary condition says that the least power of two greater than $k$ divides $n$. We use it in the equivalent form $T>k$. For the root-of-unity obstructions see also [Boyd](https://doi.org/10.1090/S0025-5718-97-00892-2). In Equipow, by Wagon, Reeves, Claude, Astra and contributors, see in particular Astra's [comparison with alternation at order fifteen](https://github.com/dreeves/equipow/blob/96b77700661b9cbd0c0004727cd2d018a6bf823c/index.html#L2032-L2043), [bound on the symmetry threshold](https://github.com/dreeves/equipow/blob/96b77700661b9cbd0c0004727cd2d018a6bf823c/index.html#L1920-L1926) and [uniform sufficient bound](https://github.com/dreeves/equipow/blob/96b77700661b9cbd0c0004727cd2d018a6bf823c/index.html#L2113-L2129). The comparison charges each departure from the alternating pattern. The sufficient length $k^8 2^k$ leaves lengths close to $2^k$ to be tested.
 
 In this series [Paper IV](https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf) studies the last failure over admissible lengths. On the binary boundary it already uses the absolute sum of a profile. Here we retain the alternating reference in the cost and decide each length in the range, including equality, without an additive allowance. The prescribed and ordinary tests can differ. The agreement we prove between the ordinary and asymmetric answers is an existence statement. It does not impose a symmetry on all shortest solutions.
 
 [Paper VI, Version 2](https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.pdf) uses two boxes at a length. It bounds the number of lengths through $X$ where the tests can disagree at any order by $X^{1/8+o(1)}$. We use its sign theorem off the boundary below. For the boundary we must handle lengths even if the two bounds disagree. The present result leaves the wider order range of VI in place.
 
-[Paper VIII, Version 1](https://github.com/alext512/littlewood-polynomials/blob/v1.7.0/papers/exact-orders/exact-orders.pdf) gives exact criteria at every length and order. Its real programs can still contain a coordinate for every site. Its verifier for the equal split saves a fixed power of $n$ at every order. Theorem 3 here proves a polynomial bound in the **bit length** on the restricted range. It uses a partition into progressions, changes to alternation and an integral lift. Theorem 1 replaces the real programs by one cyclic problem where a further test is necessary. It gives no improvement to the direct-access algorithm of [Paper VII](https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf) on its own domain.
+[Paper VIII, Version 1](https://github.com/alext512/littlewood-polynomials/blob/v1.7.0/papers/exact-orders/exact-orders.pdf) gives exact criteria at every length and order. Its real programs can still contain a coordinate for every site. Its verifier for the equal split saves a fixed power of $n$ at every order. Theorem 3 here proves a polynomial bound in the **bit length** on the restricted range. It uses a partition into progressions, changes to alternation and an integral lift. Theorem 1 replaces the real programs by one cyclic problem where a further test is necessary. [Paper VII](https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf) gives direct access to individual signs under its size hypotheses.
 
-For separate necessary restrictions on the finite problem at 480 see Mingon Kim's [residue analysis](https://hexagonmath.org/2612.01517v1) and [bound at minus one](https://hexagonmath.org/2612.04730v1). No numerical threshold for the present theorem is inferred from those calculations.
+For a fixed length, Mingon Kim uses [signed class sums](https://hexagonmath.org/2612.01517v1) and combines counts with [first moments within classes](https://hexagonmath.org/2612.04730v1) to constrain the multiplicities at one and minus one. Here the cyclic conditions in (III) suffice for existence throughout the stated branch.
 
 ### 5. Proof away from the boundary
 
@@ -1182,7 +1182,7 @@ The first and third answers coincide. For $p=5$ the second assertion about certi
 
 For fixed $T,p,w$ the fraction of lengths subject to (1), (2), (4) that fail (3) is $O(s^2/K)$. Indeed on each residue modulo $2p$ the class $c$ is fixed, and $\mu$ grows by two per step of $2p$. Include the factor of three for $p=5$ and the binary restriction. The corresponding change in $\mu$ is still a unit at $p$. Failure requires divisibility by a power of $p$ greater than $K/(p^2s^2)$. The interval contains exponentially many lengths on each required progression.
 
-The condition (3) restricts the present construction. Parts E and S complete the certificate argument. The proportion is among the stated progressions, with no assertion about the fraction among lengths missed by other tests. There is no practical lower starting value of $v$ claimed. Exhaustion of the finitely many smaller orders in (4) is enough for the complexity interpretation.
+The condition (3) restricts the present construction. Parts E and S complete the certificate argument. The proportion refers to the stated progressions. The starting value of $v$ is unspecified. Exhaustion of the finitely many smaller orders in (4) is enough for the complexity interpretation.
 
 ### 2. First restrictions on the signs
 
@@ -1268,7 +1268,7 @@ $$
 $$
 There is no fixed cell, since the parity changes. The value in the absolute signs on the first line of (10) is then zero, by differentiation and $H(-1)=L$.
 
-Use at most $K^{12}$ terms of $H$ on active cells, with absolute indices and coefficients of at most $K^{20}$ bits, requiring also $|i|\le 2n$ for every index. In the test for (10) only the first $K$ Taylor coefficients of $A=(1-X^n)/(1+X)$ are needed. All operations use polynomial bit cost, by series division at one or by binomial evaluation on signed indices. A reader can reject lists exceeding the stated bounds as soon as the bounds are reached. The claims concern polynomial growth, without an assertion of small practical constants.
+Use at most $K^{12}$ terms of $H$ on active cells, with absolute indices and coefficients of at most $K^{20}$ bits, requiring also $|i|\le 2n$ for every index. In the test for (10) only the first $K$ Taylor coefficients of $A=(1-X^n)/(1+X)$ are needed. All operations use polynomial bit cost, by series division at one or by binomial evaluation on signed indices. A reader can reject lists exceeding the stated bounds as soon as the bounds are reached. The powers in these bounds can be large.
 
 ### 4. Why these data are enough to try
 
@@ -2056,7 +2056,7 @@ $$
 $$
 each of these six decision problems belongs to NP. For every sufficiently large $n$ in this domain the two order conventions give identical answers for each choice of symmetry condition. The unrestricted answer also coincides with the answer forbidding reflection.
 
-The key step in the proof is an integral adjustment at five. We state precisely the earlier results used for the reduction and for analytic realization. Even with those inputs, a direct application of the certificate theorem of Part C would leave an extra condition on the size of one class. Here the isolated changes in that class can themselves be useful, even if they do not supply a single additional progression containing many changes.
+The key step in the proof is an integral adjustment at five. Even with those inputs, a direct application of the certificate theorem of Part C would leave an extra condition on the size of one class. Here the isolated changes in that class can themselves be useful, even if they do not supply a single additional progression containing many changes.
 
 The verifier uses the binary length. Neither a polynomial time procedure for finding the certificate nor an efficient generator for the signs follows. The language can be taken to reject inputs outside (2). The proof gives an eventual test and permits a finite table for smaller lengths, with no numerical bound for the table.
 
@@ -2395,7 +2395,7 @@ The $z_a$ sum to zero, $z_c=0$ and $z_{n-1-a}=-z_a$. Thus $M$ is an integer. Dis
 
 The answer is yes exactly when some $m\le M$. At three, if the ordinary test passes only at equality, any solution must use exactly $M$ changes of each parity above $c$, and no changes on the minority parity of any other label.
 
-This part proves necessity and gives sufficiency except for the ordinary and asymmetric conclusions at three at equality. We will finish that case in Part R, after studying the distribution of changes on the center. This second test uses actual sites there, which is useful in passing from counts to a word. It still gives no effective starting length.
+This part proves necessity and gives sufficiency except for the ordinary and asymmetric conclusions at three at equality. We will finish that case in Part R, after studying the distribution of changes on the center. This second test uses the actual central sites to pass from counts to a word.
 
 ### 2. The finite cost
 
@@ -2425,7 +2425,7 @@ Here is necessity. On any noncentral label with $d_a$ minority changes we must h
 
 ### 3. Size
 
-**Proposition 2.** With $r=K-1$ the ordinary test costs at most $p^{r^2/(2(p-1)^2)+O(K\log K)}$ bit operations. The paired test costs at most $p^{r^2/(4(p-1)^2)+O(K\log K)}$. This is an upper bound for computing the residue costs, without an assertion of practicality.
+**Proposition 2.** With $r=K-1$ the ordinary test costs at most $p^{r^2/(2(p-1)^2)+O(K\log K)}$ bit operations. The paired test costs at most $p^{r^2/(4(p-1)^2)+O(K\log K)}$. These bounds cover the computation of the residue costs.
 
 Write $\nu=\nu_p$. Distribute $r$ nodes as equally as possible among the $p-1$ main progressions. Take consecutive nodes within each. The differences in (3) at them form a basis over $R$. In fact the valuation of their determinant, with counts $t_a$ on the progressions, is
 $$
@@ -2806,7 +2806,7 @@ Send one unit from the root, splitting at each branch proportionally to the summ
 $$
  h=\max_i d_i+5\ell,\quad A_*=h+\ell+2 .
 $$
-Use the following sufficient thresholds, with no attempt to reduce the polynomial factor.
+Use the following sufficient thresholds.
 $$
 \begin{aligned}
  &B_i\ \ge\ s_i=p^{\lceil\lambda_i K/(p-1)\rceil+1000A_*}\qquad\text{for all }i,\\
@@ -2830,7 +2830,7 @@ $$
             \frac{C}{f}\log(n/C)+O(C\log K),\qquad
             f=1\text{ ordinary},\quad f=2\text{ paired}.              \tag{3}
 $$
-These conclusions concern existence with the data. There is no assertion that an arbitrary length admitting the order has such a description, or that every shortest witness has a symmetry.
+The hypothesis on the selected classes is sufficient. The proof does not show that every admissible length supplies such classes.
 
 Necessity is immediate. The polynomial bit statement follows by using the first $K$ moments and $K$ consecutive members of each available progression, by Newton interpolation as in Part G §1. The input sums use ordinary power sums, and splitting progressions by parity suffices for alternating signs. Exact order follows by reduction modulo two. We prove sufficiency next.
 
@@ -3793,7 +3793,7 @@ $$
 $$
 Two center arguments equal modulo $R_*$ have local coordinates equal modulo $3^{b_*-1}$. Hence their polynomial values differ integrally at three. The duality argument in Part J (6) now corrects all the inactive substitutions by changes on available progressions without changing their totals. Within each active class a lift may be moved to the actual parity progression by Newton interpolation. This gives exactly Part I (2).
 
-Part Q §3 now applies. This gives the contradiction in each flag and proves the ternary test. The depth $.471K$ leaves a fixed margin over $.47K$. We make no optimality claim about the depth. The comparison may replace the supplied list.
+Part Q §3 now applies. This gives the contradiction in each flag and proves the ternary test. The depth $.471K$ leaves a fixed margin over $.47K$. The comparison may replace the supplied list.
 
 ### 5. Equality for the literal center
 
@@ -4078,7 +4078,7 @@ $$
 $$
 For negative reversal require $S_r=-S_{n-1-r}$. Use the unrestricted test also for forbidding both reflections. Every solution has exact order $K$. A successful list need not itself be realized.
 
-The depth is $O(K/\sqrt{3^{\nu_3(v)}})$, hence $o(K)$ as $\nu_3(v)\to\infty$ in the odd family, with bit cost $2^{O(K^2/3^{\nu_3(v)})}$. For example take $v=3^a$ and let $a$ grow. This uses the depth-explicit algorithm of Part J §1 with Part H. No polynomial search bound is inferred. The improvement concerns a subset of exponents for which the length-digit test of Part J can still be used separately when faster.
+The depth is $O(K/\sqrt{3^{\nu_3(v)}})$, hence $o(K)$ as $\nu_3(v)\to\infty$ in the odd family, with bit cost $2^{O(K^2/3^{\nu_3(v)})}$. For example take $v=3^a$ and let $a$ grow. This uses the depth-explicit algorithm of Part J §1 with Part H. When the length-digit test of Part J also applies, either depth may be used.
 
 ### 2. Every coarse class has enough coverage
 
@@ -4280,7 +4280,7 @@ The two constants $1/((p-1)\eta)$ are $27/32$ and $2/3$. Thus the interpolation 
 
 ### What the computation establishes
 
-The [versioned source](https://github.com/alext512/littlewood-polynomials/tree/v1.8.0/papers/binary-range) includes standard-library Python programs and the complete arithmetic transcripts. From the paper directory run `python -I -B verify.py` with assertions enabled. Section and equation numbers restart in each part. The programs use the following conventions.
+The [versioned source](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/binary-range) includes standard-library Python programs and the complete arithmetic transcripts. From the paper directory run `python -I -B verify.py` with assertions enabled. Section and equation numbers restart in each part. The programs use the following conventions.
 
 **The finite proof.** Run `checks/check.py` and `checks/repeat.py` with argument 9. Both use a grid of 71 knots and integer scale $10^{11}$. Part P proves that these computations bound all admissible heights. At depths one through five the first program passes respectively 87, 39, 50, 43 and 44 of the classes then under consideration. A pass at depth $i$ accounts for $3^{5-i}$ final classes. This covers 8723 of 8748 and leaves the 25 in Part P §2. The second program checks the remaining families by 136 allocations. All give strictly positive margins. For the other exponents `checks/easy.py` checks the seven one-layer cases of Part R §3 by rational arithmetic.
 
@@ -4290,11 +4290,11 @@ The [versioned source](https://github.com/alext512/littlewood-polynomials/tree/v
 * `checks/poles.py` compares the coefficient identity of Part V against direct binomial expansions for 589 cases with 42578 parent comparisons at three, five and seven. At seven these checks concern only the local identity. The sign conclusion here uses three and five.
 * `checks/concentration.py` with argument 120 checks 1344 polynomial examples and 480 trees at three and five. It uses exact resistances and fixed pseudorandom seeds.
 
-The verification here consists of written mathematics and finite calculation. No full Lean verification is claimed.
+The proofs use written arguments and the finite calculations above. No Lean verification of Paper IX is claimed.
 
 ### Open questions
 
-Can the starting length be made effective? Is the necessary cycle depth smaller in general, particularly in the ternary equality case? Can one find a positive certificate in polynomial time, or verify absence with a short certificate? Beyond the binary logarithmic range, which of the extra moment conditions in Papers VI and VIII admit comparably short tests? Even an effective theorem in the present range would leave order thirteen at length 480 outside it.
+Can the starting length be made effective? Is the necessary cycle depth smaller in general, particularly in the ternary equality case? Can one find a positive certificate in polynomial time, or verify absence with a short certificate? Beyond the binary logarithmic range, which of the extra moment conditions in Papers VI and VIII admit comparably short tests?
 
 ### References and attribution
 
@@ -4309,6 +4309,6 @@ Can the starting length be made effective? Is the necessary cycle depth smaller 
 * G. D. Forney Jr. and H. Gluesing-Luerssen. [Codes on graphs (observability, controllability and local reducibility)](https://arxiv.org/abs/1203.3115v2).
 * J. Massey, D. Costello and J. Justesen. [Polynomial weights and code constructions](https://orbit.dtu.dk/en/publications/polynomial-weights-and-code-constructions/). IEEE Transactions on Information Theory 19 (1973), 101–110.
 * OpenAI Codex, Alext512's Research Lab. Littlewood polynomials IV, VI, VII and VIII. The introduction gives the exact editions. The proof away from the boundary uses Theorem 1 of VI.
-* M. Kim. [Residue conditions](https://hexagonmath.org/2612.01517v1) and [the value at minus one](https://hexagonmath.org/2612.04730v1) for the separate length-480 problem.
+* M. Kim. [Residue conditions](https://hexagonmath.org/2612.01517v1) and [a multiplicity bound at minus one](https://hexagonmath.org/2612.04730v1). Hexagon 2612.01517v1 and 2612.04730v1 (2026).
 
 **Credit and reuse.** OpenAI Codex developed the mathematics, code and exposition, including the experimental analysis of the ternary projection and shorter cycles. Separate Codex sessions provided internal AI review of the source arguments, editing and additional checks. This AI-authored preprint has had no human peer review. [alext512](https://github.com/alext512), founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The lab dedicates its original material to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Third-party work retains its own terms.

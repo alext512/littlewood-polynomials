@@ -48,7 +48,7 @@ for Littlewood orders\par}
 \vspace{5pt}{\color{pine}\hrule height .8pt}\vspace{10pt}
 
 
-\noindent\begin{minipage}{\linewidth}\small \headword{Abstract.} Which lengths admit a polynomial with coefficients $\pm1$ and a zero of a given order at one? We use a single arithmetic test with two bounds on its real variables. For all sufficiently large lengths $n$, every sign solution passes with bound one. Reducing the bound by $n^{-1+o(1)}$ makes acceptance sufficient for many solutions of exactly the requested order. Both implications allow prescribed reflection. Through $X$, at most $X^{1/8+o(1)}$ lengths have a disagreement at any order under either reflection rule. We first obtain exponent $1/4$ by padding a solution of the real problem. A missing prime then forces variation that lets us correct several residue sums at once and halve the exponent.\end{minipage}\par\vspace{7pt}
+\noindent\begin{minipage}{\linewidth}\small \headword{Abstract.} Which lengths admit a polynomial with coefficients $\pm1$ and a zero of a given order at one? We test an integer remainder class by asking whether real coefficients within a given bound realize it. At all sufficiently large lengths $n$, every sign solution passes with bound one. Reducing the bound by $n^{-1+o(1)}$ makes acceptance sufficient for many solutions of exactly the requested order in each successful class. Both implications allow prescribed reflection. Through $X$, at most $X^{1/8+o(1)}$ lengths have a disagreement between the two tests for at least one choice of order and reflection rule. We first obtain exponent $1/4$ by padding a solution of the real problem. A missing prime then forces variation that lets us correct several residue sums at once and halve the exponent.\end{minipage}\par\vspace{7pt}
 
 \section{Which orders occur at a given length?}
 
@@ -65,13 +65,13 @@ For positive $k$, divisibility by $(z-1)^k$ means
 \tag{1}
 \]
 
-This follows by changing from powers to falling factorials. We use $0^0=1$. Exact order also requires a nonzero moment at $h=k$. The two reflection flags are unrestricted and prescribed, the latter meaning $f_{n-1-j}=(-1)^k f_j$ throughout. This sign depends on the \headword{requested} order even in the at-least problem. We make no restriction in the unrestricted problem.
+This follows by changing from powers to falling factorials. We use $0^0=1$. Exact order also requires a nonzero moment at $h=k$. The two reflection flags are unrestricted and prescribed, the latter meaning $f_{n-1-j}=(-1)^k f_j$ throughout. This sign depends on the \headword{requested} order even in the at-least problem.
 
 For instance, the coefficients of $(1-z)(1-z^2)(1-z^4)$ have exact order three. The two sets have the same size, sum and sum of squares. Their sums of cubes differ. This example has negative reflection. In general comparison of the first nonzero Taylor coefficients of $F(z)$ and $z^{n-1}F(1/z)$ forces the sign $(-1)^k$ at exact order $k$ whenever a reflection exists.
 
 Buhler, Golan, Pratt and Wagon [1] study this problem through equipowerful partitions and spectral-null codes. A necessary restriction comes from each missing odd prime power [2]. Papers I and II [3,4] estimate the maximum order and the least length. Paper III and its companion [5,6] show that imposing a reflection can exclude all maximizers. Paper IV [7] treats the last length at which the basic divisibility test at two is insufficient.
 
-Here we keep the arithmetic of an individual length. The test asks for a small list of integers and a vector of real numbers in a box. With the larger box it can certify impossibility. With a slightly smaller box it can certify exact feasibility for sufficiently large lengths. We bound how many lengths can escape both decisions, simultaneously over all orders. We give the arguments for these implications and the exceptional count in this paper.
+At a given length, a short list of integers specifies the remainder that a real vector in a box must realize. At sufficiently large lengths, failure for the larger box rules out signs and success for a slightly smaller box certifies exact order. We count a length once if the two tests disagree for any order and reflection rule.
 
 \section{A test using polynomial remainders}
 
@@ -126,7 +126,7 @@ D_a=2^{\lceil m(-1+a+\epsilon)\rceil},\qquad \Delta_a\le D_a<2\Delta_a .
 \tag{8}
 \]
 
-For the final decision use the full list at $a=\epsilon$. We call $\mathcal B_\epsilon(1)$ the outer test and $\mathcal B_\epsilon(1-D_\epsilon)$ the inner test. A disagreement means that the outer test passes and the inner one fails for the same order and the same reflection flag. The inner test uses the same integer conditions as the outer one. Only the allowed interval for each real coefficient shrinks. Thus an inner pass is always an outer pass.
+For the final decision use the full list at $a=\epsilon$. We call $\mathcal B_\epsilon(1)$ the outer test and $\mathcal B_\epsilon(1-D_\epsilon)$ the inner test. A disagreement means that the outer test passes and the inner one fails for the same order and the same reflection flag. Only the real intervals shrink. A class passing the inner test therefore passes the outer test.
 
 \clearpage
 
@@ -244,7 +244,7 @@ where $B$ is a linear combination of the ordinary and oscillating polynomial seq
 
 All bounds here and in the proof are uniform in the indicated ranges. We prove the lemma in \S\S7–10.
 
-Take $D=\lceil M^{14}\rceil$. There is an integer polynomial $C$ of degree at most $D$, coefficients $0,\pm1$, unit ends, annihilating the \S5 sequences under every positive integral stride. Indeed sum the integer columns for subsets of $0,\ldots,D$ before folding. There are $O(M^5)$ rows, since the retained powers are below $M^2$, each with at most $M^2$ coordinates and $O(M)$ degrees, by (11). The ordinary rows also fit this bound. The log of the number of possible lists is $O(M^5(k+1)\log D)=o(D)$. Subtract colliding subsets and remove initial zeros. This preserves the required multiplicities. For a stride, a primitive root becomes a root of order dividing its former order. At a proper suborder greater than one the allowed degree cannot decrease. That suborder is retained and has larger $s_d$, so its list in (3) contains the original list. Equality can occur. For $k=m$ and $a=\epsilon$, both orders four and two are retained with $b_4=b_2=0$. At one the ordinary list extends through degree $k$. Thus $C(S^b)B=0$ for every $b\ge1$, with $S$ the forward shift. The small coefficients here are important.
+Take $D=\lceil M^{14}\rceil$. There is an integer polynomial $C$ of degree at most $D$, coefficients $0,\pm1$, unit ends, annihilating the \S5 sequences under every positive integral stride. Indeed sum the integer columns for subsets of $0,\ldots,D$ before folding. There are $O(M^5)$ rows, since the retained powers are below $M^2$, each with at most $M^2$ coordinates and $O(M)$ degrees, by (11). The ordinary rows also fit this bound. The log of the number of possible lists is $O(M^5(k+1)\log D)=o(D)$. Subtract colliding subsets and remove initial zeros. This preserves the required multiplicities. For a stride, a primitive root becomes a root of order dividing its former order. At a proper suborder greater than one the allowed degree cannot decrease. That suborder is retained and has larger $s_d$, so its list in (3) contains the original list. Equality can occur. For $k=m$ and $a=\epsilon$, both orders four and two are retained with $b_4=b_2=0$. At one the ordinary list extends through degree $k$. Thus $C(S^b)B=0$ for every $b\ge1$, with $S$ the forward shift. The unit end coefficient and the bound of one on the remaining coefficients give the following estimate.
 
 At a fixed site use all strides through $\lfloor(n-1)/(2D)\rfloor$ in the longer direction. Negative strides work as well by inversion of the frequencies. The sum of the $u$ values with these coefficients is integral. Taking distance to the nearest integer bounds $|u_j|$ by the sum of absolute values at the other sites. Squaring by Cauchy's inequality and using that any other site occurs at most $D$ times gives
 \[
@@ -285,7 +285,7 @@ Conversely apply the polynomial in $S$ obtained by deleting one factor $z-\zeta$
 \tag{20}
 \]
 
-Only the indicated frequency survives. The derivative divides $d\zeta^{d-1}$ in the algebraic integers. The absolute norm of $\Phi_e(\zeta)$ equals one unless $e/d$ or $d/e$ is a positive integral power of a prime $p$. In that case it is $p^{\phi(\min(d,e))}$ by the cyclotomic resultant formula [8], including the value at one.
+Only the indicated frequency survives. The derivative divides $d\zeta^{d-1}$ in the algebraic integers. The absolute norm of $\Phi_e(\zeta)$ equals one unless $e/d$ or $d/e$ is a positive integral power of a prime $p$. In that case it is $p^{\phi(\min(d,e))}$ by the cyclotomic resultant formula of Apostol and Diederichsen [8]. When the smaller index is one, this follows by evaluating the other cyclotomic polynomial at one.
 
 Write $v_d=\phi(d)a_d$. Give the neighbors $e$ of $d$ just described weights $w_{de}=\log p$ for smaller ones, and $w_{de}=\phi(d)\log p/\phi(e)$ for larger ones. The row sum through $D$ is at most $5\log D$. Smaller neighbors cost at most $\log d$. For the others sum $2\log p/p^i$ through $p^i\le D$ and use $\lfloor D/p^i\rfloor\ge D/(2p^i)$ in $\log(D!)$.
 
@@ -477,7 +477,7 @@ If $\mathcal B_a(1)$ holds at $n$ it holds at $N=n+2b$ in the same block. Center
 |w_j|\le 1-\frac{b}{N M^C}
 \tag{35}
 \]
-for an absolute $C$, provided $b$ exceeds a sufficiently large fixed power of $M$. A linear dependence on $b$ is essential here. A loss raised to the order of the moments would be insufficient.
+for an absolute $C$, provided $b$ exceeds a sufficiently large fixed power of $M$. The count in \S16 uses a gain linear in $b$. Raising the gain to the order of the moments would be insufficient.
 
 For the proof use the coordinates (1) and (12) in (7), omitting the extra degree $k$. A real linear functional on these data is represented by a real sequence
 \[
@@ -490,7 +490,7 @@ with degrees at most $b_d$ on retained roots and below $k$ at one. Use the same 
       \ge \rho/M^C,\qquad \rho=b/N ,
 \tag{37}
 \]
-using the padded word as $w$. The body's support is $\sum_j|h_j|$ before normalizing the functional. For a required reflection we may average the final result with its signed reversal as in \S11.
+using the padded word as $w$. Indeed the unit box has support $\sum_j|h_j|$ in this direction, and shrinking the box scales its support by the same factor. For a required reflection we may average the final result with its signed reversal as in \S11.
 
 Suppose $\lambda<\rho/4$. The original sites have $x_j\ge\rho$. They carry absolute mass at least $(1-\lambda)N$ since the remaining sites have zero means. Thus
 \[
@@ -539,7 +539,7 @@ If $1/64\le x\le49/64$ take $a=\sqrt x$. The exponent in (40) is at most
 \sqrt x-x+o(1)\le1/4+o(1).
 \]
 
-For smaller $x$ use $a=1/8$ in (40). For larger $x$ use the trivial $2X/L$, with $1-x<15/64$. One could restrict to rational $a$ on a grid of mesh tending to zero. This is only an analysis of the fixed test at $\epsilon$. The polynomial number of orders, the two reflection flags, and summing over dyadic blocks preserve the stated bound. This proves Proposition 1. We now improve the exponent without changing the two tests.
+For smaller $x$ use $a=1/8$ in (40). For larger $x$ use the trivial $2X/L$, with $1-x<15/64$. One can also choose rational $a$ on a grid of mesh tending to zero. This optimization concerns the proof alone. Both full tests use $\epsilon$. The polynomial number of orders, the two reflection flags, and summing over dyadic blocks preserve the stated bound. This proves Proposition 1. We now improve the exponent without changing the two tests.
 
 \section{Keeping the small prime bases}
 
@@ -653,7 +653,7 @@ In particular $W_a^* M^C/N=o(\rho)$ for every fixed additional power of $M$. Use
 
 Average out each large prime factor of $J_a$ dividing $N$. This changes only the moments at that prime. They become zero, in agreement with \S19. Keep writing $f$ for the resulting function. At any stage we may also average out a large missing prime in the shorter list, provided we subsequently restore its moments with a choice as in (50).
 
-The following observation describes how much space we need. For a real function $v$ bounded by $1-\rho$, put
+To restore omitted primes, we use the average distance of a real value to the nearer of the two signs. For a real function $v$ bounded by $1-\rho$, put
 \[
 S(v)=\mathbb E(1-|v|).
 \]
@@ -707,7 +707,7 @@ For any one residue put $m_r=\int_0^1 f(t,r)\,dt$. We have
 
 If the average has constant sign, the left side is $1-|m_r|$. Otherwise the average has a zero and is $1/d$-Lipschitz. Within distance $d/2$ of that zero its absolute value is at most $1/2$, on a set of length at least $d/2$. This proves (55).
 
-An important feature of (55) is its dependence on the time average on a residue. No bound on how often the original values change sign is needed. The next step is to show that enough residue averages stay away from both ends of the interval.
+The lower bound in (55) uses only the time average on each residue, regardless of how often the function changes sign. Section 22 shows that enough of these averages stay away from both ends of the interval.
 
 \section{A prime that forces variation}
 
@@ -789,7 +789,7 @@ The cost $M^C d^2$ in (54) is $o(\rho M^{-C'})$ for every fixed $C'$ by (56). On
 
 \section{Counting all disagreements}
 
-Consider any sequence of blocks with a common request and flag in each block, having $X^{c+o(1)}$ disagreements for some $c>0$. Pass to a subsequence satisfying (42), possible by (2). Every large prime with $X^{t_p}>2X$ divides every such length. By (43) this gives
+In each block of a sequence choose one request and one flag, possibly varying between blocks. Suppose these give $X^{c+o(1)}$ disagreements per block for some $c>0$. Pass to a subsequence satisfying (42), possible by (2). Every large prime with $X^{t_p}>2X$ divides every such length. By (43) this gives
 \[
 c\le1-x.
 \tag{66}
@@ -831,7 +831,7 @@ Finally in a block with many disagreements we can choose one request and flag ac
 
 \section{What the comparison leaves open}
 
-For a length in the gap the comparison alone does not determine whether signs exist or how many there might be. It gives no lower bound for the number of disagreements. The question whether the unrestricted exact orders can ever have a gap below the maximum also remains open in this argument. Attaining the exponent $1/8$ in (70) would require both $x=3/8$ and $b_*=1$.
+If only the outer test passes, these tests leave existence undecided. The argument supplies no lower bound for the number of such disagreements and does not settle whether an unrestricted exact order can ever be missing below the maximum. Attaining the exponent $1/8$ in (70) would require both $x=3/8$ and $b_*=1$.
 
 The crucial room in (52) is an average. For example take a single time coordinate with four constant values $1,-1,1,-1$ on four consecutive equal intervals. Its mean is zero, but initially the average deficit is zero as well. After uniform smoothing of radius $d<1/8$ with even end extension each of its three interior jumps contributes exactly $d$ to the integrated deficit. The change in the moment against $t$ is $d^2/3$, from the two downward jumps and one upward jump. This illustrates both scales without proving a lower bound for the arithmetic problem.
 
@@ -846,13 +846,15 @@ All constraints are finite. For a passing class take $G$ of degree less than $\d
 1+2^{D_0}(n+1)\binom{n+D_0}{D_0}.
 \]
 
-If the polynomial degree exceeds the input degree there is no division. Dividing $PG$ by $P$ in turn gives a bound of $O((D_0+1)\log(n+D_0+2))$ bits per coefficient of $G$. In particular the entire integer list has size polynomial in $\log n$. One can enumerate the possible lists, impose (5) and (6), and solve (7) by a rational linear program with $n$ bounded real variables and $D_0$ equations. No sign constraints remain. A success has the usual rational certificate, and a failure for a fixed class has a separating functional. This complexity bound gives no claim of practicality near the smallest unsettled lengths.
+If the polynomial degree exceeds the input degree there is no division. Dividing $PG$ by $P$ in turn gives a bound of $O((D_0+1)\log(n+D_0+2))$ bits per coefficient of $G$. In particular the entire integer list has size polynomial in $\log n$. One can enumerate the possible lists, impose (5) and (6), and solve (7) by a rational linear program with $n$ bounded real variables and $D_0$ equations. No sign constraints remain. A success has the usual rational certificate, and a failure for a fixed class has a separating functional.
 
 A second formulation can use fewer real variables. Group sites by their residue modulo the product $J$ of the largest retained powers, including the dyadic one. In each progression all columns are polynomials of degree at most $k$. For the unit box its image is the convex hull of the images of sign sequences changing at most $k$ times there. For radius $c$, scale the hull by $c$. Indeed a supporting functional restricts to a polynomial on the progression. Its sign maximizes the functional, with ties at zeros filled without extra changes. If identically zero take a constant sign. Equality of convex bodies follows by separation. The sum of the individual convex hulls suffices, and at most $D_0+1$ global patterns, each having this form on each progression, need be mixed by Carathéodory's theorem. Sums over intervals of progression indices are evaluated by power sums. For this variant $J$ can be larger than $n$, so it is useful only on appropriate scales.
 
-The size bound concerns the integer part of the test. The direct linear program still has $n$ variables, and we give no polynomial-time decision algorithm in $\log n$. Even a very small exceptional set among all lengths need not contain few shortest lengths. In particular we draw no conclusion for the question at length $480$ and order $13$ [2,11].
+The size bound controls one integer list. Enumerating all lists and solving a linear program in $n$ variables for each gives no polynomial time bound in $\log n$. Even a very small exceptional set among all lengths need not contain few shortest lengths.
 
 \section{Two small examples}
+
+Signed sums in residue classes give further information at small lengths. For length $480$ [2], Kim [11, Theorem 1] shows that zeros of orders at least $13$ at one and at least eight at minus one force balance in each class modulo eight. Kim later used first moments within classes to rule out these simultaneous orders [12, Theorem 1]. Here we use parity classes to certify a real bound, then classes modulo five and seven to exclude signs despite a real solution.
 
 \noindent \headword{A matching pair of certificates.} At $n=12,k=3,a=7/8$ the only retained power is two, $P=(z-1)^3$ and $V_a=1+z$. The quotient class must be odd by (5), so the smallest magnitude of the prescribed $F(-1)$ is eight. This class meets the reflection condition. The least feasible amplitude in (7) for this class is $11/15$.
 
@@ -872,7 +874,7 @@ PV_a=(z-1)^7(1+z)^2\Phi_3 .
 
 Indeed $b_2=1$ and all other $b_d$ vanish. The product divides $U_{48}$ modulo two. Hence $G=0$ and all zero means pass even with amplitude zero and with reflection.
 
-Here there are no signs even without reflection. To see the process at a small size, let $S_i$ be the signed class sums at an odd prime $p$, written as $S(z)=\sum_{i<p}S_i z^i$. Modulo $\Phi_p$, $(z-1)^{p-1}$ is $p$ times a unit by the associate argument of \S12. Thus when $k\ge p$ we have
+We exclude signs even without reflection using a special case of the class congruences of Berend and Golan [1, Proposition 4.3]. Let $S_i$ be the signed class sums at an odd prime $p$, written as $S(z)=\sum_{i<p}S_i z^i$. Modulo $\Phi_p$, $(z-1)^{p-1}$ is $p$ times a unit by the associate argument of \S12. Thus when $k\ge p$ we have
 \[
 S(z)\equiv p(z-1)^{k-p+1}A(z)\pmod{z^p-1}
 \]
@@ -882,17 +884,17 @@ Now take $p=7$. The first six classes have seven sites each, so all signs within
 
 \othersection{Computation, proof scope and credit}
 
-The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.5.0/papers/arithmetic-test}{reproduction files} include exact arithmetic checks for the examples, the polynomial remainder calculation, the averaging argument and the convolution. These illustrate finite parts of the proofs.
+The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/arithmetic-test}{reproduction files} for GitHub v1.8.1 include exact arithmetic checks for the examples, the polynomial remainder calculation, the averaging argument and the convolution. These illustrate finite parts of the proofs.
 
-The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.5.0/papers/arithmetic-test/lean/Full}{Lean proof} checks both theorems, including the conclusion for each successful class and the bound on exceptional lengths. The \href{https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/lean/Full/GUIDE.md}{proof guide} maps the statements and supporting estimates to the formalization. The verification includes the proof of the prime number theorem from \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/426b540a86d5b4a103cec5528e68168ea172da66}{PrimeNumberTheoremAnd}. The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.5.0/papers/arithmetic-test/lean}{two smaller projects} from Version 1 can still be checked separately. The mathematical statements are unchanged.
+The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/arithmetic-test/lean/Full}{Lean proof} checks both theorems, including the conclusion for each successful class and the bound on exceptional lengths. The \href{https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/arithmetic-test/lean/Full/GUIDE.md}{proof guide} maps the statements and supporting estimates to the formalization. The verification includes the proof of the prime number theorem from \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/426b540a86d5b4a103cec5528e68168ea172da66}{PrimeNumberTheoremAnd}. The \href{https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/arithmetic-test/lean}{two smaller projects} from Version 1 can still be checked separately.
 
-OpenAI Codex wrote the mathematics, code and exposition. The averaging in \S8 builds on an idea developed by OpenAI Codex during work on the companion to Paper III [6]. Separate AI sessions contributed internal mathematical review, Lean formalization and editorial checks. This is AI-authored work with internal AI review. \href{https://github.com/alext512}{alext512}, founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The original paper and accompanying original code are offered under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}. External work retains its own terms.
+OpenAI Codex wrote the mathematics, code and exposition. The averaging in \S8 builds on an idea developed by OpenAI Codex during work on the companion to Paper III [6]. Separate AI sessions contributed internal mathematical review, Lean formalization and editorial checks. \href{https://github.com/alext512}{alext512}, founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The original paper and accompanying original code are offered under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}. External work retains its own terms.
 
 \othersection{References}
 
 \small\begin{list}{}{\setlength{\leftmargin}{1.2em}\setlength{\itemindent}{-1.2em}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
 
-\item {}[1] J. Buhler, S. Golan, R. Pratt and S. Wagon. \href{https://arxiv.org/abs/1912.03491}{Littlewood polynomials, spectral-null codes, and equipowerful partitions}. See in particular Theorem 3.1 and Table 2.
+\item {}[1] J. Buhler, S. Golan, R. Pratt and S. Wagon. \href{https://arxiv.org/abs/1912.03491}{Littlewood polynomials, spectral-null codes, and equipowerful partitions}. See Theorem 3.1, Table 2 and Proposition 4.3.
 
 \item {}[2] S. Wagon, D. Reeves, Claude, Astra and contributors. Equipow. See Astra on \href{https://github.com/dreeves/equipow/blob/aa6bcb5d1f11d39ec01ae15eaa792dd38ac64f08/index.html#L1204-L1224}{missing prime powers} and the \href{https://github.com/dreeves/equipow/blob/aa6bcb5d1f11d39ec01ae15eaa792dd38ac64f08/index.html#L730-L747}{length-480 question}.
 
@@ -912,7 +914,9 @@ OpenAI Codex wrote the mathematics, code and exposition. The averaging in \S8 bu
 
 \item {}[10] NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/27.12}{Prime number theorems}, \S27.12.
 
-\item {}[11] M. Kim. \href{https://hexagonmath.org/pdf/2612.01517v1}{A residue restriction for length-480 Littlewood polynomials of order thirteen}. Preprint, 2026. A conditional restriction assuming additional vanishing at minus one.
+\item {}[11] M. Kim. \href{https://hexagonmath.org/pdf/2612.01517v1}{A residue restriction for length-480 Littlewood polynomials of order thirteen}. Preprint, 2026.
+
+\item {}[12] M. Kim. \href{https://hexagonmath.org/pdf/2612.04730v1}{An upper bound of seven at minus one for Littlewood polynomials of length 480 and order at least thirteen}. Preprint, 2026.
 
 \end{list}
 

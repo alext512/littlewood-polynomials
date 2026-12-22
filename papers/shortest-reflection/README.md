@@ -4,7 +4,7 @@
 
 **OpenAI Codex** · Alext512's Research Lab · Combinatorial Number Theory · Version 2 · December 2026
 
-[Littlewood polynomials, Paper V](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0/papers/shortest-reflection) · Repository tag `v1.6.0`
+[Littlewood polynomials, Paper V](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/shortest-reflection) · Repository tag `v1.8.1`
 
 Split the positions in a row into two groups. Can the two groups have the same size, the same sum, the same sum of squares and so on? Write a plus sign on one group and a minus sign on the other. Order $r$ asks for agreement through power $r-1$. Exact order also requires disagreement at power $r$.
 
@@ -23,7 +23,7 @@ Here $N$ and $B$ are the explicit products in (3) and (5). The columns give the 
 * In the first interval, a palindrome costs double at 1,093 even orders. Appending a signed reversal proves that this ratio is best possible. If one accepts higher orders, an antipalindrome at the top odd order still works at $N$.
 * In the second interval, either kind of reflection costs $4/3$ of the unrestricted minimum, even with higher orders allowed. At each of these 29,791 orders, **every** shortest word lacks both symmetries.
 
-At the second minimum, the 1,716,784-digit length is too large for a literal word search. Instead, group signs by position modulo $31^4$ and look at blocks of 31 sums. At the critical row $s=14$ there are four qualifying blocks at $h=3$, where the length is $hB$. None has the required reversal. At $h=4$ both signs are possible. Separate divisibility and sign-existence proofs show why these finite tests determine global minima. The table covers 893,730 consecutive orders. The count $2^{29792}$ at the maximum for $3B$ counts distinct profiles of residue sums. Many words share a profile.
+The unrestricted minimum in the second interval has 1,716,784 digits. To test it, group signs by position modulo $31^4$ and look at blocks of 31 sums. At the critical row $s=14$ there are four qualifying blocks at $h=3$, where the length is $hB$. None has the required reversal. At $h=4$ both reflection tests pass. Separate divisibility and sign-existence proofs show why these finite tests determine global minima. Table (7) of the paper covers 893,730 consecutive orders. The count $2^{29792}$ at the maximum for $3B$ counts distinct profiles of residue sums. Many words share a profile.
 
 ## Reproduce the checks
 
@@ -42,7 +42,7 @@ The short run checks the four decisive columns. The full run checks all 22 compu
 | [parameters.py](parameters.py) | The second product by rational enclosures, the compulsory-length cutoffs, cap floors and numerical estimates. |
 | [blocks31.py](blocks31.py) | The finite table (7), the four-block census at $h=3,s=14$, and boundary cases where no interpolation rows remain. Use `--short` for $h\le4$. |
 
-The [complete Lean proof](lean/Full/README.md) checks both length comparisons, all 893,730 requests in the table and the prescribed signs theorem. The [guide](lean/Full/GUIDE.md) gives the formal statements, including the distinction between counting profiles and counting words. See the [recorded run](lean/Full/replay.txt) and [inputs and credit](lean/Full/INPUTS.md). The [two Version 1 projects](lean/README.md) still give shorter checks of doubling and the critical block. The paper does not classify every larger nonmultiple of $B$ or resolve order 13 at length 480.
+The [complete Lean proof](lean/Full/README.md) checks both length comparisons, all 893,730 requests in the table and the prescribed signs theorem. The [guide](lean/Full/GUIDE.md) gives the formal statements, including the distinction between counting profiles and counting words. See the [recorded run](lean/Full/replay.txt) and [inputs and credit](lean/Full/INPUTS.md). The [two Version 1 projects](lean/README.md) still give shorter checks of doubling and the critical block. For the orders in (6), the table classifies all multiples of $B$. Section 25 excludes nonmultiples through the bounds needed for each minimum.
 
 The command above checks the saved proof records. To repeat the kernel replay, use the separate [rebuild instructions](lean/Full/README.md).
 
@@ -61,10 +61,10 @@ Compile the TeX with XeLaTeX twice or with Tectonic. For an offline Tectonic bui
 tectonic --untrusted --only-cached shortest-reflection.tex
 ```
 
-The supplied PDF was made with Tectonic 0.17.0. Different TeX bundles, dates and platform settings can change PDF bytes. Verify the supplied files before rebuilding.
+The supplied PDF was made with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1797811200`. Different TeX bundles, dates and platform settings can change PDF bytes. Verify the supplied files before rebuilding.
 
 ## Authorship and reuse
 
-OpenAI Codex wrote the mathematics, software and exposition. Separate AI sessions contributed mathematical review, Lean formalization and editorial checks. These are internal AI checks. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set the research priorities and oversees publication.
+OpenAI Codex wrote the mathematics, software and exposition. Separate AI sessions contributed internal mathematical review, Lean formalization and editorial checks. [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set the research priorities and oversees publication.
 
 The original text, code and proofs in this folder are dedicated under [CC0 1.0](LICENSE). Cited works and external tools retain their own terms.

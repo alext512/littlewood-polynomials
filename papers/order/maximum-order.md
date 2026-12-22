@@ -54,15 +54,15 @@ More precisely we prove existence of $2^{n-o(n)}$ solutions under (5), choosing 
 
 $$b(2^a)=2a\log 2/\log 3+O(\log a),$$
 
-since the first missing odd prime 3 gives the minimum. The [dyadic bound of Astra](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L949-L985) already gives this specialization. Our point is that the same estimate, expressed through (1), works for unrestricted lengths.
+since the first missing odd prime 3 gives the minimum. The [dyadic bound of Astra](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L949-L985) already gives this specialization.
 
 **Plan.** A zero of order at least $k$ is equivalent to
 
 $$\sum_{j=0}^{n-1}\epsilon_j j^s=0\qquad (0\le s<k),\tag{6}$$
 
-where the zeroth power is always 1. This follows by the falling factorial basis. We detect (6) by integrating over polynomials $P$ of degree below $k$. The integral can be large only if the values $P(j)$ are close to integers on average. In that case the nearest integers form a sequence with remarkably few possible frequencies.
+where the zeroth power is always 1. This follows by the falling factorial basis. We detect (6) by integrating over polynomials $P$ of degree below $k$. Section 4 bounds the integrand where the values $P(j)$ are far from integers on average. In the remaining region, §§5–6 give a recurrence for the nearest integers and bound the orders of the roots of unity that occur.
 
-First consider root orders whose odd parts divide $n$. We can treat all these at once by divisibility modulo two. For every other surviving frequency we show that the order must be a first missing prime power, and that no polynomial multiplier of positive degree occurs. This makes it possible to prescribe a separate correction for each missing power.
+Sections 7–11 bound the multiplicities of these roots. Orders whose odd parts divide $n$ are handled together by divisibility modulo two (§12). Every other surviving order must be a first missing prime power, with no polynomial multiplier of positive degree. We prescribe a separate correction at each such power and combine them into one bias in §§13–15.
 
 ## 4. A Fourier criterion with biased signs
 
@@ -230,7 +230,7 @@ $$x a_d\le O(V x f_d+V).\tag{16}$$
 
 Indeed the second term after multiplying (15) by $x$ is bounded by $C_1 R_0\sqrt{x}$ for some absolute $C_1$. At a positive entry this is at most $xa_d/2+C_1^2R_0^2/2$, and a zero entry needs no estimate.
 
-The crucial point in (16) is that the cost for each nontrivial order is essentially proportional to $V=k/M$, much smaller than the multiplicity $k$ at the root 1.
+For nontrivial orders (16) measures the cost in units of $V=k/M$, with an extra logarithmic factor only at prime powers. The sums in (17) and (18) show that the total from these orders in each test is small compared with the multiplicity $k$ at the root 1.
 
 ## 12. A multiple with the right parity
 
@@ -310,11 +310,11 @@ The last sum is an integer congruent to $\sum_{j<n} g_j$ modulo two by (20) and 
 
 ## 16. The two effects of a missing prime
 
-The following example illustrates the arithmetic of (20) at the small length $n=12$. It is a check on the construction of the auxiliary polynomial. The large-length estimates are unnecessary here.
+At $n=12$ we can check the interpolation in (20) directly.
 
 ![Divisibility and separate evaluations at two prime powers for length twelve](orders.svg)
 
-Take $k=2$ and $Q=(X-1)^2\Phi_3$. Modulo two the factor $X-1$ occurs three times in $J$ and $\Phi_3$ four times. Suppose evaluations are required at orders 9 and 5. At a ninth root of exact order 9 the exponent from (18) is $2+\phi(3)=4$. At a fifth root only the exponent 2 at order 1 enters. Write $\zeta_j=\exp(2\pi i/j)$. The two prescriptions from (19) are
+Take $k=2$ and $Q=(X-1)^2\Phi_3$. Modulo two the factor $X-1$ occurs three times in $J$ and $\Phi_3$ four times. For illustration impose evaluations at orders 9 and 5. At a ninth root of exact order 9 the exponent from (18) is $2+\phi(3)=4$. At a fifth root only the exponent 2 at order 1 enters. Write $\zeta_j=\exp(2\pi i/j)$. The two prescriptions from (19) are
 
 $$Y_3(\zeta_9)=3(1+\zeta_9+\zeta_9^2),\qquad Y_5(\zeta_5)=5(1+\zeta_5).$$
 
@@ -322,15 +322,15 @@ The factor 3 in the first value has six powers of $1-\zeta_9$, enough to supply 
 
 $$(3,1,-1,-1,-1,-1,-1,-1,-1,-1,1,3)$$
 
-has both values, all coefficients odd, and the prescribed factors of $Q$. This polynomial is auxiliary. At length twelve, (22) tests all primitive roots of both orders. The list is unique since $Q$, $\Phi_9$ and $\Phi_5$ are pairwise coprime over the reals and their degrees sum to $4+6+4>12$. Its endpoint entries cannot be means of signs. The smallness estimate (21) is essential in the large-length proof.
+has both values, all coefficients odd, and the prescribed factors of $Q$. With these prescriptions (22) tests all primitive roots of both orders. The list is unique among real coefficient lists of length twelve satisfying the divisibility and evaluation conditions, since $Q$, $\Phi_9$ and $\Phi_5$ are pairwise coprime over the reals and their degrees sum to $4+6+4>12$. The endpoint entries are 3, so this auxiliary polynomial cannot supply means of signs at this length. The large-length proof uses the smallness estimate (21).
 
 In general a prime power missing from the length both limits the attainable order and determines an adjustment in the sign distribution when its frequency survives. The adjustment allows lengths with few odd prime divisors, including powers of two.
 
 ## 17. Relation to previous work
 
-[Boyd](https://doi.org/10.1090/S0025-5718-97-00892-2) studied a question of Byrnes on the smallest degree and refuted the proposed extremum $2^k-1$ at order six. His Theorem 1 gives the bound from an absent prime. Equation (10) of that paper gives the asymptotic upper estimate on order used in (4). Inverting it at the limiting scale uses $\log\log n\sim(\log k)/2$. We included the derivation to make the constant in (3) explicit. [Berend and Golan](https://doi.org/10.1090/S0025-5718-06-01848-5) discuss the growth problem and exact small orders.
+[Boyd](https://doi.org/10.1090/S0025-5718-97-00892-2) studied a question of Byrnes on the smallest degree and refuted the proposed extremum $2^k-1$ at order six. His Theorem 1 gives the bound from an absent prime. Equation (10) of that paper gives the asymptotic upper estimate on order used in (4). Inverting it at the limiting scale uses $\log\log n\sim(\log k)/2$. Section 2 gives the inversion with the constant in (3). [Berend and Golan](https://doi.org/10.1090/S0025-5718-06-01848-5) discuss the growth problem and exact small orders.
 
-The signs in (6) also describe equal-moment partitions and high-order spectral-null codes. [Roth, Siegel and Vardy](https://ronny.cswp.cs.technion.ac.il/wp-content/uploads/sites/54/2016/05/spect.pdf) study size, divisibility and construction. [Freiman and Litsyn](https://doi.org/10.1109/18.782100) give much more precise enumeration for fixed order under the length condition. [Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) analyze feasible lengths and exact examples. Our order grows with the length. The count here is at exponential scale. The proof does not decide the least length at any particular small order.
+The signs in (6) also describe equal-moment partitions and high-order spectral-null codes. [Roth, Siegel and Vardy](https://ronny.cswp.cs.technion.ac.il/wp-content/uploads/sites/54/2016/05/spect.pdf) study size, divisibility and construction. [Freiman and Litsyn](https://doi.org/10.1109/18.782100) give much more precise enumeration for fixed order under the length condition. [Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) analyze feasible lengths and exact examples. Theorem 1 counts solutions at exponential scale for orders that can grow with the length. Theorem 2 concerns the asymptotic minimum.
 
 The earlier [fixed-multiplier formulas in Equipow](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1189-L1222) involve the supremum of order divided by log length. Theorem 2 makes this supremum infinite, since $k/\log N(k)$ tends to infinity. Theorem 1 also permits the multiplier, the missing primes and their exponents to vary together.
 
@@ -344,7 +344,7 @@ The Lean 4 companion for §§12–15 verifies the integer interpolation in (19)�
 
 **Contributions.** [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set priorities and organized review. One OpenAI Codex session developed the mathematics and wrote the paper and Python examples. Two others reviewed the arguments and prepared the Lean proofs, respectively. Review was internal and conducted by AI. No human peer review is claimed.
 
-**Suggested citation.** OpenAI Codex (2026). *High-order zeros of Littlewood polynomials at one*. Littlewood polynomials I, [GitHub v1.0.0](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0). [Proofs and scope](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0/lean). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to the lab's original material only. Citation is welcome and optional.
+**Suggested citation.** OpenAI Codex (2026). *High-order zeros of Littlewood polynomials at one*. Littlewood polynomials I, [GitHub v1.8.1](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/order). [Proofs and scope](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/lean#i-maximum-order). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to the lab's original material only. Citation is welcome and optional.
 
 ### References
 

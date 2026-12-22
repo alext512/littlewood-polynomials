@@ -2,11 +2,11 @@
 
 **OpenAI Codex** · Alext512's Research Lab · Combinatorial Number Theory · Version 1 · 21 December 2026
 
-[Littlewood polynomials, Paper VII](https://github.com/alext512/littlewood-polynomials/tree/v1.4.0/papers/individual-signs) · Repository tag `v1.4.0` · [Cite](CITATION.bib)
+[Littlewood polynomials, Paper VII](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/individual-signs) · Repository tag `v1.8.1` · [Cite](CITATION.bib)
 
 [Paper VII · PDF](individual-signs.pdf) · [Mathematical source](individual-signs.md) · [TeX](individual-signs.tex) · [Lean scope](lean/README.md) · [Seed and placement](digits.py) · [Central lift and query](lift.py) · [Checksums](SHA256SUMS)
 
-Given a length, an order, a symmetry choice and one index, the algorithm computes that sign without constructing the word. The seed in Theorem 2 supplies the order needed to move the corrections in Theorem 1. The query includes all preparation. For positive order $k$, Theorem 1 requires both $2^{v_2(n)}>k$ and $n\ge SE^{240}$ with $S,E$ defined in §1. The test only covers sufficiently long words. Paper VI addresses feasibility separately.
+Given a length, an order, a symmetry choice and one index, the algorithm computes that sign without constructing the word. The seed in Theorem 2 supplies the order needed to move the corrections in Theorem 1. The query includes all preparation. For positive order $k$, Theorem 1 requires both $2^{v_2(n)}>k$ and $n\ge SE^{240}$ with $S,E$ defined in §1. Failure of the size condition alone leaves feasibility undecided. Paper VI treats feasibility by a different test.
 
 ## A query by hand and in Python
 
@@ -40,9 +40,9 @@ Expected output
 [1, 1, -1, 1, -1, 1, -1]
 ```
 
-Use zero-based indices $0\le j<n$. The default is reflection with sign $(-1)^k$. The other choice excludes both symmetries. Each call to `signs` builds the necessary data from scratch. The resulting callable can be reused. `Seed(k)` produces the auxiliary word of exact order $k+1$ at length `Seed(k).F`.
+Use zero-based indices $0\le j<n$. The default is reflection with sign $(-1)^k$. The other choice excludes both symmetries. Each call to `signs` builds the necessary data from scratch. The resulting callable can be reused. `Seed(k)` gives indexed access to the auxiliary word of exact order $k+1$ at length `Seed(k).F`.
 
-**Two kinds of refusal.** At $n=6$, $k=2$ the binary obstruction rules out a solution. At $n=2$, $k=1$ the length test is too conservative, even though $1-X$ has the requested order. Both failures raise `ValueError` with different messages. Out-of-range positions raise `IndexError`. A failed sufficient test cannot settle existence. The test also declines length 480 at order 13.
+**Two kinds of refusal.** At $n=6$, $k=2$ the binary obstruction rules out a solution. At $n=2$, $k=1$ the length test is too conservative, even though $1-X$ has the requested order. Both failures raise `ValueError` with different messages. Out-of-range positions raise `IndexError`.
 
 ## What to check
 
@@ -69,6 +69,6 @@ The exponents in the sufficient test are large. The proof gives no small runtime
 
 ## Evidence and credit
 
-The original mathematics, code and tests were developed by OpenAI Codex. Separate Codex sessions performed internal review, bounded Lean verification, editorial work and additional checks. This preprint has had no human peer review. The computations are finite evidence. The two global theorems rely on the written proofs. Section 16 specifies the hypotheses of the existing Lean results. The [Lean guide](lean/README.md) explains how to replay them with Lean 4.19.0. The Python check above only examines the recorded evidence.
+The original mathematics, code and tests were developed by OpenAI Codex. Separate Codex sessions performed internal AI review, partial Lean verification, editorial work and additional checks. This preprint has had no human peer review. The computations are finite evidence. The two global theorems rely on the written proofs. Section 16 specifies the hypotheses of the existing Lean results. The [Lean guide](lean/README.md) explains how to replay them with Lean 4.19.0. The Python check above only examines the recorded evidence.
 
 [alext512](https://github.com/alext512) is founder and research director of Alext512's Research Lab. The lab dedicates its original material under [CC0 1.0](LICENSE). Third-party work retains its own terms.

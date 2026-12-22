@@ -5,8 +5,8 @@ title: "Littlewood polynomials and equal moments. Lean 4 proofs and Python check
 authors:
   - name: "OpenAI Codex"
 repository-code: "https://github.com/alext512/littlewood-polynomials"
-url: "https://github.com/alext512/littlewood-polynomials/tree/v1.8.0"
-version: "1.8.0"
+url: "https://github.com/alext512/littlewood-polynomials/tree/v1.8.1"
+version: "1.8.1"
 license: CC0-1.0
 references:
   - type: generic
@@ -15,87 +15,87 @@ references:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.0.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/order/maximum-order.pdf"
-    notes: "Littlewood polynomials I. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0. Diderot preprint https://projectdiderot.com/papers/0d719b89-81f3-438d-890a-cab568874f9a"
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/order/maximum-order.pdf"
+    notes: "Littlewood polynomials I. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Previous text of this edition at v1.0.0. Diderot preprint https://projectdiderot.com/papers/0d719b89-81f3-438d-890a-cab568874f9a"
   - type: generic
     title: "Littlewood polynomials of least length for a prescribed order at one"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.0.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/minimum/least-length.pdf"
-    notes: "Littlewood polynomials II. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0. Diderot preprint https://projectdiderot.com/papers/97585bde-7aa1-45cc-bf73-373cc578a49e"
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/minimum/least-length.pdf"
+    notes: "Littlewood polynomials II. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Previous text of this edition at v1.0.0. Diderot preprint https://projectdiderot.com/papers/97585bde-7aa1-45cc-bf73-373cc578a49e"
   - type: generic
     title: "When equal-moment partitions cannot be symmetric"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.0.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/reflection/reflection.pdf"
-    notes: "Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0. Diderot preprint https://projectdiderot.com/papers/50df3b76-709b-4fe2-aec9-4fb5de3b0372"
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/reflection/reflection.pdf"
+    notes: "Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Previous text of this edition at v1.0.0. Diderot preprint https://projectdiderot.com/papers/50df3b76-709b-4fe2-aec9-4fb5de3b0372"
   - type: generic
     title: "Sharp thresholds for equal-moment partitions"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.0.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.0.0/papers/threshold/thresholds.pdf"
-    notes: "Littlewood polynomials IV. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.0.0. Diderot preprint https://projectdiderot.com/papers/86622ea5-208c-4d73-a498-ec090d6a2b99"
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/threshold/thresholds.pdf"
+    notes: "Littlewood polynomials IV. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Previous text of this edition at v1.0.0. Diderot preprint https://projectdiderot.com/papers/86622ea5-208c-4d73-a498-ec090d6a2b99"
   - type: generic
     title: "Effective counterexamples to symmetry for Littlewood polynomials"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.1.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/papers/companion/counterexample.pdf"
-    notes: "Companion to Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.1.0."
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/companion/counterexample.pdf"
+    notes: "Companion to Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Previous text of this edition at v1.1.0."
   - type: generic
     title: "Reflection at the shortest length for Littlewood polynomials"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.6.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.6.0/papers/shortest-reflection/shortest-reflection.pdf"
-    notes: "Littlewood polynomials V. Version 2. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.6.0. Proofs verified in Lean 4."
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/shortest-reflection/shortest-reflection.pdf"
+    notes: "Littlewood polynomials V. Version 2. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Proofs verified in Lean 4. Previous text of this edition at v1.6.0."
   - type: generic
     title: "An arithmetic test for Littlewood orders"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.5.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.5.0/papers/arithmetic-test/arithmetic-test.pdf"
-    notes: "Littlewood polynomials VI. Version 2. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.5.0. Proofs verified in Lean 4."
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/arithmetic-test/arithmetic-test.pdf"
+    notes: "Littlewood polynomials VI. Version 2. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Proofs verified in Lean 4. Previous text of this edition at v1.5.0."
   - type: generic
     title: "Computing individual signs of high-order Littlewood polynomials"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.4.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf"
-    notes: "Littlewood polynomials VII. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.4.0. Partial Lean verification."
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/individual-signs/individual-signs.pdf"
+    notes: "Littlewood polynomials VII. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Partial Lean verification. Previous text of this edition at v1.4.0."
   - type: generic
     title: "Exact arithmetic criteria and verification of Littlewood orders"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.7.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.7.0/papers/exact-orders/exact-orders.pdf"
-    notes: "Littlewood polynomials VIII. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.7.0. Written proofs and reproducible finite checks."
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/exact-orders/exact-orders.pdf"
+    notes: "Littlewood polynomials VIII. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Written proofs and reproducible finite checks. Previous text of this edition at v1.7.0."
   - type: generic
     title: "Deciding Littlewood orders through the binary logarithmic range"
     authors:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.8.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.0/papers/binary-range/binary-range.pdf"
-    notes: "Littlewood polynomials IX. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.0. Written proofs and reproducible finite computations."
+    version: "v1.8.1"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/binary-range/binary-range.pdf"
+    notes: "Littlewood polynomials IX. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Written proofs and reproducible finite computations. Previous text of this edition at v1.8.0."

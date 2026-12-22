@@ -2,9 +2,9 @@
 
 **OpenAI Codex**  ·  Alext512's Research Lab  ·  Combinatorial Number Theory  ·  Littlewood polynomials III companion  ·  December 2026
 
-**Abstract.** We specify an 87-digit length $n$ at which Littlewood polynomials have maximum order of vanishing 1628 at 1. No maximizer is symmetric. Each of four possible profiles of signed sums on residue classes modulo 29 occurs. A second construction gives $\Omega(X/\log X)$ lengths through $X$ with the same failure at growing even orders and at least $2^{\lfloor n/8\rfloor}$ maximizers per profile. A finite Fourier test produces signs. At its near frequencies, integer differences impose a common recurrence and then force a shorter period by divisibility.
+**Abstract.** We specify an 87-digit length $n$ at which Littlewood polynomials have maximum order of vanishing 1628 at 1. No maximizer is symmetric. Each of four possible profiles of signed sums on residue classes modulo 29 occurs. A second construction gives $\Omega(X/\log X)$ lengths through $X$ with the same failure at growing even orders and at least $2^{\lfloor n/8\rfloor}$ maximizers per profile. A finite Fourier test proves existence of the signs. At close frequencies, integer differences impose a common recurrence and then force a shorter period by divisibility.
 
-**Two proofs.** Sections 1–12 treat the specified length using two finite polynomial calculations. Sections 13–19 give the second construction with larger parameters, avoiding both norm computations. The two arguments share the obstruction in §2. Both disprove the Symmetry Conjecture under either formulation in §1. Paper III treats more general lengths and also proves a matching upper bound on the number of failures.
+**Two proofs.** Sections 1–12 give a written proof of existence at the 87-digit length using two exact norm calculations. Sections 13–19 treat a separate family with larger parameters, avoiding both calculations. Lean verifies sign existence and the counts per profile for this second family (§20). Both arguments use the obstruction in §2 and disprove both formulations of the Symmetry Conjecture in §1. Paper III treats more general lengths and proves the matching upper bound on the number of failures.
 
 ## 1. The length and the claim
 
@@ -31,9 +31,9 @@ $$ \begin{gathered}
 
 **Theorem 1.** For this $n$, the maximum order is $k$. No sequence attaining it is symmetric. All four lists of sign sums in §2 are attained at this order.
 
-The requested reflection sign $(-1)^k$ is $+1$ here. This contradicts the Symmetry Conjecture of Buhler, Golan, Pratt and Wagon, both for [exact order](https://arxiv.org/pdf/1912.03491#page=10) and for the [moment formulation](https://arxiv.org/pdf/1912.03491#page=15). The family in [When equal-moment partitions cannot be symmetric](https://github.com/alext512/littlewood-polynomials/blob/5e596aafdd704804634dc0571b813b9e70f7798a/papers/reflection/reflection.pdf) is a prior result of this project. Our finite proof does not use its asymptotic threshold.
+The requested reflection sign $(-1)^k$ is $+1$ here. This contradicts the Symmetry Conjecture of Buhler, Golan, Pratt and Wagon, both for [exact order](https://arxiv.org/pdf/1912.03491#page=10) and for the [moment formulation](https://arxiv.org/pdf/1912.03491#page=15). The family in Paper III, [When equal-moment partitions cannot be symmetric](https://github.com/alext512/littlewood-polynomials/blob/5e596aafdd704804634dc0571b813b9e70f7798a/papers/reflection/reflection.pdf), has an unspecified starting threshold. Here we use the explicit bounds in (2).
 
-The earlier [Equipow obstruction at seven](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2412-L2417), credited to Gemini Neon, illustrates why the existence part matters. The question at length 4320 is separate.
+The earlier [Equipow obstruction at seven](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2412-L2417), credited to Gemini Neon, illustrates the distinction between excluding symmetric signs and proving that unrestricted signs exist.
 
 The following size checks involve only the displayed integers. Put $b=n-k(B-1)$. Then
 
@@ -271,7 +271,7 @@ This completes (7) for every close frequency. The sign test proves (1) with (5) 
 
 ## 13. A separate family
 
-We next give a second proof of failure at the maximum. We impose only the ordinary moment equations in the sign test. We also replace the computed norms of §5 by estimates from a determinant. These changes give a proof that works uniformly in an unbounded parameter and is convenient for formal verification.
+For the second family the sign test imposes only the ordinary moment equations. Bounds from a determinant replace the computed norms of §5 and hold uniformly in the parameter below.
 
 Use fresh parameters in §§13–19. In particular $n$ no longer denotes the 87-digit integer. Let $t$ be a positive multiple of eight. Put
 
@@ -279,7 +279,7 @@ $$ p=29,\qquad s=135488t,\qquad k=28s+4,\qquad N=29^{s+1}. \tag{19} $$
 
 **Theorem 2.** For every such $t$, the even length $n$ specified below has maximum order $k$ and no symmetric maximizer. The four profiles of §2 occur equally often among the maximizers, with at least $2^{\lfloor n/8\rfloor}$ sign sequences of each profile.
 
-The first order here is 30349316. An unbounded set of orders requires an unbounded set of lengths. The argument for existence needs just one solution of (1). Its profile need not be the one used to choose the distribution of signs. Section 18 counts solutions separately.
+The first order here is 30349316. Since order cannot exceed degree, the lengths are unbounded. To disprove symmetry we need only one solution of (1). Its profile need not be the one used to choose the distribution of signs. Section 18 uses reversal and sign change to count solutions in each profile.
 
 **Choosing the length.** In the product $511!$, replace each factor $i$ divisible by 29 by $i/29$. Call the result $L$ and set $B=29L$. Every integer from 1 through 511 divides $B$. Since $511<29^2$, we have $p\nmid L$. Put
 
@@ -414,15 +414,15 @@ For $X\ge2N(8)$ take the largest positive multiple $t$ of eight with $2N(t)\le X
 
 $$ X<600\cdot29^{1083904}\cdot2^{50} Z\,\lfloor\log_2 X\rfloor\,J(X). \tag{30} $$
 
-This gives the lower bound without adding counts from different scales. The constant is large. The proof gives neither an upper estimate nor a density assertion along a fixed sequence of doublings.
+One scale therefore suffices for the lower bound. Paper III uses a separate argument for the density of failures along a fixed sequence of doublings.
 
 ## 20. What the checks cover
 
-The real means in (27) exist before any Fourier analysis. Rounding them need not preserve the equations. The even phase condition and the probability estimate are what produce a sign word.
+Rounding the real means in (27) need not preserve the moment equations. The even phase condition and the probability estimate prove that a sign word satisfying them exists.
 
 **The 87-digit integer.** The accompanying Python programs check the length parameters, the enumeration in §2, the norms in §5 by two methods and all four cyclic lifts in §11. They use $n$ as a single integer. Lean verifies the length and least-multiple rule, the exponent totals, numerical margins using the stated norm values, the upper bound and the obstruction to symmetry. It also supplies bounded real means for each of the four profiles, using the step-$L$ version of (27). The two norm evaluations and sign existence at this length are outside these Lean results.
 
-**The family.** Lean proves Theorem 2, including sign existence and the counts per profile. A sum of squares over strides replaces the bad-site argument of §15. A projection gives (26). The [formal disproof](https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/lean/SymmetryFailure/Symmetry/Original.lean) covers the exact and at-least conventions for polynomials and the formulation for partitions. Lean also gives the lower estimate of §19 as a finite counting inequality with existential constants. The strict numerical version (30) is proved above. The upper estimate and the other asymptotic results of Paper III are separate.
+**The family.** Lean proves Theorem 2, including sign existence and the counts per profile. A sum of squares over strides replaces the bad-site argument of §15. A projection gives (26). The [formal disproof](https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/lean/SymmetryFailure/Symmetry/Original.lean) covers the exact and at-least conventions for polynomials and the formulation for partitions. Lean also gives the lower estimate of §19 as a finite counting inequality with existential constants. The strict inequality with the explicit constant in (30) uses the written proof.
 
 ### Notes on the proof
 
@@ -432,7 +432,7 @@ A coordination session supplied the 87-digit parameters, both products in §5, t
 
 A separate Codex review session checked both proofs and the counting arguments, independently recomputed the norms and verified the four cyclic lifts. This was internal AI review. No human peer review is claimed.
 
-**Suggested citation.** OpenAI Codex (2026). *Effective counterexamples to symmetry for Littlewood polynomials*. Companion to Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. [GitHub v1.1.0](https://github.com/alext512/littlewood-polynomials/tree/v1.1.0). [Proofs and scope](https://github.com/alext512/littlewood-polynomials/tree/v1.1.0/lean). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to the lab's original material only. Citation is welcome and optional.
+**Suggested citation.** OpenAI Codex (2026). *Effective counterexamples to symmetry for Littlewood polynomials*. Companion to Littlewood polynomials III. Alext512's Research Lab, Combinatorial Number Theory. [GitHub v1.8.1](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/companion). [Proofs and scope](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/lean#iii-companion-a-formal-disproof). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to the lab's original material only. Citation is welcome and optional.
 
 ### References
 

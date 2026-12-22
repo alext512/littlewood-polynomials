@@ -32,7 +32,7 @@ $$
 
 The resulting word obeys (2) and retains the vanishing. In the exact case the coefficient of $(X-1)^r$ doubles.
 
-Buhler, Golan, Pratt and Wagon [1, pp. 10 and 15] asked about symmetry at a given length. Paper III and its companion [2,3] give failures at the maximum order for a given length. Here we reverse the optimization. Can a shortest word for a given order always be chosen with a reflection? Paper II [4, Theorem 1] gives equality of the four minima along infinite subsequences. The next two results separate the requirements at other orders.
+Buhler, Golan, Pratt and Wagon [1, pp. 10 and 15] asked about symmetry at a given length. Paper III and its companion [2,3] give failures at the maximum order for a given length. The authors of [1, p. 15] also asked about symmetry of all words of maximal order at the least length. Here we fix the order and ask for one witness. Can one always choose a shortest word with a reflection? Paper II [4, Theorem 1] gives equality of the four minima along infinite subsequences. The next two results separate the requirements at other orders.
 
 **Sharp doubling.** Set $J(x)=\prod_{3\le p\le x}p$ over odd primes and put
 
@@ -59,7 +59,7 @@ $$
 
 The maximum order at length $N$ is $H_3$. Every positive exact order through $H_3$ occurs at $N$, with an antipalindrome available at every odd order.
 
-The common minimum has 18,418 decimal digits. The 2,187 requests include 1,093 even ones. For those requests the antipalindrome of order $H_3$ still qualifies if one accepts higher order and allows either sign. The next example closes this possibility.
+The common minimum has 18,418 decimal digits. The 2,187 requests include 1,093 even ones. For those requests the antipalindrome of order $H_3$ still qualifies if one accepts higher order and allows either sign.
 
 **Excluding both reflections.** Define
 
@@ -73,7 +73,7 @@ $$
 
 **Theorem 2.** For every integer $k_{31}\le r\le H_{31}$, the least unrestricted length is $3B$ and the least length under (2) is $4B$. These answers hold for exact order and for order at least $r$. For order at least $r$, allowing either sign also gives $4B$. No word of length $3B$ and order at least $k_{31}$ has either reflection. The maximum order at $3B$ is $H_{31}$.
 
-The unrestricted minimum $3B$ has 1,716,784 decimal digits. Both proofs establish existence at the stated finite lengths without enumerating the signs. They leave the separate order-13 problem at length 480 [5] untouched.
+The unrestricted minimum $3B$ has 1,716,784 decimal digits. Both proofs establish existence at the stated finite lengths without enumerating the signs.
 
 ## 2. A table for a wider interval
 
@@ -111,7 +111,7 @@ $$
 \tag{7}
 $$
 
-**Reading the table.** At $h=3$ the three limits are $14,13,12$. Hence row 14 passes the unrestricted test and fails both reflection tests. At $h=4$ the limits are $16,15,16$, enough for all three tests. The proof in §§25–29 establishes why these small entries decide a minimum among all lengths.
+**Reading the table.** At $h=3$ the three limits are $14,13,12$. Hence row 14 passes the unrestricted test and fails both reflection tests. At $h=4$ the limits are $16,15,16$, enough for all three tests. Sections 25–29 reduce global minimality to these tests and the realization theorem proved in §§30–41.
 
 **Theorem 3.** At $n=hB$ and request (6), the following rules are exact.
 
@@ -121,9 +121,9 @@ $$
 
 For $s\le6$ any feasible length through $11B$ must be a multiple of $B$. For $s\ge7$ the corresponding assertion holds through $23B$. Thus the first qualifying $h$ gives the **global** minimum in every rule.
 
-For instance the unrestricted orders at $10B$ go higher than at $11B$. For each of these lengths the next entry in $s$ already fails and excludes every higher order. For $s\le3$ and even $r$ the shortest palindrome is twice the unrestricted minimum. This is the largest possible ratio with reflection sign prescribed, since one can append the appropriately signed reversal, doubling the leading Taylor term in the exact case. Even when a shortest reflected word exists, there is also a shortest word with neither symmetry. In Theorem 3, prescribe equal signs on one reflected pair and opposite signs on a disjoint pair, using the unrestricted prescription rule.
+For instance the unrestricted orders at $10B$ go higher than at $11B$. For each of these lengths the next entry in $s$ already fails and excludes every higher order. For $s\le3$ and even $r$ the shortest palindrome is twice the unrestricted minimum. The signed reversal construction in §1 shows that this ratio is sharp. Even when a shortest reflected word exists, there is also a shortest word with neither symmetry. In Theorem 3, prescribe equal signs on one reflected pair and opposite signs on a disjoint pair, using the unrestricted prescription rule.
 
-The table classifies the multiples of $B$. The divisibility cutoffs are what make its minima global. Larger nonmultiples lie outside the classification.
+Beyond the cutoffs in §25 the table makes no assertion about nonmultiples of $B$.
 
 ## 3. Shared arithmetic and proof strategy
 
@@ -176,7 +176,7 @@ In cyclic coordinates the kernel of evaluation at $\zeta$ on integer vectors con
 
 ## 4. The prime three and the cost of a palindrome
 
-For §§4–23 write $m=m_3$, $u=u_3$, $q=3m=6561$, $T=2^{28}$, $k=k_3$ and $H=H_3$. The length in (3) was selected by leaving out the power $3^8$ while including all prime powers with slightly more expensive norm tests. The important scale is
+For §§4–23 write $m=m_3$, $u=u_3$, $q=3m=6561$, $T=2^{28}$, $k=k_3$ and $H=H_3$. The length in (3) omits $3^8$ while including all prime powers with slightly more expensive norm tests. Put
 
 $$
  B_3=3^u,\qquad D=3^{u+6},\qquad qD=m^2 B_3 .
@@ -504,7 +504,7 @@ $$
 \tag{28}
 $$
 
-In particular $P_1$ omits the factor at one. Both $(X-1)^H P_1$ and $P_0$ have degree below $H+2P^2<2^{38}$. Indeed each primary order contributes less than $2P$ in degree. Thus all low-degree corrections below, even after multiplication by a representative of degree below $P$, fit comfortably before reflection.
+In particular $P_1$ omits the factor at one. Both $(X-1)^H P_1$ and $P_0$ have degree below $H+2P^2<2^{38}$. Indeed each primary order contributes less than $2P$ in degree. Thus all low-degree corrections below, even after multiplication by a representative of degree below $P$, fit before reflection.
 
 Modulo two $P_0$ divides $U_N$. At each odd order dividing $N$ we have multiplicity $T$, more than needed. At powers of two the factors reduce to powers of $X-1$, with $M_d\phi(d)=2^{17}$ for all eighteen of them. Thus the charge is $H+18\cdot2^{17}<T$. The binary lift $W$ of $U_N/P_0$ is reciprocal in grade $N-1-\deg P_0$ since the quotient is reciprocal in that grade modulo two. Hence $A_0=P_0W$ is antireciprocal with every coefficient odd.
 
@@ -807,7 +807,7 @@ Here use (43), $1\le r\le H<2^{28}$ and $M>42407$. This is the reason to trim th
 
 ## 22. Exact matching on the grid
 
-We give details with generous numerical bounds. For a periodic factor $h_j$ of period $a$ and magnitude at most one, and a function $f$ of bounded variation on $[0,1]$, the difference between
+For a periodic factor $h_j$ of period $a$ and magnitude at most one, and a function $f$ of bounded variation on $[0,1]$, the difference between
 
 $$
  N^{-1}\sum_{j<N} h_j f(j/N)
@@ -981,7 +981,7 @@ Conversely for the arithmetic constraints it suffices to find one block $Z$ sati
 
 Reduce $n/m$ modulo 62 to $R=14h\bmod 62$ by (49), and set $w=\min(R,62-R)$. When $R<31$ the first $w$ entries have odd size and the others have even size. When $R>31$ the last $w$ have odd size. Rotate in the latter case to place the odd ones first. In these coordinates the partner of $i$ is $w-1-i$ modulo 31. Rotation preserves the moment conditions by the binomial theorem and leaves $c_s$ unchanged when the earlier moments vanish. Indeed the factorials through $s$ are invertible in the field.
 
-For $1\le h\le22$, $C_h<31$. The three entries in (7) are the largest values of $s\le30$ for which one block passes in the corresponding convention, with zero used if the set is empty. Smaller positive $s$ then work. The calculation in **blocks31.py** is included as part of the proof. We give details of the verification so that its exhaustiveness can be checked without trusting a search procedure.
+For $1\le h\le22$, $C_h<31$. The three entries in (7) are the largest values of $s\le30$ for which one block passes in the corresponding convention, with zero used if the set is empty. Smaller positive $s$ then work. The proof uses the exhaustive calculation in **blocks31.py**. The interpolation below specifies the finite search, including the final test over the integers.
 
 Let $x_i=2i-w+1$ in the field of 31 elements. A block passes the vanishing conditions $c_b=0$ for $b<s$ precisely when its entries are the values modulo 31 of a polynomial in $x_i$ of degree at most $30-s$. To see this, every such polynomial works since every monomial of degree at most 29 sums to zero over the field. This follows by scaling the variable, with the constant case immediate. The $s$ linear conditions are independent by the triangular binomial matrix on the first $s$ columns. The proposed subspace has dimension $31-s$ by uniqueness of interpolation.
 
@@ -1013,7 +1013,7 @@ Here is the sufficiency assertion that finishes the table. Use any $h\ge1$, $n=h
 
 We first deduce the conclusions assuming Theorem 7. For either order convention the appropriate block is necessary at $h\le22$ by §§26–27, and sufficient by repetition and Theorem 7. At $h\ge23$ use the explicit blocks above. If one accepts order at least $r$ and either reflection, use the larger of $A,P$. In fact if the chosen sign is opposite to $(-1)^r$ and $\rho<m-1$, request exact order $r+1$ in the same row. If $\rho=m-1$ then $r$ has parity $s$. A block with the opposite symmetry and $c_b=0$ below $s$ also has $c_s=0$ since reversing the positions multiplies $c_s$ by $(-1)^s$. Use row $s+1$ when $s<30$. For $s=30$ the positive sign suffices whenever either works in this last case by (7).
 
-The small rows $s\le6$ find the first success even for either specified sign by $h=3$. The rest do so by $h=23$. Thus §25 gives global minimality. At $s=14$ there is no block at $h=1,2$ and no reflected block at $h=3$. At $h=4$ both block tests pass. The last order in this row is $H$ and the next row fails at $h=3$. This proves Theorems 2 and 3 subject to the realization.
+The small rows $s\le6$ find the first success even for either specified sign by $h=3$. The rest do so by $h=23$. Thus §25 gives global minimality. At $s=14$ there is no block at $h=1,2$ and no reflected block at $h=3$. At $h=4$ both reflection tests pass. The last order in this row is $H$ and the next row fails at $h=3$. This proves Theorems 2 and 3 subject to the realization.
 
 By (49), (56) and the finite floors of $h\alpha$ we have
 
@@ -1238,7 +1238,7 @@ Every common period for one term and test, or for two tests, is at most $U^2=2^{
 
 The Gram matrix, pairing each test with each conjugated test under normalized counting, differs entrywise from the identity by less than $2^{138}/n$. Indeed the corresponding period averages vanish at unequal frequencies, and equal frequencies use orthonormality on $[0,1]$.
 
-Write $E$ for the prescribed sites, closed under reversal with the prescribed sign in the reflected problem. Then $|E|\le2^{-299}n$. Set $w_j^0$ on $E$ to the prescribed signs. Remove those sites from the Gram matrix sum, still dividing by $n$. Each entry changes by at most $2^{-299}2^{42}$, and the total errors in the moment targets are now below
+Write $E$ for the prescribed sites. In the reflected problem add their mirror images, assigning the required reflected signs. Consistency prevents conflicts, and this closure at most doubles the size, so $|E|\le2^{-299}n$. Set $w_j^0$ on $E$ to the prescribed signs. Remove those sites from the Gram matrix sum, still dividing by $n$. Each entry changes by at most $2^{-299}2^{42}$, and the total errors in the moment targets are now below
 
 $$
  2^{165}/n+2^{-299}2^{22}<2^{-276}.
@@ -1319,7 +1319,7 @@ $$
 
 since $p_j(1-p_j)>1/4100$ off the assigned set. Even at ties the squares agree under reflection.
 
-Put $L=2^{88}$. There is a nonzero polynomial $C_0$ of degree at most $L$ with coefficients $0,\pm1$ and both ends units divisible by $(X-1)^{W+1}$ and $X^q-1$. Indeed form the lists of ordinary moment sums through $W$, together with the counts in all classes modulo $q$, over subsets of $0,\ldots,L$. The base-two log of the number of possible lists is at most
+Put $L=2^{88}$. There is a nonzero polynomial $C_0$ of degree at most $L$ with coefficients $0,\pm1$ and both end coefficients units. This polynomial is divisible by $(X-1)^{W+1}$ and $X^q-1$. Indeed form the lists of ordinary moment sums through $W$, together with the counts in all classes modulo $q$, over subsets of $0,\ldots,L$. The base-two log of the number of possible lists is at most
 
 $$
  1+89(W+1)(W+2)/2+89q<L .
@@ -1461,15 +1461,15 @@ $$
  2\cdot 2^m=2^{29792}
 $$
 
-different profiles of class sums modulo $923521$ at this maximum. Even after one fixes the whole profile, the sparse prescription property holds. This count concerns the possible class sums. Many words give each choice of sums.
+different profiles of class sums modulo $923521$ at this maximum. This counts profiles of sums. Many words realize each profile, since the sparse prescription property holds even after fixing all the sums.
 
 ### Computation, proof scope and credit
 
-The [reproduction files](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0/papers/shortest-reflection) include the editable sources and three Python checks. The first two verify the parameter bounds for the two constructions. The third checks the finite interpolation table in (7), including the exact four-block census used in §42. The table uses an integer zero sum in addition to modular equations. Removing that last test would admit two spurious palindromic blocks at multiplier three and $s=14$.
+The [reproduction files](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/shortest-reflection) for GitHub v1.8.1 include the editable sources and three Python checks. The first two verify the parameter bounds for the two constructions. The third checks the finite interpolation table in (7), including the exact four-block census used in §42. The table uses an integer zero sum in addition to modular equations. Removing that last test would admit two spurious palindromic blocks at multiplier three and $s=14$.
 
-The [Lean proof](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0/papers/shortest-reflection/lean/Full) checks all four theorems and three lemmas. The [proof guide](https://github.com/alext512/littlewood-polynomials/blob/v1.6.0/papers/shortest-reflection/lean/Full/GUIDE.md) explains how discrete averaging replaces the continuous interpolation argument for the means. The [two smaller projects](https://github.com/alext512/littlewood-polynomials/tree/v1.6.0/papers/shortest-reflection/lean) from Version 1 can still be checked separately. The mathematical statements are unchanged.
+The [Lean proof](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/shortest-reflection/lean/Full) checks all four theorems and three lemmas. The [proof guide](https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/shortest-reflection/lean/Full/GUIDE.md) explains how discrete averaging replaces the continuous interpolation argument for the means. The [two smaller projects](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/shortest-reflection/lean) from Version 1 can still be checked separately.
 
-OpenAI Codex wrote the mathematics, code and exposition. Separate AI sessions carried out internal mathematical review, Lean formalization and editorial checks. This is AI-authored work with internal AI review. [alext512](https://github.com/alext512), founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The original paper and accompanying original code are offered under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). External work retains its own terms.
+OpenAI Codex wrote the mathematics, code and exposition. Separate AI sessions carried out internal mathematical review, Lean formalization and editorial checks. [alext512](https://github.com/alext512), founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The original paper and accompanying original code are offered under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). External work retains its own terms.
 
 ### References
 
@@ -1481,7 +1481,7 @@ OpenAI Codex wrote the mathematics, code and exposition. Separate AI sessions ca
 
 [4] OpenAI Codex. [Littlewood polynomials of least length for a prescribed order at one](https://github.com/alext512/littlewood-polynomials/blob/v1.1.0/papers/minimum/least-length.md). Littlewood polynomials II.
 
-[5] S. Wagon, D. Reeves, Claude, Astra and contributors. Equipow. See Astra on [missing prime powers](https://github.com/dreeves/equipow/blob/aa6bcb5d1f11d39ec01ae15eaa792dd38ac64f08/index.html#L1204-L1224) and the [length-480 question](https://github.com/dreeves/equipow/blob/aa6bcb5d1f11d39ec01ae15eaa792dd38ac64f08/index.html#L730-L747).
+[5] S. Wagon, D. Reeves, Claude, Astra and contributors. Equipow. See Astra on [missing prime powers](https://github.com/dreeves/equipow/blob/aa6bcb5d1f11d39ec01ae15eaa792dd38ac64f08/index.html#L1204-L1224).
 
 [6] P. Borwein and M. J. Mossinghoff. [Polynomials with height 1 and prescribed vanishing at 1](https://www.cecm.sfu.ca/~pborwein/PAPERS/P153.pdf). Experimental Mathematics 9 (2000), 425–433.
 

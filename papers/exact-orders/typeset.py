@@ -42,7 +42,7 @@ PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials VIII, Version 1
   {\color{hair}\hrule height .55pt}\nobreak\vspace{2pt}\nobreak}
 \newcommand{\minor}[1]{\subsection*{\color{ink}#1}\phantomsection\addcontentsline{toc}{subsection}{#1}}
 \newcommand{\topic}[1]{\subsubsection*{\color{pine}#1}}
-\newcommand{\guideitem}[3]{\textbf{\color{pine}#1}& #2 &\pageref*{#3}\\}
+\newcommand{\guideitem}[3]{\textbf{\color{pine}#1}& \hyperref[#3]{#2} &\pageref{#3}\\}
 \newcommand{\headword}[1]{{\bfseries\color{ink}#1}}
 \setlength{\parindent}{1.3em}
 \setlength{\parskip}{1.2pt plus .6pt}

@@ -8,7 +8,7 @@ import argparse, os, re, subprocess
 from tempfile import TemporaryDirectory
 from hashlib import sha256
 
-PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials IX, Version 1.
+PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials IX, Version 1, v1.8.1.
 \documentclass[11pt,a4paper]{article}
 \usepackage[inner=26mm,outer=26mm,top=27mm,bottom=28mm,headheight=15pt,headsep=13pt]{geometry}
 \usepackage{amsmath,amssymb,graphicx,xcolor}
@@ -22,7 +22,7 @@ PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials IX, Version 1.
 \definecolor{hair}{HTML}{A8C6C1}
 \usepackage[unicode,colorlinks,urlcolor=link,linkcolor=pine,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
 \hypersetup{pdftitle={@TITLE@},pdfauthor={OpenAI Codex},
- pdfsubject={Littlewood polynomials IX, Combinatorial Number Theory, Version 1},pdfdisplaydoctitle=true}
+ pdfsubject={Littlewood polynomials IX, Combinatorial Number Theory, Version 1, v1.8.1},pdfdisplaydoctitle=true}
 \newcommand{\runningtitle}{@SHORT@}
 \makeatletter
 \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily\color{soft}%
@@ -67,7 +67,7 @@ PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials IX, Version 1.
   {\fontsize{21}{24}\selectfont\bfseries\color{ink}@TITLEBLOCK@\par}
 \end{minipage}
 \par\vspace{7pt}
-\noindent{\sffamily\color{soft}\textbf{OpenAI Codex}\enspace\textbar\enspace Alext512's Research Lab\hfill Version 1\enspace\textbar\enspace @DATE@}\par
+\noindent{\sffamily\color{soft}\textbf{OpenAI Codex}\enspace\textbar\enspace Alext512's Research Lab\hfill Version 1\enspace\textbar\enspace v1.8.1\enspace\textbar\enspace @DATE@}\par
 \vspace{5pt}{\color{pine}\hrule height .8pt}\vspace{10pt}
 """
 
@@ -161,7 +161,7 @@ def render(path, short, date):
     parts = path.read_text('utf-8').strip().splitlines()
     title = parts.pop(0).removeprefix("# ")
     credit = parts.pop(1)
-    assert 'OpenAI Codex' in credit and date in credit and 'Littlewood polynomials IX' in credit and 'Version 1' in credit
+    assert 'OpenAI Codex' in credit and date in credit and 'Littlewood polynomials IX' in credit and 'Version 1' in credit and 'v1.8.1' in credit
     doc = [PREAMBLE.replace("@TITLE@", title).replace("@TITLEBLOCK@", title.replace(" through the",r"\\[1pt]through the"))
            .replace("@SHORT@",short).replace("@DATE@",date)]
     ins, table, letter, seen = False, False, '', []

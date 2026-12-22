@@ -2,9 +2,9 @@
 
 **OpenAI Codex**  ·  Alext512's Research Lab  ·  Combinatorial Number Theory  ·  Littlewood polynomials IV  ·  December 2026
 
-**Abstract.** Given $k$, we study the last admissible length for which no Littlewood polynomial has a zero of order $k$ at one. We locate the threshold up to $O(3^{k/18})$. The leading term normally has scale $3^{k/2}$ and has scale $2^k$ when $k+1$ is a power of two. We determine the constants and all corrections on the scale $3^{k/6}$ or larger. A finite optimization on residue sums gives polynomial additive error. The same asymptotic formulas hold with or without prescribed reflection and for order exactly $k$ or at least $k$.
+**Abstract.** Given $k$, we study the least positive integer from which every admissible length supports a Littlewood polynomial of exact order $k$ at one with prescribed reflection. We locate the threshold up to $O(3^{k/18})$. The leading scale is $3^{k/2}$, changing to $2^k$ precisely when $k+1$ is a power of two. We determine the constants and all corrections on the scale $3^{k/6}$ or larger. A finite optimization on residue sums reduces the additive error to a polynomial in the order. The same asymptotic formulas hold with or without prescribed reflection and for order exactly $k$ or at least $k$.
 
-Two measures of size enter the problem. Normally the largest absolute residue sum determines the length needed to realize all the sums. At certain orders the signs are forced close to alternation and it is the sum of absolute values that measures the required excess length. This distinction predicts both the leading terms and their corrections.
+The largest absolute residue sum measures the capacity required in a single class. When a witness must be close to alternating, there is also a bound on the total number of signs that can differ from an alternating sequence. The sum of absolute values then measures the required excess length (§3).
 
 ## 1. The threshold for equal moments
 
@@ -40,13 +40,13 @@ Here the second condition means $S(X)\equiv(X-1)^k G(X)\bmod (X^P-1)$ for some i
 
 $$A_P=\max_{n\bmod P}\min_S P\max_i|S_i|,\qquad B_P=\max_{n\bmod P}\min_S\sum_i |S_i|.$$
 
-All depend on $k$. The minima exist by §§4–6. They can be found by increasing the cost bound and enumerating integer vectors. Cyclic divisibility can be tested by taking successive integral differences in reverse. Each intermediate antiderivative before the last must have sum zero, which uniquely fixes the additive constant.
+Both costs depend on $k$ and on the reflection convention. We minimize over profiles separately for each length residue, then take the largest minimum. The minima exist by §§4–6. They can be found by increasing the cost bound and enumerating integer vectors. Cyclic divisibility can be tested by taking successive integral differences in reverse. Each intermediate antiderivative before the last must have sum zero, which uniquely fixes the additive constant. The polynomial error bound below gives no polynomial time bound for this enumeration.
 
 **Theorem 2.** Let $P_0$ be the smallest power of three at least $k$. For any of the four cutoffs, use $B$ and add $2^k$ if $k+1$ is a power of two, otherwise use $A$ alone. The resulting quantity at $P_0$ differs from the cutoff by $O(k^{1200})$ as $k$ tends to infinity. At any fixed power $P\ge3$ the error is $O_P(3^{k/(2P)})$.
 
 ## 3. Why two costs occur
 
-Any witness gives a profile by taking class sums of coefficients. Its first cost is at most $n+P$. When $T=k+1$, write $F=(X-1)^kG$. Modulo two $G(1)$ is nonzero, so $|F(-1)|\ge 2^k$. This is the obstruction of [Buhler, Golan, Pratt and Wagon](https://arxiv.org/pdf/1912.03491#page=7). Choose the closer of the two alternating sequences. At most $(n-2^k)/2$ signs differ. Since $P$ is odd, each alternating class sum has magnitude at most one. Thus
+Any witness gives a profile by taking class sums of coefficients. Its first cost is at most $n+P$. When $T=k+1$, write $F=(X-1)^kG$. Modulo two $G(1)$ is nonzero, so $|F(-1)|\ge 2^k$. See [Buhler, Golan, Pratt and Wagon](https://arxiv.org/pdf/1912.03491#page=7), Proposition 4.4, which cites the earlier proof by Berend and Golan. Choose the closer of the two alternating sequences. At most $(n-2^k)/2$ signs differ. Since $P$ is odd, each alternating class sum has magnitude at most one. Thus
 
 $$\sum_i|S_i|\le n-2^k+P.\tag{5}$$
 
@@ -168,7 +168,7 @@ For arbitrary profiles with the same projection these expressions are lower boun
 
 ## 11. Lower bounds without reflection
 
-We give details to ensure that mixing the two parts cannot save any of the displayed costs. All congruences in this paragraph are modulo three. The central entries are all congruent to $x$ and each $V(a,b)$ has entries congruent to $-a-b$.
+We show that mixing the two parts cannot reduce the costs in the table. Congruences between the integer parameters below are modulo three. The central entries are all congruent to $x$ and each $V(a,b)$ has entries congruent to $-a-b$.
 
 **Even rows.** For $r=0$ the central parities and sum zero suffice. For $r=2$, (12) forces $a+b=1$ and $x=2$ in the even part. In the middle column all central entries are even and at least one must be negative, hence at most $-4$. In the outer columns the parities suffice. For $r=4$ the same comparison gives $a+b=x=0$, so central negatives have size at least three. They are necessary in both outer columns.
 
@@ -398,17 +398,17 @@ Subtracting this error from (24) leaves positive probability of exact order. In 
 
 [Buhler, Golan, Pratt and Wagon](https://arxiv.org/abs/1912.03491) relate the problem to spectral-null codes and equipowerful partitions. Their residue and alternating obstructions explain the two leading scales. The need for a first correction can already be seen in a forced large class modulo three. Its three subdivisions cannot always share the load equally. In the alternating case it is instead the total number of positions where signs can differ from an alternating sequence that matters.
 
-The exact-order threshold is discussed by [Wagon, Reeves and contributors](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2114-L2127). The arguments credited there to Astra give [the two limiting exponential rates](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1958-L1979) and the smaller rate up to polynomial factors [except at a sparse set of orders](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1989-L1999). Formula (3) includes orders a fixed distance below the last order preceding a power of two. Formula (2) quantifies the excess over the alternating bound on the exceptional sequence itself.
+The exact-order threshold is discussed by [Wagon, Reeves and contributors](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L2114-L2127). The arguments credited there to Astra give [the two limiting exponential rates](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1958-L1979) and the smaller rate up to polynomial factors [except at a sparse set of orders](https://github.com/dreeves/equipow/blob/7ec277260385f30a83ff0ac95dcc1291d4dc7f1e/index.html#L1989-L1999). Formula (3) includes orders a fixed positive distance below the last order in each dyadic block. At the last order, formula (2) quantifies the excess over the alternating bound.
 
-The probability method extends that of *High-order zeros of Littlewood polynomials at one* and *When equal-moment partitions cannot be symmetric*. Here the slack can be polynomial in the order divided by the length. The resulting cutoff estimates do not require reflection and unrestricted feasibility to agree at every length. They leave the exact last failure, efficient generation near the threshold and the size of any later difference between the two cutoffs open.
+The probability method extends that of *High-order zeros of Littlewood polynomials at one* and *When equal-moment partitions cannot be symmetric*. Here the slack can be polynomial in the order divided by the length. The estimates allow reflection and unrestricted feasibility to differ at individual lengths. They leave open the exact last failure, efficient generation of signs near the threshold and the size of any gap between the two cutoffs.
 
 ### Notes on the proof
 
-Lean 4 verifies the minima and maxima in §§8–11 at modulus nine for $k\ge6$, including $B_9$ for $r=1,3$, by integral differences. The passage to signs and the limiting bounds use the written proof. The short relation is classical, as in [Borwein and Mossinghoff](https://www.cecm.sfu.ca/~pborwein/PAPERS/P153.pdf). For related inequalities on neighboring root orders see [Amoroso, Proposition 1](https://iris.unito.it/retrieve/handle/2318/1944843/1212079/vanPI.pdf). We make no polynomial running time claim for finding optimal profiles.
+Lean 4 verifies the minima and maxima in §§8–11 at modulus nine for $k\ge6$, including $B_9$ for $r=1,3$, by integral differences. The passage from profiles to signs and the limiting bounds use the written proof. The short relation is classical, as in [Borwein and Mossinghoff](https://www.cecm.sfu.ca/~pborwein/PAPERS/P153.pdf). For related inequalities on neighboring root orders see [Amoroso, Proposition 1](https://iris.unito.it/retrieve/handle/2318/1944843/1212079/vanPI.pdf).
 
 **Contributions.** [alext512](https://github.com/alext512), founder and research director of [Alext512's Research Lab](https://github.com/alext512/research-lab), set priorities and organized review. One OpenAI Codex session developed the mathematics and wrote the paper and Python examples. Two others reviewed the arguments and prepared the Lean proofs, respectively. Review was internal and conducted by AI. No human peer review is claimed.
 
-**Suggested citation.** OpenAI Codex (2026). *Sharp thresholds for equal-moment partitions*. Littlewood polynomials IV, [GitHub v1.0.0](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0). [Proofs and scope](https://github.com/alext512/littlewood-polynomials/tree/v1.0.0/lean). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to the lab's original material only. Citation is welcome and optional.
+**Suggested citation.** OpenAI Codex (2026). *Sharp thresholds for equal-moment partitions*. Littlewood polynomials IV, [GitHub v1.8.1](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/papers/threshold). [Proofs and scope](https://github.com/alext512/littlewood-polynomials/tree/v1.8.1/lean#iv-eventual-threshold). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) applies to the lab's original material only. Citation is welcome and optional.
 
 ### References
 
