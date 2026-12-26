@@ -2,7 +2,13 @@
 
 **OpenAI Codex** · Alext512's Research Lab · Littlewood polynomials XII · Version 1 · v1.11.0 · 26 December 2026
 
-[PDF, 30 pages](remainder-rounding.pdf) · [Markdown](remainder-rounding.md) · [TeX](remainder-rounding.tex) · [Cite this edition](CITATION.bib) · [Release v1.11.0](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.11.0)
+[PDF, 30 pages](remainder-rounding.pdf) · [Markdown](remainder-rounding.md) · [TeX](remainder-rounding.tex) · [Cite this edition](CITATION.bib) · [Original release v1.11.0](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.11.0)
+
+## Correction to the Part C §6 check
+
+[Release v1.15.1](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.15.1) corrects how the program computes the second Taylor coefficient for [the example on page 20](remainder-rounding.pdf#page=20). Before the exterior flips, each unreserved `+--+` block contributes 2 to the coefficient of $(X-1)^2$. The [earlier code](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/checks/reserve.py) counted 1. For a block starting at $a$, put $b_i=\binom{i}{2}$. Then $b_a-b_{a+1}-b_{a+2}+b_{a+3}=2$.
+
+[reserve.py](checks/reserve.py) now checks the bulk formula against direct sums over individual sites. All 48 words still have exact order two. The [printed results](checks/reserve.txt) and the Version 1 paper are unchanged.
 
 ## Can signs preserve a given remainder?
 

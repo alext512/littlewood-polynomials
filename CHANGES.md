@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.15.1 · Paper XII, Part C §6
+
+The [Part C §6 check](papers/remainder-rounding/checks/reserve.py) now counts 2 per exterior `+--+` block in the second Taylor coefficient before flips. The previous code counted 1. Direct sums over the sites test the corrected formula. All 48 words have exact order two as reported. The [paper](papers/remainder-rounding/remainder-rounding.pdf) is unchanged.
+
 ## v1.15.0 · Paper XVI
 
 [Progression witnesses at every feasible Littlewood order](https://github.com/alext512/littlewood-polynomials/blob/v1.15.0/papers/progression-words/progression-words.pdf) shows that whenever a positive order is attainable at a given length, some word attaining it has a directly verifiable partition specifying all its signs. The [standalone package](papers/progression-words/README.md) includes written proofs and five reproducible computations.

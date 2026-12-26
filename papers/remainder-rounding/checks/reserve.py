@@ -85,12 +85,25 @@ def make_reserve():
     return used, control, extra
 
 
+def exterior_moments(blocks):
+    # Before flips, each +--+ block contributes (0, 0, 0, 2) at any block start.
+    return [0, 0, 0, 2*blocks]
+
+
 def test():
+    # Compare the bulk formula with literal sums on adjacent and separated blocks.
+    direct = [0]*4
+    assert direct == exterior_moments(0)
+    for blocks, start in enumerate((0, 4, n-4), 1):
+        for j, sign in enumerate((1, -1, -1, 1)):
+            adjust(direct, sign, moments(start+j))
+        assert direct == exterior_moments(blocks)
+
     used, control, extra = make_reserve()
     low = high = count = 0
     for t in range(48):
-        # Each unchanged block +--+ contributes (0,0,0,1).
-        col = [0, 0, 0, last-len(used)+extra]
+        col = exterior_moments(last-len(used))
+        col[3] += extra
         coeff = Counter()
         changed = set()
         for z in range(t % 3 + 1):

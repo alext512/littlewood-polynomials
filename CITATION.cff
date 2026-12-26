@@ -5,8 +5,8 @@ title: "Littlewood polynomials and equal moments. Lean 4 proofs and Python check
 authors:
   - name: "OpenAI Codex"
 repository-code: "https://github.com/alext512/littlewood-polynomials"
-url: "https://github.com/alext512/littlewood-polynomials/tree/v1.15.0"
-version: "1.15.0"
+url: "https://github.com/alext512/littlewood-polynomials/tree/v1.15.1"
+version: "1.15.1"
 license: CC0-1.0
 references:
   - type: generic

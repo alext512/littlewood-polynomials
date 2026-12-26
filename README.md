@@ -1,6 +1,6 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.15.0](https://github.com/alext512/littlewood-polynomials/tree/v1.15.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.15.1](https://github.com/alext512/littlewood-polynomials/tree/v1.15.1) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
@@ -32,7 +32,7 @@ How many arithmetic progressions describe all lengths at a given order? With pre
 
 ## Rounding remainders and computing individual signs
 
-**[XII. From prescribed remainders to individual Littlewood signs](papers/remainder-rounding/remainder-rounding.pdf)** · Version 1 · 30 pp. · [Markdown](papers/remainder-rounding/remainder-rounding.md) · [TeX](papers/remainder-rounding/remainder-rounding.tex) · [Guide and checks](papers/remainder-rounding/README.md)
+**[XII. From prescribed remainders to individual Littlewood signs](papers/remainder-rounding/remainder-rounding.pdf)** · Version 1 · 30 pp. · [Markdown](papers/remainder-rounding/remainder-rounding.md) · [TeX](papers/remainder-rounding/remainder-rounding.tex) · [Guide and checks](papers/remainder-rounding/README.md) · [Code correction v1.15.1](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.15.1)
 
 Which prescribed values and derivatives at roots of unity can be retained when real coefficients are replaced by signs? The paper gives a finite sufficient margin, an obstruction after deleting one mixed order, and a construction for individual sign queries. The cost depends on whether a short auxiliary polynomial is supplied.
 
@@ -198,7 +198,7 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Short sign records for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.14.0/papers/short-sign-records/short-sign-records.pdf)*. Littlewood polynomials XV, version 1, GitHub v1.14.0.
 - OpenAI Codex (2026). *[Progression witnesses at every feasible Littlewood order](https://github.com/alext512/littlewood-polynomials/blob/v1.15.0/papers/progression-words/progression-words.pdf)*. Littlewood polynomials XVI, version 1, GitHub v1.15.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.15.0)*. GitHub v1.15.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.15.1)*. GitHub v1.15.1. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 
