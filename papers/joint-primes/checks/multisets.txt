@@ -1,0 +1,11 @@
+second step cuts tested 852 largest excess (Fraction(-3051, 22475), 29)
+J 17 [1, 2, 3, 4, 4, 5, 5, 8]
+J 19 [1, 2, 3, 3, 5, 5, 5, 5]
+J 23 [1, 2, 3, 4, 4, 6, 6, 6]
+J 29 [1, 2, 3, 3, 5, 5, 7, 7]
+J 31 [1, 2, 3, 4, 5, 5, 5, 8]
+J 37 [1, 2, 3, 3, 4, 6, 6, 6]
+J 41 [1, 2, 3, 4, 5, 5, 7, 7]
+J 43 [1, 2, 3, 3, 4, 5, 7, 7]
+positive and negative multisets 717876 deficits larger than 1 [(17, 7, 5), (19, 7, 5), (19, 8, 5), (23, 8, 6), (31, 7, 5), (37, 8, 6)]
+selected g with height below mass bound 30 of 64 test tables 56 excesses []

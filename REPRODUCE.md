@@ -24,6 +24,7 @@ This needs only the Python standard library. The reference runs used CPython 3.1
 8. For [Paper VIII](papers/exact-orders/README.md), compare the standalone manifest, generated TeX and nine finite calculation outputs. The paper has written proofs.
 9. For [Paper IX](papers/binary-range/README.md), compare its standalone manifest, generated TeX, three finite proof calculations and three supplementary checks.
 10. For [Paper X](papers/dyadic-thresholds/README.md), compare its standalone manifest, generated TeX, the period calculation and the finite examples in the six programs.
+11. For [Paper XI](papers/joint-primes/README.md), compare its standalone manifest, generated TeX and the exact outputs of the six finite checks.
 
 A nonzero exit indicates a failed check. Add `--files-only` to check the file inventories and the saved logs for the five projects under `lean/`. Run the full command to check the records stored inside paper directories. These offline checks never request a network connection. Downloading external inputs for a separate proof rebuild requires an explicit step. To read the example output for I–IV and the companion, run `python -I -B -X utf8 check.py`.
 
@@ -66,6 +67,16 @@ python -I -B -X utf8 verify.py
 ~~~
 
 The [worked example](papers/individual-signs/README.md) shows how to query the same positions with either symmetry choice. The checks include all orderings in 460 selected orbits and an independent calculation of the central coefficients for one length. They sample the long words at particular indices. See the [Lean guide](papers/individual-signs/lean/README.md) for a fresh replay of the finite moment identities. To regenerate the TeX and PDF, run `python -I -B -X utf8 typeset.py --write --pdf` with Tectonic and cached TeX resources.
+
+## Reproducing Paper XI
+
+From `papers/joint-primes` run
+
+~~~sh
+python -I -B verify.py
+~~~
+
+The [guide](papers/joint-primes/README.md) links the programs to the proofs. Part G uses twelve norm comparisons, a joint capacity inequality and a check of 43,690 small rows up to negation. The other programs test finite instances of the arguments. Regenerate the PDF with `python -I -B typeset.py --pdf` using Tectonic 0.17 and a populated cache.
 
 ## Reproducing Paper X
 

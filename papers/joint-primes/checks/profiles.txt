@@ -1,0 +1,7 @@
+scores 3 30 large positive share 0
+scores 5 258 large positive share 1
+scores 7 2216 large positive share 0
+scores 11 164776 large positive share 0
+central binomial cuts and conditional means through 12
+majority 5,7 max correction numerators 80,112 denominator 2240
+majority 7,11,13 max correction numerators 11200,14784,15808 denominator 512512

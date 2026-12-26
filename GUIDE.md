@@ -162,6 +162,8 @@ Balancing the constant moment requires one change at an even site $a$ and anothe
 
 [Paper X](papers/dyadic-thresholds/dyadic-thresholds.pdf) studies three transitions at $\log_2 n\sim k/2$. Fix the exact power of two $T$ in the length. For $k=T-3$ the reference signs now repeat $(1,1,-1,-1)$. The binary cycle gives the sum in Theorem 1, and the odd divisibilities select the first attainable length in the class for sufficiently large $T$. For the even orders $T-2,T-4$ on multiples of fifteen, the first moment at minus one forces a change of sign within each channel of the limiting problem. The [proof guide](papers/dyadic-thresholds/README.md) locates the table calculation and the example where the cubic correction is necessary.
 
+[Paper XI](papers/joint-primes/joint-primes.pdf) asks whether the same word can meet several prime tests together. In Part B each selected prime contributes a score, and the sum of those scores is limited by the signs available on the common interval. Part G gives a finite example at 19 and 23. Parts C–F turn the joint capacity problem into maximum orders on arithmetic progressions. See the [proof guide](papers/joint-primes/README.md) for the corresponding sections and checks.
+
 ## Where the proofs meet
 
 In Papers I–VI the common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.

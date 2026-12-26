@@ -1,0 +1,12 @@
+order 111, six norm comparisons below 1078197120
+order 113, six norm comparisons below 1862340480
+joint demand 988425404, capacity at most 980179201
+width 16, checked 32768 rows up to negation, no survivors
+width 14, checked 8192 rows up to negation, no survivors
+width 12, checked 2048 rows up to negation, no survivors
+width 10, checked 512 rows up to negation, no survivors
+width 8, checked 128 rows up to negation, no survivors
+width 6, checked 32 rows up to negation, no survivors
+width 4, checked 8 rows up to negation, no survivors
+width 2, checked 2 rows up to negation, no survivors
+43690 rows in all

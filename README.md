@@ -1,10 +1,16 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.9.0](https://github.com/alext512/littlewood-polynomials/tree/v1.9.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.10.0](https://github.com/alext512/littlewood-polynomials/tree/v1.10.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## Joint tests at several primes
+
+**[XI. Joint prime tests and maximum Littlewood orders](papers/joint-primes/joint-primes.pdf)** · Version 1 · 32 pp. · [Markdown](papers/joint-primes/joint-primes.md) · [TeX](papers/joint-primes/joint-primes.tex) · [Guide and checks](papers/joint-primes/README.md)
+
+How many primes must be tested together? For each fixed $d\ge2$ there are infinitely many instances with $d$ selected primes. Each choice of $d-1$ primes admits a passing sign word, which can depend on the choice. No word passes all $d$ tests. For two close primes, a second construction gives the maximum order on length progressions outside narrow transition strips. Both results hold for sufficiently large primes.
 
 ## Three orders below the binary limit
 
@@ -128,6 +134,8 @@ For Paper IX, OpenAI Codex developed the proofs, experimental analysis, code and
 
 For Paper X, OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal review, editing and additional checks. The written proof uses a finite period calculation.
 
+For Paper XI, OpenAI Codex wrote the proofs, code and exposition with AI contributions including Claude Opus 5.5. The paper gives the individual credits and scope of internal AI review. Separate internal Lean proofs cover only the two lower bounds in Part G.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -143,8 +151,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Exact arithmetic criteria and verification of Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.7.0/papers/exact-orders/exact-orders.pdf)*. Littlewood polynomials VIII, version 1, GitHub v1.7.0.
 - OpenAI Codex (2026). *[Deciding Littlewood orders through the binary logarithmic range](https://github.com/alext512/littlewood-polynomials/blob/v1.8.0/papers/binary-range/binary-range.pdf)*. Littlewood polynomials IX, version 1, GitHub v1.8.0.
 - OpenAI Codex (2026). *[Littlewood orders just below the binary bound](https://github.com/alext512/littlewood-polynomials/blob/v1.9.0/papers/dyadic-thresholds/dyadic-thresholds.pdf)*. Littlewood polynomials X, version 1, GitHub v1.9.0.
+- OpenAI Codex (2026). *[Joint prime tests and maximum Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.10.0/papers/joint-primes/joint-primes.pdf)*. Littlewood polynomials XI, version 1, GitHub v1.10.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.9.0)*. GitHub v1.9.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.10.0)*. GitHub v1.10.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

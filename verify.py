@@ -186,6 +186,13 @@ def coverage(inventory):
         "typeset.py", "verify.py"))
     for name in ("cycle", "odd", "first", "switches", "masses", "cubic"):
         needed.update(dyadic + "checks/" + name + ext for ext in (".py", ".txt"))
+    joint = "papers/joint-primes/"
+    needed.update(joint + item for item in (
+        ".gitattributes", "CITATION.bib", "LICENSE", "README.md", "SHA256SUMS",
+        "joint-primes.md", "joint-primes.pdf", "joint-primes.tex",
+        "typeset.py", "verify.py"))
+    for name in ("profiles", "lifting", "orders", "supports", "multisets", "bounds"):
+        needed.update(joint + "checks/" + name + ext for ext in (".py", ".txt"))
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -359,6 +366,7 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "joint-primes")
     paper_inventory(inventory, "dyadic-thresholds")
     paper_inventory(inventory, "binary-range")
     paper_inventory(inventory, "exact-orders")
@@ -385,6 +393,7 @@ def main():
         run(ROOT / "papers" / "exact-orders", "verify.py")
         run(ROOT / "papers" / "binary-range", "verify.py")
         run(ROOT / "papers" / "dyadic-thresholds", "verify.py")
+        run(ROOT / "papers" / "joint-primes", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 
