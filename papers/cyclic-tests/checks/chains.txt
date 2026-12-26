@@ -1,0 +1,2 @@
+integral extensions 24 chain checks 96 two fixed classes 6
+averaging tests 60 noncoprime control R=s=3 fails as required

@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.13.0 · Paper XIV
+
+[Cyclic tests for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.13.0/papers/cyclic-tests/cyclic-tests.pdf) determines the first failing cyclic modulus on a sequence of lengths and proves a sufficient condition after increasing the length along a progression. The [standalone package](papers/cyclic-tests/README.md) includes written proofs and four reproducible computations.
+
 ## v1.12.0 · Paper XIII
 
 [Arithmetic progression covers for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.12.0/papers/progression-covers/progression-covers.pdf) bounds the number of arithmetic progressions describing the true length sets and gives algorithms for partial tables. Under prescribed reflection the upper limiting exponents are sharp at a single order and through a length cutoff. The [standalone package](papers/progression-covers/README.md) includes written proofs and nine reproducible computations.

@@ -207,6 +207,13 @@ def coverage(inventory):
         "typeset.py", "verify.py"))
     for name in ("rays", "lower", "contacts", "ordinary", "steps", "cutoff", "tables", "profiles", "bits"):
         needed.update(covers + "checks/" + name + ext for ext in (".py", ".txt"))
+    cyclic = "papers/cyclic-tests/"
+    needed.update(cyclic + item for item in (
+        ".gitattributes", "CITATION.bib", "LICENSE", "README.md", "SHA256SUMS",
+        "cyclic-tests.md", "cyclic-tests.pdf", "cyclic-tests.tex",
+        "typeset.py", "verify.py"))
+    for name in ("levels", "chains", "kernel", "transfer"):
+        needed.update(cyclic + "checks/" + name + ext for ext in (".py", ".txt"))
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -380,6 +387,7 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "cyclic-tests")
     paper_inventory(inventory, "progression-covers")
     paper_inventory(inventory, "remainder-rounding")
     paper_inventory(inventory, "joint-primes")
@@ -412,6 +420,7 @@ def main():
         run(ROOT / "papers" / "joint-primes", "verify.py")
         run(ROOT / "papers" / "remainder-rounding", "verify.py")
         run(ROOT / "papers" / "progression-covers", "verify.py")
+        run(ROOT / "papers" / "cyclic-tests", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

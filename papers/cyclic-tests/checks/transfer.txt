@@ -1,0 +1,4 @@
+quotients 400 including no repeated dyadic factor 200
+k=8 square at 3 with v3(M)=2: fraction at 2
+k=8 simple at 2 with M=8: odd at 6
+grade transfers 66 failures when deleting a ternary digit 21

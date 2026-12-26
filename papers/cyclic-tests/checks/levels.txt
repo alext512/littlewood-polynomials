@@ -1,0 +1,4 @@
+k 28 u 10 A 35 equality tests 2664 truncations 144 negative valuations 76 delayed starts 8 max delay 1
+k 92 u 10 A 99 equality tests 33128 truncations 400 negative valuations 104 delayed starts 40 max delay 3
+k 60 u 34 A 91 equality tests 9672 truncations 368 negative valuations 264 delayed starts 0 max delay 0
+coupled systems 60 projected targets 180 square matrix order 24 includes multiplicities at 3 and 5
