@@ -1,0 +1,5 @@
+order 6, length 48, exact leading power moment 94625280
+5 cross-length quotient, parity and grade checks. Stride 8 misses short-list parity.
+reduced schedules, dyadic cutoff 9 rows 5 pair tests 192
+variation genuinely cheaper than direct jump at its chosen cutoff
+0.23811819 < c < 0.23811820, exact intersections 23001

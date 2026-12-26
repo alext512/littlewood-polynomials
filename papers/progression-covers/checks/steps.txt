@@ -1,0 +1,16 @@
+grid budget 1 best 1
+grid budget 2 best 10/17
+grid budget 3 best 1/2
+grid budget 4 best 2/5
+grid budget 5 best 29/78
+full envelopes 562
+rescaled admissible choices 34320
+two-step thresholds bracketed to 1e-7
+asymptotic constant 5.930117
+J=2 e=0.5857864376 J^2 gap=1.390673
+J=4 e=0.3802912183 J^2 gap=2.274768
+J=8 e=0.2901467995 J^2 gap=3.329831
+J=32 e=0.2430159519 J^2 gap=5.015307
+J=128 e=0.2384648446 J^2 gap=5.679577
+J=512 e=0.2381405681 J^2 gap=5.866067
+J=2048 e=0.2381196008 J^2 gap=5.914016

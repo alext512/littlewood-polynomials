@@ -200,6 +200,13 @@ def coverage(inventory):
         "typeset.py", "verify.py"))
     for name in ("prices", "roots", "reserve", "cuts", "scale"):
         needed.update(rounding + "checks/" + name + ext for ext in (".py", ".txt"))
+    covers = "papers/progression-covers/"
+    needed.update(covers + item for item in (
+        ".gitattributes", "CITATION.bib", "LICENSE", "README.md", "SHA256SUMS",
+        "progression-covers.md", "progression-covers.pdf", "progression-covers.tex",
+        "typeset.py", "verify.py"))
+    for name in ("rays", "lower", "contacts", "ordinary", "steps", "cutoff", "tables", "profiles", "bits"):
+        needed.update(covers + "checks/" + name + ext for ext in (".py", ".txt"))
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -373,6 +380,7 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "progression-covers")
     paper_inventory(inventory, "remainder-rounding")
     paper_inventory(inventory, "joint-primes")
     paper_inventory(inventory, "dyadic-thresholds")
@@ -403,6 +411,7 @@ def main():
         run(ROOT / "papers" / "dyadic-thresholds", "verify.py")
         run(ROOT / "papers" / "joint-primes", "verify.py")
         run(ROOT / "papers" / "remainder-rounding", "verify.py")
+        run(ROOT / "papers" / "progression-covers", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

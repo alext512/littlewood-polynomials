@@ -1,0 +1,4 @@
+amplitudes 0.001 1E-18 relative cost 0.9999998333332812500
+unpaired mean / a^3 -0.125000117187649414
+amplitudes 0.00001 1E-25 relative cost 0.9999999999833333333
+unpaired mean / a^3 -0.125000000011718750

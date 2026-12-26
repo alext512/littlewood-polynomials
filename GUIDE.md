@@ -166,6 +166,8 @@ Balancing the constant moment requires one change at an even site $a$ and anothe
 
 [Paper XII](papers/remainder-rounding/remainder-rounding.pdf) connects the arithmetic box tests in VI with the individual sign problem in VII. Parts A and B treat a prescribed class. Parts C–E construct the signs and distinguish the costs with and without a short auxiliary input. See the [proof guide](papers/remainder-rounding/README.md) for the corresponding sections and checks.
 
+[Paper XIII](papers/progression-covers/progression-covers.pdf) counts the arithmetic progressions in an exact description. Start with the table on page 3 for the different symmetry and step restrictions. Parts F–H give algorithms which mark individual lengths as undecided. The proof of the bound on exact covers allows more work to settle those lengths. See the [proof guide](papers/progression-covers/README.md) for the corresponding sections and checks.
+
 ## Where the proofs meet
 
 In Papers I–VI the common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.

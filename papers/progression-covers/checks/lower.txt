@@ -1,0 +1,6 @@
+normalized costs p,s 5 3 [(0, 0), (20, 20), (10, 10), (10, 10), (20, 20)]
+normalized costs p,s 7 3 [(0, 0), (6, 6), (10, 10), (12, 12), (12, 12), (10, 10), (6, 6)]
+integer tests 18337 passing 3446 minima 94
+binary levels 68 and signed Taylor coefficient 432345564227567616
+price-increasing advances 5760
+0.10558219 < second exponent < 0.10558220

@@ -1,0 +1,6 @@
+nonzero errors before exact correction
+64 [5, 5, 5]
+100 [5, 5, 5]
+104 [6, 6, 6]
+120 [1, 1, 1]
+s=2,3,4 [4280, 4080, 2040]

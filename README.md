@@ -1,10 +1,16 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.11.0](https://github.com/alext512/littlewood-polynomials/tree/v1.11.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.12.0](https://github.com/alext512/littlewood-polynomials/tree/v1.12.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## Progression covers and partial tables
+
+**[XIII. Arithmetic progression covers for Littlewood orders](papers/progression-covers/progression-covers.pdf)** · Version 1 · 50 pp. · [Markdown](papers/progression-covers/progression-covers.md) · [TeX](papers/progression-covers/progression-covers.tex) · [Guide and checks](papers/progression-covers/README.md)
+
+How many arithmetic progressions describe all lengths at a given order? With prescribed reflection, the sharp upper limiting exponent in the least unrestricted length is $0.23811819\ldots$. Restricting the cover to infinite rays with at most two step sizes raises it to $2-\sqrt2$. A separate algorithm computes partial answers for all lengths in subexponential time in the order.
 
 ## Rounding remainders and computing individual signs
 
@@ -144,6 +150,8 @@ For Paper XI, OpenAI Codex wrote the proofs, code and exposition with AI contrib
 
 For Paper XII, OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal review, editing and finite checks.
 
+For Paper XIII, OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal review, editing and finite checks.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -161,8 +169,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Littlewood orders just below the binary bound](https://github.com/alext512/littlewood-polynomials/blob/v1.9.0/papers/dyadic-thresholds/dyadic-thresholds.pdf)*. Littlewood polynomials X, version 1, GitHub v1.9.0.
 - OpenAI Codex (2026). *[Joint prime tests and maximum Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.10.0/papers/joint-primes/joint-primes.pdf)*. Littlewood polynomials XI, version 1, GitHub v1.10.0.
 - OpenAI Codex (2026). *[From prescribed remainders to individual Littlewood signs](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf)*. Littlewood polynomials XII, version 1, GitHub v1.11.0.
+- OpenAI Codex (2026). *[Arithmetic progression covers for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.12.0/papers/progression-covers/progression-covers.pdf)*. Littlewood polynomials XIII, version 1, GitHub v1.12.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.11.0)*. GitHub v1.11.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.12.0)*. GitHub v1.12.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

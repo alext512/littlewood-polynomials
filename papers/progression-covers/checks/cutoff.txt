@@ -1,0 +1,4 @@
+cutoff plans 6254 choices {1: 2085, 3: 1674, 5: 2495} distinct 70
+tested schedules 29 binary labels 568
+largest m 4096 largest k 1073688575
+uniform exponents at least 25/294 5/84

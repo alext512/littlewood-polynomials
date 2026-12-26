@@ -1,0 +1,6 @@
+p, cap, divisions, legal, minima, replacements 3 12 938 686 16 15
+p, cap, divisions, legal, minima, replacements 5 9 312604 98404 96 85
+p, cap, divisions, legal, minima, replacements 7 2 48810 9786 255 8
+balanced starts 5852
+P, z, H, near primes, rounded numerical upper bound 1000 19 9 17 72.182
+P, z, H, near primes, rounded numerical upper bound 5000 19 9 68 309.849

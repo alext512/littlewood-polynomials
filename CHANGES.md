@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.12.0 · Paper XIII
+
+[Arithmetic progression covers for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.12.0/papers/progression-covers/progression-covers.pdf) bounds the number of arithmetic progressions describing the true length sets and gives algorithms for partial tables. Under prescribed reflection the upper limiting exponents are sharp at a single order and through a length cutoff. The [standalone package](papers/progression-covers/README.md) includes written proofs and nine reproducible computations.
+
 ## v1.11.0 · Paper XII
 
 [From prescribed remainders to individual Littlewood signs](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf) gives a finite sign test for a new list of remainders, shows how one missing mixed order can obstruct a prescribed class and separates two costs in the sufficient length for individual sign queries. The [standalone package](papers/remainder-rounding/README.md) includes written proofs and five reproducible computations.

@@ -1,0 +1,4 @@
+piecewise linear integrals 4097
+double-contact and scaling controls 17940
+seven slots, normalized ordinary / reflected 42 70 ordinary third sums [-210, 210]
+0.18075820 < exponent < 0.18075821
