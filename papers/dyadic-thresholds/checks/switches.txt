@@ -1,0 +1,4 @@
+discrete positions and linear losses 34820
+binary lowest data 17
+paired cycle extensions 486 constant shifts 52
+rational channels 3440

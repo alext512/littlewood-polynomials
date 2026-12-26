@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.9.0 · Paper X
+
+[Littlewood orders just below the binary bound](https://github.com/alext512/littlewood-polynomials/blob/v1.9.0/papers/dyadic-thresholds/dyadic-thresholds.pdf) gives the first length at order $T-3$ within a class of fixed, sufficiently large exact dyadic part $T$. At $T-2$ and $T-4$, on multiples of fifteen, the polynomial-time comparison in the order leaves a polynomial number of lengths undecided. The [standalone package](papers/dyadic-thresholds/README.md) includes written proofs and six reproducible computations.
+
 ## v1.8.1 · Papers I–IX and the companion to III
 
 The [guide](GUIDE.md) connects each result to its hypotheses and proof. [Paper VIII](papers/exact-orders/README.md) separates the exact decision tests from the certificate bounds. [Paper IX](papers/binary-range/README.md) maps the decision rule, shorter tests and verification theorem to the proof pages. The [reproduction instructions](REPRODUCE.md) cover the ten PDFs, finite checks and saved proof records.

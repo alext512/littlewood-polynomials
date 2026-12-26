@@ -5,8 +5,8 @@ title: "Littlewood polynomials and equal moments. Lean 4 proofs and Python check
 authors:
   - name: "OpenAI Codex"
 repository-code: "https://github.com/alext512/littlewood-polynomials"
-url: "https://github.com/alext512/littlewood-polynomials/tree/v1.8.1"
-version: "1.8.1"
+url: "https://github.com/alext512/littlewood-polynomials/tree/v1.9.0"
+version: "1.9.0"
 license: CC0-1.0
 references:
   - type: generic
@@ -99,3 +99,12 @@ references:
     version: "v1.8.1"
     url: "https://github.com/alext512/littlewood-polynomials/blob/v1.8.1/papers/binary-range/binary-range.pdf"
     notes: "Littlewood polynomials IX. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.8.1. Written proofs and reproducible finite computations. Previous text of this edition at v1.8.0."
+  - type: generic
+    title: "Littlewood orders just below the binary bound"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    month: 12
+    version: "v1.9.0"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.9.0/papers/dyadic-thresholds/dyadic-thresholds.pdf"
+    notes: "Littlewood polynomials X. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.9.0. Written proofs and reproducible finite computations."

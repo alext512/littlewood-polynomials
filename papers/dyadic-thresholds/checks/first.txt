@@ -1,0 +1,5 @@
+modulus 765765 period 120 minimum 30711 first at 111
+active polynomials 12
+opposite transfers 216
+kernel derivative norms and extra zeros 12
+60-site contrasts 52 retained 1 2 3 5

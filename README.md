@@ -1,10 +1,16 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.8.0](https://github.com/alext512/littlewood-polynomials/tree/v1.8.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.9.0](https://github.com/alext512/littlewood-polynomials/tree/v1.9.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## Three orders below the binary limit
+
+**[X. Littlewood orders just below the binary bound](papers/dyadic-thresholds/dyadic-thresholds.pdf)** · Version 1 · 39 pp. · [Markdown](papers/dyadic-thresholds/dyadic-thresholds.md) · [TeX](papers/dyadic-thresholds/dyadic-thresholds.tex) · [Guide and six checks](papers/dyadic-thresholds/README.md)
+
+Fix the exact power of two $T$ in the length. For sufficiently large $T$, the first length in this class attaining order $T-3$ is the first multiple of $765765$ in the class at or above the sum in Theorem 1. On multiples of fifteen there are further comparisons at $T-2,T-3,T-4$ that leave only polynomially many lengths undecided per order. The results include prescribed reflection and exclusion of both reflections. The proof gives no effective starting exponent.
 
 ## The binary logarithmic range
 
@@ -120,6 +126,8 @@ For Paper VIII, OpenAI Codex developed the proofs, code and exposition. Separate
 
 For Paper IX, OpenAI Codex developed the proofs, experimental analysis, code and exposition. Separate AI sessions reviewed the source arguments, edited the paper and checked the computations. The general theorems use written proofs with finite calculations.
 
+For Paper X, OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal review, editing and additional checks. The written proof uses a finite period calculation.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -134,8 +142,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Computing individual signs of high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.4.0/papers/individual-signs/individual-signs.pdf)*. Littlewood polynomials VII, version 1, GitHub v1.4.0.
 - OpenAI Codex (2026). *[Exact arithmetic criteria and verification of Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.7.0/papers/exact-orders/exact-orders.pdf)*. Littlewood polynomials VIII, version 1, GitHub v1.7.0.
 - OpenAI Codex (2026). *[Deciding Littlewood orders through the binary logarithmic range](https://github.com/alext512/littlewood-polynomials/blob/v1.8.0/papers/binary-range/binary-range.pdf)*. Littlewood polynomials IX, version 1, GitHub v1.8.0.
+- OpenAI Codex (2026). *[Littlewood orders just below the binary bound](https://github.com/alext512/littlewood-polynomials/blob/v1.9.0/papers/dyadic-thresholds/dyadic-thresholds.pdf)*. Littlewood polynomials X, version 1, GitHub v1.9.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.8.0)*. GitHub v1.8.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.9.0)*. GitHub v1.9.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

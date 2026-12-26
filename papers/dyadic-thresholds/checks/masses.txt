@@ -1,0 +1,8 @@
+n mod 18 6 j 1 minima 6 10
+n mod 18 6 j 3 minima 18 18
+n mod 18 6 j 5 minima 18 18
+n mod 18 12 j 1 minima 6 10
+n mod 18 12 j 3 minima 18 18
+n mod 18 12 j 5 minima 18 18
+integral comparisons 18000
+rational slope and deficit identities 120

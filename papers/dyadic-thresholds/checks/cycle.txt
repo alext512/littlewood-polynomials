@@ -1,0 +1,13 @@
+T 8 bits 5 excess 8 changed bits 2 threes 0
+T 16 bits 9 excess 48 changed bits 6 threes 2
+T 32 bits 17 excess 608 changed bits 10 threes 8
+u 4 active [0, 1, 2, 3] bits [1, 0, 0, 1] threes 0
+u 8 active [2, 3, 4, 5] bits [1, 1, 1, 1] threes 2
+u 16 active [2, 3, 12, 13] bits [0, 0, 0, 0] threes 6
+u 32 active [2, 3, 28, 29] bits [0, 0, 0, 0] threes 14
+T 64 bits 33 excess 132288 changed bits 6 threes 22
+T 128 bits 65 excess 8590199168 changed bits 12 threes 60
+T 256 bits 129 excess 36893488164599501568 changed bits 12 threes 126
+T 512 bits 257 excess 680564733841876927000536191192735426048 changed bits 20 threes 240
+actual reflected words at length 8 0
+actual reflected words at length 16 0

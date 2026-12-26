@@ -1,0 +1,4 @@
+rational sets 8 ordinary powers 104 corrected contacts 40
+Chebyshev derivative checks 251
+eleven one of two [(0, -1), (1, -1), (6, 2)]
+v e cubic scale in steps bit lengths [(6, 1, 0), (8, 3, 0), (10, 1, 21), (12, 3, 138), (14, 1, 603), (16, 3, 2462)]
