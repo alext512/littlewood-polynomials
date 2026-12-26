@@ -1,0 +1,3 @@
+integral steps 162 nonunit 162 Cramer coordinates 828
+Taylor and reversal tests 1202 nonzero target rows 70
+center cuts 612 nonzero final errors 288

@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.11.0 · Paper XII
+
+[From prescribed remainders to individual Littlewood signs](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf) gives a finite sign test for a new list of remainders, shows how one missing mixed order can obstruct a prescribed class and separates two costs in the sufficient length for individual sign queries. The [standalone package](papers/remainder-rounding/README.md) includes written proofs and five reproducible computations.
+
 ## v1.10.0 · Paper XI
 
 [Joint prime tests and maximum Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.10.0/papers/joint-primes/joint-primes.pdf) gives a product criterion for simultaneous cyclic tests and maximum orders on calibrated progressions for two primes. The latter rule has at most $O(P)$ individual exceptions in the range of Theorem 5, where $P$ is the smaller prime. The [standalone package](papers/joint-primes/README.md) includes written proofs and six reproducible computations.

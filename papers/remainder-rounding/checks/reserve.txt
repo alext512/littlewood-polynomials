@@ -1,0 +1,5 @@
+degree 11 rows 870 rank mod 101 141 codimension 3
+length 10479982574599779841522205731332196 reserved sites 171864 stride trials 9839
+48 complete sign checks at G after 1, 2 or 3 exterior flips
+coefficient range -18 18
+exact ordinary order two 48

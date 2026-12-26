@@ -1,0 +1,9 @@
+adjustments 8 folded pairings 168
+P 2 Q 3 period 16 free labels 3 norm 576
+P 4 Q 3 period 32 free labels 3 norm 5184
+P 8 Q 9 period 32 free labels 9 norm 1719926784
+P 3 Q 5 period 48 free labels 5 norm 332150625
+P 9 Q 5 period 72 free labels 15 norm 129746337890625
+P 5 Q 9 period 80 free labels 9 norm 25028228759765625
+P 7 Q 5 period 56 free labels 5 norm 3379220508056640625
+free sites 468 zero projections 18 changed values 28

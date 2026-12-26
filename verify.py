@@ -193,6 +193,13 @@ def coverage(inventory):
         "typeset.py", "verify.py"))
     for name in ("profiles", "lifting", "orders", "supports", "multisets", "bounds"):
         needed.update(joint + "checks/" + name + ext for ext in (".py", ".txt"))
+    rounding = "papers/remainder-rounding/"
+    needed.update(rounding + item for item in (
+        ".gitattributes", "CITATION.bib", "LICENSE", "README.md", "SHA256SUMS",
+        "remainder-rounding.md", "remainder-rounding.pdf", "remainder-rounding.tex",
+        "typeset.py", "verify.py"))
+    for name in ("prices", "roots", "reserve", "cuts", "scale"):
+        needed.update(rounding + "checks/" + name + ext for ext in (".py", ".txt"))
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -366,6 +373,7 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "remainder-rounding")
     paper_inventory(inventory, "joint-primes")
     paper_inventory(inventory, "dyadic-thresholds")
     paper_inventory(inventory, "binary-range")
@@ -394,6 +402,7 @@ def main():
         run(ROOT / "papers" / "binary-range", "verify.py")
         run(ROOT / "papers" / "dyadic-thresholds", "verify.py")
         run(ROOT / "papers" / "joint-primes", "verify.py")
+        run(ROOT / "papers" / "remainder-rounding", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

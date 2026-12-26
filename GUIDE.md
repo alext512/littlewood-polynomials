@@ -164,6 +164,8 @@ Balancing the constant moment requires one change at an even site $a$ and anothe
 
 [Paper XI](papers/joint-primes/joint-primes.pdf) asks whether the same word can meet several prime tests together. In Part B each selected prime contributes a score, and the sum of those scores is limited by the signs available on the common interval. Part G gives a finite example at 19 and 23. Parts C–F turn the joint capacity problem into maximum orders on arithmetic progressions. See the [proof guide](papers/joint-primes/README.md) for the corresponding sections and checks.
 
+[Paper XII](papers/remainder-rounding/remainder-rounding.pdf) connects the arithmetic box tests in VI with the individual sign problem in VII. Parts A and B treat a prescribed class. Parts C–E construct the signs and distinguish the costs with and without a short auxiliary input. See the [proof guide](papers/remainder-rounding/README.md) for the corresponding sections and checks.
+
 ## Where the proofs meet
 
 In Papers I–VI the common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.

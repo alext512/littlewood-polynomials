@@ -1,0 +1,8 @@
+binary divisions 3149 positive dyadic 1842 positive odd 584 exact ratio boundaries 1849
+second price tests 12448 absent orders 12135
+base 2 support 2 order 1
+base 3 support 6 order 3
+base 4 support 24 order 6
+base 5 support 120 order 10
+base 6 support 720 order 15
+base 7 support 5040 order 21

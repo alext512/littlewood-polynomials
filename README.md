@@ -1,10 +1,16 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.10.0](https://github.com/alext512/littlewood-polynomials/tree/v1.10.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.11.0](https://github.com/alext512/littlewood-polynomials/tree/v1.11.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## Rounding remainders and computing individual signs
+
+**[XII. From prescribed remainders to individual Littlewood signs](papers/remainder-rounding/remainder-rounding.pdf)** · Version 1 · 30 pp. · [Markdown](papers/remainder-rounding/remainder-rounding.md) · [TeX](papers/remainder-rounding/remainder-rounding.tex) · [Guide and checks](papers/remainder-rounding/README.md)
+
+Which prescribed values and derivatives at roots of unity can be retained when real coefficients are replaced by signs? The paper gives a finite sufficient margin, an obstruction after deleting one mixed order, and a construction for individual sign queries. The cost depends on whether a short auxiliary polynomial is supplied.
 
 ## Joint tests at several primes
 
@@ -136,6 +142,8 @@ For Paper X, OpenAI Codex developed the proofs, code and exposition. Separate AI
 
 For Paper XI, OpenAI Codex wrote the proofs, code and exposition with AI contributions including Claude Opus 5.5. The paper gives the individual credits and scope of internal AI review. Separate internal Lean proofs cover only the two lower bounds in Part G.
 
+For Paper XII, OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal review, editing and finite checks.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -152,8 +160,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Deciding Littlewood orders through the binary logarithmic range](https://github.com/alext512/littlewood-polynomials/blob/v1.8.0/papers/binary-range/binary-range.pdf)*. Littlewood polynomials IX, version 1, GitHub v1.8.0.
 - OpenAI Codex (2026). *[Littlewood orders just below the binary bound](https://github.com/alext512/littlewood-polynomials/blob/v1.9.0/papers/dyadic-thresholds/dyadic-thresholds.pdf)*. Littlewood polynomials X, version 1, GitHub v1.9.0.
 - OpenAI Codex (2026). *[Joint prime tests and maximum Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.10.0/papers/joint-primes/joint-primes.pdf)*. Littlewood polynomials XI, version 1, GitHub v1.10.0.
+- OpenAI Codex (2026). *[From prescribed remainders to individual Littlewood signs](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf)*. Littlewood polynomials XII, version 1, GitHub v1.11.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.10.0)*. GitHub v1.10.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.11.0)*. GitHub v1.11.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 
