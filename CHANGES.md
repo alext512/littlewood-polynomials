@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.15.0 · Paper XVI
+
+[Progression witnesses at every feasible Littlewood order](https://github.com/alext512/littlewood-polynomials/blob/v1.15.0/papers/progression-words/progression-words.pdf) shows that whenever a positive order is attainable at a given length, some word attaining it has a directly verifiable partition specifying all its signs. The [standalone package](papers/progression-words/README.md) includes written proofs and five reproducible computations.
+
 ## v1.14.0 · Paper XV
 
 [Short sign records for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.14.0/papers/short-sign-records/short-sign-records.pdf) gives a way to verify a sign word from a short description and bounds the number of lengths where such a description might be missing. The [standalone package](papers/short-sign-records/README.md) includes written proofs and seven reproducible computations.

@@ -1,0 +1,4 @@
+balanced parity and two ordinary moments at lengths 4..64 by 4
+tables 1512 last length 257 original words 4115651174805964 changed by canonical replacements 4115651174804452 peak runs 10
+two out of six, sum 5, canonical 001100 loses site zero from 100001
+summation by parts controls 20460 tight 2330

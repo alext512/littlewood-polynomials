@@ -1,0 +1,2 @@
+folded +--+ signed moments [0, 0, 4]
+three full partitions checked against subset targets [2, 3, 9]

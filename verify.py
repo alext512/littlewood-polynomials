@@ -221,6 +221,13 @@ def coverage(inventory):
         "typeset.py", "verify.py"))
     for name in ("record", "product_check", "sparse_check", "record_check", "windows_check", "means", "split"):
         needed.update(records + "checks/" + name + ext for ext in (".py", ".txt"))
+    progression_words = "papers/progression-words/"
+    needed.update(progression_words + item for item in (
+        ".gitattributes", "CITATION.bib", "LICENSE", "README.md", "SHA256SUMS",
+        "progression-words.md", "progression-words.pdf", "progression-words.tex",
+        "typeset.py", "verify.py"))
+    for name in ("partition", "words", "digits", "replace", "refine"):
+        needed.update(progression_words + "checks/" + name + ext for ext in (".py", ".txt"))
     missing = needed - inventory.keys()
     require(not missing, f"missing entries: {sorted(missing)}")
 
@@ -394,6 +401,7 @@ def main():
     for name, counts in PROJECTS.items():
         evidence(name, counts, inventory)
     companion(inventory)
+    paper_inventory(inventory, "progression-words")
     paper_inventory(inventory, "short-sign-records")
     paper_inventory(inventory, "cyclic-tests")
     paper_inventory(inventory, "progression-covers")
@@ -430,6 +438,7 @@ def main():
         run(ROOT / "papers" / "progression-covers", "verify.py")
         run(ROOT / "papers" / "cyclic-tests", "verify.py")
         run(ROOT / "papers" / "short-sign-records", "verify.py")
+        run(ROOT / "papers" / "progression-words", "verify.py")
     print("Checks passed. See lean/README.md to rebuild the formal proofs.")
 
 

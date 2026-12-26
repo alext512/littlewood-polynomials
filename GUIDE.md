@@ -172,6 +172,8 @@ Balancing the constant moment requires one change at an even site $a$ and anothe
 
 [Paper XV](papers/short-sign-records/short-sign-records.pdf) shows how to certify a whole word and query its signs. Part A gives an unconditional verifier. Parts B–E construct the record from arithmetic data and bound the exceptional lengths. Parts F–G give a second algorithm for individual signs. See the [proof guide](papers/short-sign-records/README.md) for the corresponding sections and checks.
 
+[Paper XVI](papers/progression-words/progression-words.pdf) shows that at every feasible positive order, one solution admits a short description of all its signs. Part A checks a supplied partition. Parts B–D preserve local moments when replacing pieces of a solution. Parts E and F give stronger bounds for large solution sets and for a restricted number of prescribed subset moments. See the [proof guide](papers/progression-words/README.md) for the corresponding sections and checks.
+
 ## Where the proofs meet
 
 In Papers I–VI the common difficulty is to turn arithmetic compatibility into actual signs. Fourier inversion expresses the probability of zero moments as an integral. Near points that can contribute substantially, a rounded polynomial sequence satisfies a short recurrence. The proofs restrict its possible frequencies, then choose means of independent signs that align the phases for all those frequencies at once. A positive contribution survives the remaining error.

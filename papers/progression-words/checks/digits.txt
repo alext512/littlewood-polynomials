@@ -1,0 +1,5 @@
+digital membership 19656 progressions, all prefixes 8928 peak numerator /21 103
+stride five in base five, residue zero error 160
+length 2328306436538696289062500 windows 29 placement trials 185 anchors 37
+exterior even odd first -116 -118 -106054358184337615969865574 correction range -2 59
+disjoint progressions 60465 even odd first second-Taylor covered 0 0 0 -54597485025486188388930606587867562968350698259790 2328306436538696289062500

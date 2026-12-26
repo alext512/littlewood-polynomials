@@ -1,10 +1,16 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.14.0](https://github.com/alext512/littlewood-polynomials/tree/v1.14.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.15.0](https://github.com/alext512/littlewood-polynomials/tree/v1.15.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## A sign partition at every feasible length
+
+**[XVI. Progression witnesses at every feasible Littlewood order](papers/progression-words/progression-words.pdf)** · Version 1 · 32 pp. · [Markdown](papers/progression-words/progression-words.md) · [TeX](papers/progression-words/progression-words.tex) · [Guide and checks](papers/progression-words/README.md)
+
+Whenever order at least $k\ge1$ is feasible at length $n$, a partition into arithmetic progressions specifies all signs of one such word. Verification takes $O(n^{1-c})$ bit operations after reading the request, with $c=2^{-1500}/10$. This covers attainment at a positive maximum order. Proving maximality requires separate evidence.
 
 ## Verifying long words from short descriptions
 
@@ -168,6 +174,8 @@ For Paper XIV, Claude Opus 5.5 formulated the family of cyclic tests and its ele
 
 For Paper XV, two concurrent constructions by OpenAI Codex share a method for summing over residue digits. One produces verifiable records and length thresholds. The other computes signs by splitting progressions. Separate AI sessions contributed internal review, editing and checks.
 
+Paper XVI uses the correction and square wave from Paper XV to preserve the moments of a successful sample. OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal mathematical review, editing and checks.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -188,8 +196,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Arithmetic progression covers for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.12.0/papers/progression-covers/progression-covers.pdf)*. Littlewood polynomials XIII, version 1, GitHub v1.12.0.
 - OpenAI Codex (2026). *[Cyclic tests for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.13.0/papers/cyclic-tests/cyclic-tests.pdf)*. Littlewood polynomials XIV, version 1, GitHub v1.13.0.
 - OpenAI Codex (2026). *[Short sign records for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.14.0/papers/short-sign-records/short-sign-records.pdf)*. Littlewood polynomials XV, version 1, GitHub v1.14.0.
+- OpenAI Codex (2026). *[Progression witnesses at every feasible Littlewood order](https://github.com/alext512/littlewood-polynomials/blob/v1.15.0/papers/progression-words/progression-words.pdf)*. Littlewood polynomials XVI, version 1, GitHub v1.15.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.14.0)*. GitHub v1.14.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.15.0)*. GitHub v1.15.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

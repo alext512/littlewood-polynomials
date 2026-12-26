@@ -1,0 +1,5 @@
+small moment comparisons 6138 intersection tests 65536 rejected corruptions 5
+exact order 12 length 480 leading Taylor coefficient 81846085739877120
+exact order 13 length 672 leading Taylor coefficient 204917990870930220576
+exact order 7 at length 128000000000000000000000000000000000000000000000000000000000000000000000000000000000000009088 rows 128
+odd folded words 62 words with neither reflection 1860 rejected changes 6076

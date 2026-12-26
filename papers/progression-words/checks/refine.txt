@@ -1,0 +1,5 @@
+frozen labels nonnested steps, largest original denominator bits 225 1401
+partitions 250 deferred, immediate, local, literal [1827, 808, 1444, 3588]
+scales direct 12 enlarged 16 heights 140 bands 20390
+off-class tests 5844 pass 3188 using repeated row 118 fail 2656 nonempty strict increases 2540
+partitions 132 refinements 6712 pooled 4401 projections 1985 multi-cell 1142 mixed modulus 684
