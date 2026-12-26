@@ -1,0 +1,2 @@
+Three exact words, 18 comparisons and 10 rejected requests.
+Example: {"n":12,"grade":0,"cells":[[0,12,"P",[1,-1,-1,1],[[8,3,2,-1],[9,1,2,1]]]],"pins":[],"pairs":[4,0]}

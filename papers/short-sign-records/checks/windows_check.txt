@@ -1,0 +1,8 @@
+12 128 8 M 48 excess 2 factor 2 window prime powers [5, 7, 11] Delta 770 deg B 40
+16 128 8 M 480 excess 2 factor 1 window prime powers [9, 7, 11, 13, 17] Delta 51051 deg B 87
+16 1024 8 M 96 excess 2 factor 1 window prime powers [5, 7] Delta 35 deg B 34
+24 1024 8 M 3360 excess 2 factor 1 window prime powers [11, 13] Delta 143 deg B 77
+31 32768 8 M 960 excess 2 factor 1 window prime powers [7] Delta 7 deg B 53
+42 1024 8 M 2882880 excess 2 factor 1 window prime powers [17, 19, 23, 29] Delta 215441 deg B 227
+53 32768 8 M 960960 excess 2 factor 2 window prime powers [9, 17, 19] Delta 1938 deg B 175
+64 1048576 8 M 147840 excess 2 factor 1 window prime powers [13] Delta 13 deg B 130

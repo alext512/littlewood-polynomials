@@ -1,10 +1,16 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.13.0](https://github.com/alext512/littlewood-polynomials/tree/v1.13.0) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.14.0](https://github.com/alext512/littlewood-polynomials/tree/v1.14.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## Verifying long words from short descriptions
+
+**[XV. Short sign records for high-order Littlewood polynomials](papers/short-sign-records/short-sign-records.pdf)** · Version 1 · 31 pp. · [Markdown](papers/short-sign-records/short-sign-records.md) · [TeX](papers/short-sign-records/short-sign-records.tex) · [Guide and checks](papers/short-sign-records/README.md)
+
+A short record lets a reader recover individual signs and check all moment equations. For a fixed sufficiently large order, an explicit bound counts the lengths at which a solution could exist without such a record. Producing the record efficiently requires arithmetic inputs.
 
 ## Cyclic tests and a change of length
 
@@ -160,6 +166,8 @@ For Paper XIII, OpenAI Codex developed the proofs, code and exposition. Separate
 
 For Paper XIV, Claude Opus 5.5 formulated the family of cyclic tests and its elementary cutoff. OpenAI Codex developed the proofs, code and exposition with input from other OpenAI models. Separate AI sessions contributed internal review, editing and finite checks.
 
+For Paper XV, two concurrent constructions by OpenAI Codex share a method for summing over residue digits. One produces verifiable records and length thresholds. The other computes signs by splitting progressions. Separate AI sessions contributed internal review, editing and checks.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -179,8 +187,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[From prescribed remainders to individual Littlewood signs](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf)*. Littlewood polynomials XII, version 1, GitHub v1.11.0.
 - OpenAI Codex (2026). *[Arithmetic progression covers for Littlewood orders](https://github.com/alext512/littlewood-polynomials/blob/v1.12.0/papers/progression-covers/progression-covers.pdf)*. Littlewood polynomials XIII, version 1, GitHub v1.12.0.
 - OpenAI Codex (2026). *[Cyclic tests for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.13.0/papers/cyclic-tests/cyclic-tests.pdf)*. Littlewood polynomials XIV, version 1, GitHub v1.13.0.
+- OpenAI Codex (2026). *[Short sign records for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.14.0/papers/short-sign-records/short-sign-records.pdf)*. Littlewood polynomials XV, version 1, GitHub v1.14.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.13.0)*. GitHub v1.13.0. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.14.0)*. GitHub v1.14.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 

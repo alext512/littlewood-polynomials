@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.14.0 · Paper XV
+
+[Short sign records for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.14.0/papers/short-sign-records/short-sign-records.pdf) gives a way to verify a sign word from a short description and bounds the number of lengths where such a description might be missing. The [standalone package](papers/short-sign-records/README.md) includes written proofs and seven reproducible computations.
+
 ## v1.13.0 · Paper XIV
 
 [Cyclic tests for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.13.0/papers/cyclic-tests/cyclic-tests.pdf) determines the first failing cyclic modulus on a sequence of lengths and proves a sufficient condition after increasing the length along a progression. The [standalone package](papers/cyclic-tests/README.md) includes written proofs and four reproducible computations.

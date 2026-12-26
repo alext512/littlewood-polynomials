@@ -1,0 +1,5 @@
+projector 1024 integer covariances
+scores 72 cells 1260 labels per cell max average loss 53/630 bound 35
+two coordinate iterations (True, 6) unit target fails smaller cap (False, 1)
+complete index summation checks 160
+huge labels 295566721025705566877840400 period bits 88 site bits 181 score 23672084501417542294554270 digest 5523b9fa65437df8fbb451898be45e8245cc470942d2a3d56fc6b9c32223ca5b

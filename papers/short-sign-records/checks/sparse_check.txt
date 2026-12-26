@@ -1,0 +1,5 @@
+90 AP controls and 186 folded rounding checks
+length 1467818170761949110984 mass per class 10193181741402424320 orders 0,1,2 0 0 96 tracks 180 variable sites 3963617280
+max anchor count 261 capacity 1572864 raw integer coefficient bits 139 sample 6434 digest e1b404f65ec81b3f637e9bbc8b9d02b3a3797f39a9e78e3588f07dfbd620183b
+length 38071423132115797785946480917384 mass per class 264384882861915262402406117424 orders 0,1,2 0 0 72 tracks 270 variable sites 5945425920
+max anchor count 463 capacity 1572864 raw integer coefficient bits 210 sample 9584 digest 3408fb745b15e33e479f5fd18897fcfe3d358a28fa0d4c7b9edcf3a25dc663ba

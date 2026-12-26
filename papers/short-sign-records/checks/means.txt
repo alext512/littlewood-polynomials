@@ -1,0 +1,2 @@
+placements 18 changed by reducing position 12 queries 3783 full strides 1938 max score states 28
+marginal updates checked 256 final squared error 66432 / 3774873600
