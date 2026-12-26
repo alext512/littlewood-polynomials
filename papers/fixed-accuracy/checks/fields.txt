@@ -1,0 +1,2 @@
+valuation tests, passes, failures, tests with s = p-1: 1344 510 834 544
+histogram comparisons, distinct records summed, wrong-sign mismatches: 42 1812 3

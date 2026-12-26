@@ -1,0 +1,2 @@
+lifts, quotient checks, shifted reversals, fixed-label adjustments: 240 720 206 48
+accuracy choices, single odd-level bounds: 9 42

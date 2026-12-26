@@ -1,0 +1,3 @@
+sampled types and integrated errors: 6786
+two-base transfers, nonzero pointwise subtractions: 2 54
+exact cell repairs: 21

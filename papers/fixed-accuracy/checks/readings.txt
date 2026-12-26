@@ -1,0 +1,4 @@
+odd rows, two scales per row: 68
+binary rows, fractional rows, zero tops: 582 98 47
+top tests below and at or above the top half-size: 68 94
+unit comparisons at odd and binary levels: 10 57

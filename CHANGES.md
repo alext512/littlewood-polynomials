@@ -1,5 +1,9 @@
 # Release notes
 
+## v1.16.0 · Paper XVII
+
+[Testing Littlewood orders at fixed relative accuracy](https://github.com/alext512/littlewood-polynomials/blob/v1.16.0/papers/fixed-accuracy/fixed-accuracy.pdf) bounds the number of time moments and the cost of testing one length and order at fixed relative accuracy. An unresolved answer locates a threshold of the comparison and can leave the sign question open. The [standalone package](papers/fixed-accuracy/README.md) includes written proofs and five reproducible computations.
+
 ## v1.15.1 · Paper XII, Part C §6
 
 The [Part C §6 check](papers/remainder-rounding/checks/reserve.py) now counts 2 per exterior `+--+` block in the second Taylor coefficient before flips. The previous code counted 1. Direct sums over the sites test the corrected formula. All 48 words have exact order two as reported. The [paper](papers/remainder-rounding/remainder-rounding.pdf) is unchanged.

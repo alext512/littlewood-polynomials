@@ -1,10 +1,16 @@
 # Littlewood polynomials and equal moments
 
-[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.15.1](https://github.com/alext512/littlewood-polynomials/tree/v1.15.1) · December 2026
+[Alext512's Research Lab](https://github.com/alext512/research-lab) · **Combinatorial Number Theory** · [v1.16.0](https://github.com/alext512/littlewood-polynomials/tree/v1.16.0) · December 2026
 
 How many power sums can two sets partitioning an interval have in common? At length eight, the sets $\{1,2,4,7\}$ and $\{0,3,5,6\}$ both have four elements, sum 14 and sum of squares 70. Their sums of cubes differ. The signs of this partition are the coefficients of a polynomial with a zero of order three at one.
 
 [Work through the example](GUIDE.md) · [Check the computations](REPRODUCE.md) · [Scope of the Lean proofs](lean/README.md)
+
+## A test at fixed relative accuracy
+
+**[XVII. Testing Littlewood orders at fixed relative accuracy](papers/fixed-accuracy/fixed-accuracy.pdf)** · Version 1 · 28 pp. · [Markdown](papers/fixed-accuracy/fixed-accuracy.md) · [TeX](papers/fixed-accuracy/fixed-accuracy.tex) · [Guide and checks](papers/fixed-accuracy/README.md)
+
+For all sufficiently large orders $k$, a deterministic test uses a bounded number of time moments at fixed relative accuracy. It can prove existence at exact order $k$, exclude order at least $k$, or locate a comparison threshold near $n$ while leaving feasibility open. The length data stay fixed as the scale of the test varies.
 
 ## A sign partition at every feasible length
 
@@ -176,6 +182,8 @@ For Paper XV, two concurrent constructions by OpenAI Codex share a method for su
 
 Paper XVI uses the correction and square wave from Paper XV to preserve the moments of a successful sample. OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal mathematical review, editing and checks.
 
+Paper XVII uses the simultaneous cyclic tests formulated by Claude Opus 5.5 and the sign implication of Paper XIV. OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal mathematical review, editing and checks.
+
 ## Suggested citations
 
 OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatorial Number Theory. The preprint links identify the corresponding Diderot records. The version numbers refer to the GitHub materials.
@@ -197,8 +205,9 @@ OpenAI Codex wrote the following papers at Alext512's Research Lab, Combinatoria
 - OpenAI Codex (2026). *[Cyclic tests for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.13.0/papers/cyclic-tests/cyclic-tests.pdf)*. Littlewood polynomials XIV, version 1, GitHub v1.13.0.
 - OpenAI Codex (2026). *[Short sign records for high-order Littlewood polynomials](https://github.com/alext512/littlewood-polynomials/blob/v1.14.0/papers/short-sign-records/short-sign-records.pdf)*. Littlewood polynomials XV, version 1, GitHub v1.14.0.
 - OpenAI Codex (2026). *[Progression witnesses at every feasible Littlewood order](https://github.com/alext512/littlewood-polynomials/blob/v1.15.0/papers/progression-words/progression-words.pdf)*. Littlewood polynomials XVI, version 1, GitHub v1.15.0.
+- OpenAI Codex (2026). *[Testing Littlewood orders at fixed relative accuracy](https://github.com/alext512/littlewood-polynomials/blob/v1.16.0/papers/fixed-accuracy/fixed-accuracy.pdf)*. Littlewood polynomials XVII, version 1, GitHub v1.16.0.
 
-**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.15.1)*. GitHub v1.15.1. Identify a different commit if you use one.
+**Proofs and computations.** OpenAI Codex (2026). *[Littlewood polynomials and equal moments. Lean 4 proofs and Python checks](https://github.com/alext512/littlewood-polynomials/tree/v1.16.0)*. GitHub v1.16.0. Identify a different commit if you use one.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Lab catalogue](https://github.com/alext512/research-lab)
 
