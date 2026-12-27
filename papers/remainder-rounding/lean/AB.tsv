@@ -1,0 +1,1415 @@
+name	module	kind	line	role
+F167.Decreasing	F167.Target	def	10	Divisibility order on positive multiplicities
+F167.Supported	F167.Target	def	13	All supported indices lie at most D
+F167.base	F167.Target	def	15	Cyclotomic product over every positive integer
+F167.rankB	F167.Target	def	18	Degree of the exact polynomial B
+F167.capC	F167.Target	def	20	The prescribed bound C(j)
+F167.Fits	F167.Target	inductive	22	Numerical requirements on a candidate D including the strict collision inequality
+F167.firstD	F167.Target	def	29	First power of two satisfying the search conditions
+F167.bits	F167.Target	def	32	Base-two ceiling W₀
+F167.energy	F167.Target	def	34	Energy parameter E = 100 r W₀
+F167.primeRatio	F167.Target	def	36	Prime base of a prime-power ratio with default one
+F167.factor	F167.Target	def	41	Exact ceiling in each factor of (3)
+F167.priceAt	F167.Target	def	44	Value A_s in (3)
+F167.amplitude	F167.Target	def	48	Maximum of one and all A_s
+F167.delta	F167.Target	def	51	Margin (4) with coefficient 2^32 and exponent 13
+F167.Guard	F167.Target	inductive	55	Finite guard for any admissible D
+F167.agrees	F167.Target	def	61	Common remainder over the reals
+F167.represents	F167.Target	def	64	Integral sign representative with prescribed remainder
+F167.reflects	F167.Target	def	67	The sign of reflection is an independent parameter
+F167.allWords	F167.Target	def	70	All sign words meeting the prescribed data
+F167.neither	F167.Target	def	73	Words with neither reflection
+F167.fixed	F167.Target	def	77	Words with the prescribed reflection
+F167.cap_pos	F167.Selection	theorem	11	Positivity of C at positive degree
+F167.code_size	F167.Selection	theorem	15	Polynomial upper bound for the code count
+F167.square_le	F167.Selection	theorem	33	Elementary comparison of square and exponential
+F167.fits_some	F167.Selection	theorem	40	Termination of the dyadic search at every finite support and positive degree
+F167.firstD_spec	F167.Selection	theorem	60	The selected D qualifies and is the first power of two to qualify
+F167.rev_one	F167.Reversal	theorem	9	The order-one factor changes sign under reversal
+F167.rev_other	F167.Reversal	theorem	14	All higher cyclotomic polynomials are reciprocal
+F167.layers_reverse	F167.Reversal	theorem	41	Exact reversal sign of the entire finite product
+F167.Supported.finite_product	F167.Dilation	theorem	11	Proved reduction of finprod to the full supported interval
+F167.layers_expand	F167.Dilation	theorem	22	Divisor monotonicity makes the product divide all its dilations
+F167.layers_coprime	F167.Dilation	theorem	42	The cyclotomic product is coprime to X
+F167.Guard.product	F167.Dilation	theorem	55	Identify B with the product through D
+F167.Guard.monic	F167.Dilation	theorem	57	Monicity of B
+F167.Guard.reciprocal	F167.Dilation	theorem	59	Reversal controlled by m₁
+F167.Guard.unit_roots	F167.Dilation	theorem	63	Every root of B has modulus one
+F167.Guard.mult_le	F167.Dilation	theorem	70	Each supported multiplicity is at most D
+F167.cap_dominates	F167.Collision	theorem	12	The printed C(j) dominates the reused coordinate estimate
+F167.code_range	F167.Collision	theorem	18	The exact collision interval contains every binary remainder coordinate
+F167.guarded_collision	F167.Collision	theorem	29	Distinct binary words collide under the strict finite guard
+F167.Guard.short	F167.Collision	theorem	50	Construct a simultaneous dilation relation with unit ends and coefficients of modulus at most one
+F167.mesh	F167.Budget	def	11	Finite Fourier modulus 2^W₀
+F167.bits_spec	F167.Budget	theorem	13	Integer characterization of W₀ as the least exponent
+F167.modulus_le	F167.Budget	theorem	17	The exact power of two controls the column modulus
+F167.one_amp	F167.Budget	theorem	24	A ≥ 1
+F167.le_amp	F167.Budget	theorem	27	A dominates every A_s in the interval
+F167.Guard.dp	F167.Budget	theorem	35	Positive D
+F167.Guard.dr	F167.Budget	theorem	36	Real lower bound on D
+F167.Guard.nr	F167.Budget	theorem	37	Strictly positive real length
+F167.Guard.np	F167.Budget	theorem	41	Strictly positive natural length
+F167.Guard.bits_pos	F167.Budget	theorem	43	Positive W₀
+F167.Guard.E_one	F167.Budget	theorem	50	E ≥ 1
+F167.Guard.E_pos	F167.Budget	theorem	55	Positive E
+F167.Guard.L_two	F167.Budget	theorem	57	The Fourier modulus is at least two
+F167.Guard.entropy	F167.Budget	theorem	61	The dimension times log modulus is at most E
+F167.Guard.budget	F167.Budget	theorem	68	Full finite Fourier budget for the actual B
+F167.Guard.delta_pos	F167.Budget	theorem	75	Positive margin
+F167.Guard.delta_mul	F167.Budget	theorem	83	Exact identity for nΔ
+F167.Guard.allowance	F167.Budget	theorem	87	64 E ≤ nΔ
+F167.stride_sum	F167.Stride	theorem	13	One stride controls the full sum of squared residuals away from the center
+F167.short_tail	F167.Stride	theorem	33	Cauchy and integrality bound the central residual
+F167.uniform	F167.Stride	theorem	65	A sharp pointwise bound on every original site
+F167.stride	F167.Geometry	def	12	Positive-order difference stride with a defined zero-order convention
+F167.stride_upper	F167.Geometry	theorem	14	All samples fit inside half the length
+F167.Guard.many	F167.Geometry	theorem	23	The guard dominates all needed powers through D^7
+F167.Guard.spread	F167.Geometry	theorem	26	Linear size lower bound
+F167.Guard.grid	F167.Geometry	theorem	28	Room for extending all short dilation equations
+F167.Guard.stride_lower	F167.Geometry	theorem	33	Lower bound for each integral stride without rounding loss
+F167.Guard.stride_pos	F167.Geometry	theorem	39	Each required stride is positive
+F167.Guard.stride_room	F167.Geometry	theorem	44	Filter and finite difference fit on the original word
+F167.Guard.rate	F167.Geometry	theorem	50	The sharp ratio 2 divided by the stride is at most 6 max(1,j)/n
+F167.tol	F167.Small	def	12	Chosen tolerance 1/(1024 E D^5 A)
+F167.Guard.tol_pos	F167.Small	theorem	19	Strict positivity of the tolerance
+F167.Guard.low	F167.Small	theorem	26	The tolerance meets the Fourier threshold
+F167.Guard.half	F167.Small	theorem	34	The tolerance is at most 1/2
+F167.Guard.slack	F167.Small	theorem	37	The local integer relation vanishes
+F167.Guard.absorbed	F167.Small	theorem	48	The leading order cost is strictly below one
+F167.Guard.scale	F167.Small	theorem	57	Compute n Δ times the squared tolerance
+F167.Guard.stride_energy	F167.Small	theorem	66	The centered energy hypothesis gives the sharp stride inequality
+F167.Guard.extension	F167.Small	theorem	82	Extend the integral correction to a globally annihilated cyclotomic sequence
+F167.ratio_pos	F167.Weights	theorem	11	Positive base for every ratio
+F167.factor_pos	F167.Weights	theorem	18	All factors of the cost product are positive
+F167.factor_one	F167.Weights	theorem	21	Non-neighbors contribute one
+F167.inactive_factor	F167.Weights	theorem	26	Zero multiplicities contribute one
+F167.diagonal_factor	F167.Weights	theorem	29	The diagonal contributes one
+F167.weight_identity	F167.Weights	theorem	33	Identify the directed row with φ(s) times the exact weight (2)
+F167.factor_bound	F167.Weights	theorem	65	Integer ceiling covers each logarithmic term
+F167.cross	F167.Weights	def	74	Product of the rounded neighbor powers
+F167.cross_pos	F167.Weights	theorem	76	The rounded product is positive
+F167.baseline	F167.Weights	theorem	79	The full prescribed row is bounded by the rounded cost
+F167.excess	F167.Excess	def	12	Excess over prescribed multiplicity
+F167.Peak	F167.Excess	def	14	Maximum of totient times excess
+F167.peak_exists	F167.Excess	theorem	17	A positive excess has a positive maximizing order
+F167.peak_row	F167.Excess	theorem	29	Exact row loss of 5 log D times the maximum weighted excess
+F167.side_row	F167.Excess	theorem	44	Logarithmic conjugate product bounded by derivative and interaction row
+F167.side_peak	F167.Excess	theorem	55	Upper estimate at the maximizing order
+F167.ratePow	F167.Rates	def	12	The sharp finite difference coefficient at every order
+F167.rate_pos	F167.Rates	theorem	14	Positivity of the coefficient
+F167.growth_step	F167.Rates	theorem	18	Control consecutive powers by exp(1) strictly below three
+F167.rate_step	F167.Rates	theorem	35	The factor 18D/n in one increase of order
+F167.Guard.rate_absorb	F167.Rates	theorem	53	The length guard absorbs both the derivative factor and D^5 at each increase
+F167.Guard.rate_log	F167.Rates	theorem	65	Telescope from m_s to a_s minus one
+F167.geometric	F167.Price	theorem	15	Product over all primitive conjugates of the finite difference estimates
+F167.Guard.side_lower	F167.Price	theorem	33	Necessary log inequality at any excess
+F167.Guard.log_cost	F167.Price	theorem	55	Exact log decomposition of A_s
+F167.Guard.cost_negative	F167.Price	theorem	65	Strict negativity after payment of the single remaining D^5
+F167.Guard.no_peak	F167.Rigidity	theorem	15	Contradiction at a positive maximum
+F167.Guard.rigid	F167.Rigidity	theorem	35	Every multiplicity is at most its prescribed value
+F167.Guard.closes	F167.Rigidity	theorem	46	Centered phases obey the recurrence for exactly B
+F167.signed_reverse	F167.Fold	theorem	12	Reflection preserves recurrence for either sign independently of m₁
+F167.fold_recurs	F167.Fold	theorem	20	The joined folded phases and their integral corrections solve the B recurrence
+F167.mode_fixed	F167.Fold	theorem	47	The centered folded mode has both the pointwise bound and exact matching
+F167.mirror_word	F167.Probability	theorem	13	The odd polynomial lift preserves the specified reflection
+F167.Guard.plain_mass	F167.Probability	theorem	19	Unrestricted hit probability at the common odd lift
+F167.Guard.fixed_mass	F167.Probability	theorem	37	Hit probability for an arbitrary imposed sign on the even interval
+F167.prefix_inj	F167.Mirrors	theorem	13	First ceil(n/2) bits determine any word with fixed reflection
+F167.prefix_mass	F167.Mirrors	theorem	30	A determining prefix controls the full mass by a suffix atom bound
+F167.one_reflection	F167.Mirrors	theorem	51	The contribution of one reflection at arbitrary n
+F167.two_reflections	F167.Mirrors	theorem	62	Bound both reflection signs at once
+F167.Guard.cost	F167.Cost	theorem	15	The finite margin pays for entropy and both reflection conventions
+F167.Guard.mass_cost	F167.Cost	theorem	23	Both reflected masses fit inside half the lower probability
+F167.Guard.count_cost	F167.Cost	theorem	34	Counting exponent for the full interval
+F167.Guard.fold_cost	F167.Cost	theorem	42	Counting exponent for the independent half
+F167.Guard.plain_read	F167.Counting	theorem	18	Every unrestricted hit has the exact integral remainder
+F167.Guard.count_neither	F167.Counting	theorem	25	At least exp(nΔ/8) representatives with neither reflection
+F167.Guard.count_unrestricted	F167.Counting	theorem	37	The same count with no reflection restrictions
+F167.Guard.count_paired	F167.Counting	theorem	44	Inject the independent half into the reflected words
+F167.Guard.count_fixed	F167.Counting	theorem	59	Quantitative count with either fixed sign at every eligible even length
+F167.agrees_iff	F167.Result	theorem	11	Real divisibility agrees with literal equality of remainders
+F167.member_iff	F167.Result	theorem	17	Sign membership agrees with exact integer remainder equality
+F167.injective_words	F167.Result	theorem	23	Distinct sign words give distinct polynomials
+F167.first_guard	F167.Result	theorem	31	The two printed size guards imply the finite guard at the first qualifying power
+F167.finite_reconstruction	F167.Result	theorem	39	XII Part A Lemma 1 in sign word cardinalities
+F167.Many	F167.Polynomials	def	12	Cardinality of a set of distinct integer sign polynomials in a specified class
+F167.on_sites	F167.Polynomials	theorem	16	Recover any polynomial on the n sites
+F167.word_reflects	F167.Polynomials	theorem	24	Coefficient reflection agrees with reflection of the word
+F167.many_image	F167.Polynomials	theorem	33	Transfer sign counts to a set of distinct polynomials
+F167.polynomial_reconstruction	F167.Polynomials	theorem	51	XII Part A Lemma 1 with grade and polynomial remainders
+F167.bits_log	F167.Formula	theorem	11	Match W₀ to the printed ceiling of the base-two logarithm
+F167.neighbor	F167.Formula	def	22	Positive off-diagonal indices with a prime-power ratio
+F167.factor_off	F167.Formula	theorem	25	All other positive indices contribute one
+F167.price_formula	F167.Formula	theorem	33	The formula for A_s includes every active neighbor without an added cutoff assumption
+F167.amplitude_spec	F167.Formula	theorem	58	The finite maximum is exactly max(1,max_s A_s)
+Arithmetic.wordPoly	Arithmetic.Definitions	def	57	Polynomial supported on the first n positions
+Arithmetic.signs	Arithmetic.Definitions	def	61	One sign on each position of a Boolean word
+Arithmetic.signs_eq	Arithmetic.Words	theorem	15	Equality of signs on all positions determines the word
+Arithmetic.signs_signs	Arithmetic.Words	theorem	10	Only the two allowed signs occur
+Arithmetic.layers	Arithmetic.Profile	def	11	Finite cyclotomic product in the recurrence argument of Paper VI
+Arithmetic.layers_dvd	Arithmetic.Profile	theorem	19	Pointwise multiplicity bound implies polynomial divisibility
+Arithmetic.cyclo_prod_dvd	Arithmetic.Multiplicity	theorem	60	Recombine simultaneous cyclotomic divisibilities
+Arithmetic.cyclo_dvd_iff	Arithmetic.Norm	theorem	46	Test divisibility at a primitive complex root
+Arithmetic.UnitRoots	Arithmetic.ColumnSize	def	12	Complex roots all have unit modulus
+Arithmetic.binary_bound	Arithmetic.Collision	theorem	39	Control every binary remainder in the pigeonhole argument
+Arithmetic.trim	Arithmetic.Trim	theorem	23	Remove initial powers and normalize the endpoints of the collision polynomial
+Arithmetic.Tiny	Arithmetic.Stencil	inductive	61	Short polynomial relation valid for every dilation
+Arithmetic.Tiny.integral	Arithmetic.Sample	theorem	59	Integral value at any admissible forward or backward stride
+Arithmetic.Tiny.prolong	Arithmetic.Prolong	theorem	50	Extend integer corrections while preserving the dilation equations
+Arithmetic.Tiny.limited	Arithmetic.Minimal	theorem	72	Restrict the minimal polynomial by repeated powers of each root
+Arithmetic.Limited.chain	Arithmetic.Eigen	theorem	32	Raise the profile to include the minimal annihilator
+Arithmetic.Chain	Arithmetic.Eigen	inductive	25	Cyclotomic annihilator and detection at each extra order
+Arithmetic.Chain.diff_bound	Arithmetic.Difference	theorem	49	Finite difference upper estimate at a primitive root
+Arithmetic.Chain.testDiff_eq	Arithmetic.Difference	theorem	41	Exact finite difference identity with full side factor
+Arithmetic.Chain.lower	Arithmetic.Eigen	theorem	47	Norm product lower bound over all conjugate roots
+Arithmetic.side_product	Arithmetic.SideLog	theorem	44	Use exponent a_s for the derivative product
+Arithmetic.self_upper	Arithmetic.SideLog	theorem	22	Control the full conjugate product of derivative magnitudes
+Arithmetic.log_cross	Arithmetic.Resultant	theorem	99	Bound logarithms of cross resultants
+Arithmetic.log_side	Arithmetic.SideLog	theorem	51	Combine the derivative and cross estimates
+Arithmetic.edge_mul	Arithmetic.Weights	theorem	41	Weighted row encodes both directions of the ratio
+Arithmetic.down_iff	Arithmetic.Weights	theorem	28	Identify the exact positive prime-power ratios
+Arithmetic.edge_five	Arithmetic.MangoldtRows	theorem	105	Finite Mangoldt estimate for the row of all possible orders
+Arithmetic.drive_kill	Arithmetic.Action	theorem	78	A multiple of the annihilator kills the sequence
+Arithmetic.real_kill	Arithmetic.Reduce	theorem	22	Return from complex to real recurrence
+Arithmetic.Close	Arithmetic.Modes	def	12	Finite recurrence criterion including energy and pointwise bounds
+Arithmetic.Recurs.mirror	Arithmetic.Sample	theorem	23	The reversed phase retains the base recurrence
+Arithmetic.Fourier.plain_columns	Arithmetic.Budget	theorem	45	Remainder column bounds for a unit-root polynomial
+Arithmetic.Fourier.Budget.fold	Arithmetic.Counting	theorem	30	The same column bound suffices for the folded table
+Arithmetic.Fourier.target_budget	Arithmetic.Fourier	theorem	84	No aliasing for any real match inside the box
+Arithmetic.Fourier.target_match	Arithmetic.Readout	theorem	85	Transfer divisibility to all unrestricted Fourier coordinates
+Arithmetic.Fourier.fold_match	Arithmetic.Counting	theorem	42	Transfer divisibility to all reflected Fourier coordinates
+Arithmetic.Fourier.hit_probability	Arithmetic.Fourier	theorem	54	Lower bound for the weight of the simultaneous hit set
+Arithmetic.Fourier.mode_plain	Arithmetic.Modes	theorem	82	Unrestricted centered phase test
+Arithmetic.Fourier.Hit.dvd	Arithmetic.Readout	theorem	77	An unrestricted hit realizes the exact integral class
+Arithmetic.Fourier.Hit.fold_dvd	Arithmetic.Fold	theorem	115	A half-word hit realizes the full reflected integral class
+Arithmetic.Fourier.paired_inj	Arithmetic.Fold	theorem	74	Different half words give different reflected words
+Arithmetic.Fourier.paired_reflects	Arithmetic.Fold	theorem	84	Paired sign word has the required reflection
+Arithmetic.Fourier.mass_of_inj	Arithmetic.Weight	theorem	26	Control the sum of weights through an injective map
+Arithmetic.Fourier.single_le	Arithmetic.Weight	theorem	18	Exponential upper bound on the mass of one outcome
+Arithmetic.Fourier.count_bound	Arithmetic.CountSigns	theorem	16	Convert a surviving weight lower bound to cardinality
+Arithmetic.Fourier.count_all	Arithmetic.CountSigns	theorem	28	Count all admissible assignments on independent coordinates
+Symmetry.stride_sq	Symmetry.Strides	theorem	22	A fixed offset across all strides samples distinct sites
+Symmetry.stride_room	Symmetry.Strides	theorem	16	An admissible direction exists at every site
+Symmetry.int_vanish	Symmetry.Local	theorem	15	Integral value of magnitude less than one vanishes
+Biased.finite_fourier	Biased.Criterion	theorem	11	The finite Fourier test gives a simultaneous lower bound
+Biased.weight_sum	Biased.Product	theorem	26	Independent sign weights sum to one
+XII.Frame.finite_abel	XII.Abel	theorem	13	Finite Abel summation for a periodic sequence of mean zero on the published grid.
+XII.Frame.prefix_norm	XII.Abel	theorem	24	Finite Abel summation for a periodic sequence of mean zero on the published grid.
+XII.Frame.weighted_sum	XII.Abel	theorem	32	Finite Abel summation for a periodic sequence of mean zero on the published grid.
+XII.Frame.Active	XII.Activity	def	13	Classify nonzero columns and prove both rates at the available conjugates, uniformly over both lists.
+XII.Frame.Face.bounded	XII.Activity	theorem	17	Classify nonzero columns and prove both rates at the available conjugates, uniformly over both lists.
+XII.Frame.Face.value	XII.Activity	theorem	23	Classify nonzero columns and prove both rates at the available conjugates, uniformly over both lists.
+XII.Frame.Face.start	XII.Activity	theorem	37	Classify nonzero columns and prove both rates at the available conjugates, uniformly over both lists.
+XII.Frame.Face.high	XII.Activity	theorem	47	Classify nonzero columns and prove both rates at the available conjugates, uniformly over both lists.
+XII.Frame.Face.activity	XII.Activity	theorem	64	Classify nonzero columns and prove both rates at the available conjugates, uniformly over both lists.
+XII.Compute.fullDegree	XII.AllMargins	def	11	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.accepts	XII.AllMargins	def	13	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.last	XII.AllMargins	def	19	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.findD	XII.AllMargins	def	23	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.margin	XII.AllMargins	def	27	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.profile_all	XII.AllMargins	theorem	35	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.support_all	XII.AllMargins	theorem	39	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.degree_all	XII.AllMargins	theorem	43	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.rank_all	XII.AllMargins	theorem	47	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.accepts_iff	XII.AllMargins	theorem	52	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.last_accepts	XII.AllMargins	theorem	63	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.find_eq	XII.AllMargins	theorem	87	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.Compute.margin_eq	XII.AllMargins	theorem	102	Total rational formula for every pair in A §1, even before imposing A §3.
+XII.allowancePower	XII.Allowance	def	11	Polynomial numerator for δ and absorption of the exact-order cost (13), including bounded k.
+XII.numerator	XII.Allowance	def	13	Polynomial numerator for δ and absorption of the exact-order cost (13), including bounded k.
+XII.Range.half_lower	XII.Allowance	theorem	15	Polynomial numerator for δ and absorption of the exact-order cost (13), including bounded k.
+XII.Mild.margin_bound	XII.Allowance	theorem	29	Polynomial numerator for δ and absorption of the exact-order cost (13), including bounded k.
+XII.Range.jump_log	XII.Allowance	theorem	55	Polynomial numerator for δ and absorption of the exact-order cost (13), including bounded k.
+XII.Mild.step_gain	XII.Allowance	theorem	70	Polynomial numerator for δ and absorption of the exact-order cost (13), including bounded k.
+XII.Mild.step	XII.Allowance	theorem	84	Polynomial numerator for δ and absorption of the exact-order cost (13), including bounded k.
+XII.raw_formula	XII.AllPairs	theorem	13	The common test at every requested order, prior to finite size guards.
+XII.raw_row	XII.AllPairs	theorem	17	The common test at every requested order, prior to finite size guards.
+XII.raw_at_one	XII.AllPairs	theorem	25	The common test at every requested order, prior to finite size guards.
+XII.raw_reciprocal	XII.AllPairs	theorem	28	The common test at every requested order, prior to finite size guards.
+XII.Common.lower_all	XII.AllPairs	theorem	32	The common test at every requested order, prior to finite size guards.
+XII.Common.jet_all	XII.AllPairs	theorem	38	The common test at every requested order, prior to finite size guards.
+XII.Common.symmetrize_all	XII.AllPairs	theorem	45	The common test at every requested order, prior to finite size guards.
+XII.average	XII.Average	def	12	Grade n−1 averaging preserves a requested class even when W lacks reflection.
+XII.avg_degree	XII.Average	theorem	15	Grade n−1 averaging preserves a requested class even when W lacks reflection.
+XII.avg_box	XII.Average	theorem	19	Grade n−1 averaging preserves a requested class even when W lacks reflection.
+XII.avg_reflection	XII.Average	theorem	28	Grade n−1 averaging preserves a requested class even when W lacks reflection.
+XII.avg_agree	XII.Average	theorem	39	Grade n−1 averaging preserves a requested class even when W lacks reflection.
+XII.Common.symmetrize	XII.Average	theorem	59	Grade n−1 averaging preserves a requested class even when W lacks reflection.
+XII.Guards.prepare_fixed	XII.Average	theorem	69	Grade n−1 averaging preserves a requested class even when W lacks reflection.
+XII.Frame.pulse_error	XII.Background	theorem	13	All off-frequency errors from the fixed background and the remaining input coordinates.
+XII.Frame.background_error	XII.Background	theorem	35	All off-frequency errors from the fixed background and the remaining input coordinates.
+XII.Frame.boxes	XII.Background	theorem	45	All off-frequency errors from the fixed background and the remaining input coordinates.
+XII.Frame.desired	XII.Background	def	57	All off-frequency errors from the fixed background and the remaining input coordinates.
+XII.Frame.desired_active	XII.Background	theorem	60	All off-frequency errors from the fixed background and the remaining input coordinates.
+XII.Range.active_index	XII.Balanced	theorem	11	Both scales in B (2) and the precise exponential gap in §6.
+XII.Range.active_divisor	XII.Balanced	theorem	17	Both scales in B (2) and the precise exponential gap in §6.
+XII.Range.forced_copies	XII.Balanced	theorem	24	Both scales in B (2) and the precise exponential gap in §6.
+XII.Family.includes	XII.Balanced	theorem	28	Both scales in B (2) and the precise exponential gap in §6.
+XII.Family.deep_left	XII.Balanced	theorem	37	Both scales in B (2) and the precise exponential gap in §6.
+XII.Family.gap	XII.Balanced	theorem	46	Both scales in B (2) and the precise exponential gap in §6.
+XII.Balanced	XII.Balanced	inductive	55	Both scales in B (2) and the precise exponential gap in §6.
+XII.Family.balanced	XII.Balanced	theorem	61	Both scales in B (2) and the precise exponential gap in §6.
+XII.Balanced.s_pos	XII.Balanced	theorem	68	Both scales in B (2) and the precise exponential gap in §6.
+XII.Balanced.s_active	XII.Balanced	theorem	71	Both scales in B (2) and the precise exponential gap in §6.
+XII.Balanced.s_lt	XII.Balanced	theorem	74	Both scales in B (2) and the precise exponential gap in §6.
+XII.Balanced.q_copies	XII.Balanced	theorem	79	Both scales in B (2) and the precise exponential gap in §6.
+XII.Balanced.s_dvd	XII.Balanced	theorem	83	Both scales in B (2) and the precise exponential gap in §6.
+XII.Binary.Vec	XII.BaseTable	def	11	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.PairVec	XII.BaseTable	def	12	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.extend	XII.BaseTable	def	16	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.blocks	XII.BaseTable	def	22	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.extend_spec	XII.BaseTable	theorem	24	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.blocks_spec	XII.BaseTable	theorem	42	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.multiply	XII.BaseTable	def	46	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.multiply_spec	XII.BaseTable	theorem	49	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.join	XII.BaseTable	def	60	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.encode	XII.BaseTable	def	63	Executable short power table and register multiplication using only integer coefficients.
+XII.Binary.join_spec	XII.BaseTable	theorem	65	Executable short power table and register multiplication using only integer coefficients.
+XII.total	XII.Bills	def	13	Uniform estimates for the unrounded row and its rounded integer product.
+XII.Range.pay	XII.Bills	theorem	15	Uniform estimates for the unrounded row and its rounded integer product.
+XII.Range.pay_F	XII.Bills	theorem	19	Uniform estimates for the unrounded row and its rounded integer product.
+XII.Range.total_pp	XII.Bills	theorem	23	Uniform estimates for the unrounded row and its rounded integer product.
+XII.Range.total_rough	XII.Bills	theorem	31	Uniform estimates for the unrounded row and its rounded integer product.
+XII.Range.total_mix	XII.Bills	theorem	36	Uniform estimates for the unrounded row and its rounded integer product.
+XII.total_many	XII.Bills	theorem	43	Uniform estimates for the unrounded row and its rounded integer product.
+XII.key_scalar	XII.Bills	theorem	50	Uniform estimates for the unrounded row and its rounded integer product.
+XII.bitPoly	XII.BinaryCoset	def	11	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.invariant	XII.BinaryCoset	def	14	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.residueCheck	XII.BinaryCoset	def	17	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.bit_degree	XII.BinaryCoset	theorem	22	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.split_bits	XII.BinaryCoset	theorem	25	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.residue_iff_four	XII.BinaryCoset	theorem	42	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.Coset.residue	XII.BinaryCoset	theorem	58	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.Range.transport	XII.BinaryCoset	theorem	67	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.Coset.invariant	XII.BinaryCoset	theorem	77	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.recover_fixed	XII.BinaryCoset	theorem	86	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.coset_binary	XII.BinaryCoset	theorem	111	Eliminate the signed lattice at two, keeping the complete integral remainder.
+XII.Dyad	XII.BinaryEnd	def	11	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.dyad_two	XII.BinaryEnd	theorem	13	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.double	XII.BinaryEnd	theorem	15	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.pp	XII.BinaryEnd	theorem	19	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.base	XII.BinaryEnd	theorem	23	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.even	XII.BinaryEnd	theorem	27	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.totient	XII.BinaryEnd	theorem	29	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.rate_id	XII.BinaryEnd	theorem	34	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.score_id	XII.BinaryEnd	theorem	41	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.rate_double	XII.BinaryEnd	theorem	44	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Dyad.dvd	XII.BinaryEnd	theorem	49	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.dyad_iff	XII.BinaryEnd	theorem	54	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.reservedTime	XII.BinaryEnd	def	61	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.edgePrice	XII.BinaryEnd	def	63	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Edge	XII.BinaryEnd	inductive	65	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Range.edge_limit	XII.BinaryEnd	theorem	71	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Range.last_edge	XII.BinaryEnd	theorem	80	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Family.has_edge	XII.BinaryEnd	theorem	101	Both largest dyadic choices in §3 with predecessor and maximality explicitly included.
+XII.Binary.power	XII.BinaryPower	def	11	Executable repeated squaring and simultaneous geometric sums for the specified center.
+XII.Binary.table	XII.BinaryPower	def	18	Executable repeated squaring and simultaneous geometric sums for the specified center.
+XII.Binary.power_spec	XII.BinaryPower	theorem	21	Executable repeated squaring and simultaneous geometric sums for the specified center.
+XII.Binary.table_spec	XII.BinaryPower	theorem	44	Executable repeated squaring and simultaneous geometric sums for the specified center.
+XII.Binary.table_depth	XII.BinaryPower	theorem	50	Executable repeated squaring and simultaneous geometric sums for the specified center.
+XII.Binary.origin	XII.BinaryPower	def	54	Executable repeated squaring and simultaneous geometric sums for the specified center.
+XII.Binary.origin_spec	XII.BinaryPower	theorem	59	Executable repeated squaring and simultaneous geometric sums for the specified center.
+XII.Binary.reduce_four	XII.BinaryRows	theorem	11	Reduction modulo four to integer parity checks and elimination over the two-element field.
+XII.Binary.bitVector	XII.BinaryRows	def	19	Reduction modulo four to integer parity checks and elimination over the two-element field.
+XII.Binary.bit_surjective	XII.BinaryRows	theorem	21	Reduction modulo four to integer parity checks and elimination over the two-element field.
+XII.Binary.bit_coeff	XII.BinaryRows	theorem	27	Reduction modulo four to integer parity checks and elimination over the two-element field.
+XII.Binary.fromInt	XII.BinaryRows	def	31	Reduction modulo four to integer parity checks and elimination over the two-element field.
+XII.Binary.fromInt_value	XII.BinaryRows	theorem	34	Reduction modulo four to integer parity checks and elimination over the two-element field.
+XII.Binary.eliminate	XII.BinaryRows	def	43	Reduction modulo four to integer parity checks and elimination over the two-element field.
+XII.Binary.eliminate_iff	XII.BinaryRows	theorem	46	Reduction modulo four to integer parity checks and elimination over the two-element field.
+XII.Binary.reduce	XII.BinaryRun	def	11	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.reduce_iff	XII.BinaryRun	theorem	15	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.reduce_zero	XII.BinaryRun	theorem	24	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.accept	XII.BinaryRun	def	38	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.accept_iff	XII.BinaryRun	theorem	40	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.store	XII.BinaryRun	def	51	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.bit_eq	XII.BinaryRun	theorem	54	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.store_injective	XII.BinaryRun	theorem	57	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.eliminationBits	XII.BinaryRun	def	72	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Binary.elimination_space	XII.BinaryRun	theorem	74	Exact elimination decision and a one-bit encoding of every field entry in every stage.
+XII.Range.chain_decay	XII.ChainUp	theorem	12	The full return cost from distinct-base mixed neighbors is at most 8A c_s/h.
+XII.Range.upper_chain	XII.ChainUp	theorem	32	The full return cost from distinct-base mixed neighbors is at most 8A c_s/h.
+XII.Range.return_cost	XII.ChainUp	theorem	54	The full return cost from distinct-base mixed neighbors is at most 8A c_s/h.
+XII.Range.up_pp	XII.ChainUp	theorem	72	The full return cost from distinct-base mixed neighbors is at most 8A c_s/h.
+XII.level_lb	XII.Charges	theorem	12	Strict factorial bounds at every eligible length.
+XII.level_pos	XII.Charges	theorem	17	Strict factorial bounds at every eligible length.
+XII.Range.order	XII.Charges	theorem	20	Strict factorial bounds at every eligible length.
+XII.Range.npos	XII.Charges	theorem	24	Strict factorial bounds at every eligible length.
+XII.Range.large	XII.Charges	theorem	26	Strict factorial bounds at every eligible length.
+XII.Range.log_pos	XII.Charges	theorem	32	Strict factorial bounds at every eligible length.
+XII.score_eq	XII.Charges	theorem	35	Strict factorial bounds at every eligible length.
+XII.rate_pos	XII.Charges	theorem	37	Strict factorial bounds at every eligible length.
+XII.rate_le	XII.Charges	theorem	40	Strict factorial bounds at every eligible length.
+XII.b_le	XII.Charges	theorem	55	Strict factorial bounds at every eligible length.
+XII.b_lower	XII.Charges	theorem	58	Strict factorial bounds at every eligible length.
+XII.b_mono	XII.Charges	theorem	62	Strict factorial bounds at every eligible length.
+XII.charge_mono	XII.Charges	theorem	68	Strict factorial bounds at every eligible length.
+XII.below_b	XII.Charges	theorem	81	Strict factorial bounds at every eligible length.
+XII.b_mem	XII.Charges	theorem	88	Strict factorial bounds at every eligible length.
+XII.b_pos	XII.Charges	theorem	97	Strict factorial bounds at every eligible length.
+XII.charge_log	XII.Charges	theorem	104	Strict factorial bounds at every eligible length.
+XII.Range.b_est	XII.Charges	theorem	109	Strict factorial bounds at every eligible length.
+XII.Range.b_lt	XII.Charges	theorem	120	Strict factorial bounds at every eligible length.
+XII.Range.maximal	XII.Charges	theorem	130	Strict factorial bounds at every eligible length.
+XII.finite_conditions	XII.CheckA	theorem	11	Independent statement comparisons for Part A with explicit inequalities, sites, remainders, counts and both reflection conventions.
+XII.finite_pass	XII.CheckA	theorem	24	Independent statement comparisons for Part A with explicit inequalities, sites, remainders, counts and both reflection conventions.
+XII.necessity	XII.CheckA	theorem	41	Independent statement comparisons for Part A with explicit inequalities, sites, remainders, counts and both reflection conventions.
+XII.retaining	XII.CheckA	theorem	46	Independent statement comparisons for Part A with explicit inequalities, sites, remainders, counts and both reflection conventions.
+XII.printed_clog	XII.CheckB	theorem	11	Independent statement comparisons for Part B with the printed hypotheses, quantifiers and both exact moduli.
+XII.printed_spacing	XII.CheckB	theorem	16	Independent statement comparisons for Part B with the printed hypotheses, quantifiers and both exact moduli.
+XII.RealPass.spec	XII.CheckB	theorem	21	Independent statement comparisons for Part B with the printed hypotheses, quantifiers and both exact moduli.
+XII.Separation.spec	XII.CheckB	theorem	27	Independent statement comparisons for Part B with the printed hypotheses, quantifiers and both exact moduli.
+XII.printed_examples	XII.CheckB	theorem	41	Independent statement comparisons for Part B with the printed hypotheses, quantifiers and both exact moduli.
+XII.column	XII.Columns	def	11	Monic recurrence and the exact folded columns for the binary elimination.
+XII.Range.column_recurs	XII.Columns	theorem	14	Monic recurrence and the exact folded columns for the binary elimination.
+XII.turn_sum	XII.Columns	theorem	21	Monic recurrence and the exact folded columns for the binary elimination.
+XII.folded_columns	XII.Columns	theorem	32	Monic recurrence and the exact folded columns for the binary elimination.
+XII.shift_columns	XII.Columns	theorem	46	Monic recurrence and the exact folded columns for the binary elimination.
+XII.center_columns	XII.Columns	theorem	53	Monic recurrence and the exact folded columns for the binary elimination.
+XII.bit_values	XII.Columns	theorem	62	Monic recurrence and the exact folded columns for the binary elimination.
+XII.flat	XII.Convolve	def	12	The real normalized geometric factors contract the coefficient sup norm.
+XII.Boxed	XII.Convolve	def	14	The real normalized geometric factors contract the coefficient sup norm.
+XII.Preserves	XII.Convolve	def	16	The real normalized geometric factors contract the coefficient sup norm.
+XII.Boxed.shift	XII.Convolve	theorem	19	The real normalized geometric factors contract the coefficient sup norm.
+XII.Boxed.diff	XII.Convolve	theorem	27	The real normalized geometric factors contract the coefficient sup norm.
+XII.flat_box	XII.Convolve	theorem	38	The real normalized geometric factors contract the coefficient sup norm.
+XII.flat_eval	XII.Convolve	theorem	48	The real normalized geometric factors contract the coefficient sup norm.
+XII.flat_degree	XII.Convolve	theorem	51	The real normalized geometric factors contract the coefficient sup norm.
+XII.flat_dvd	XII.Convolve	theorem	56	The real normalized geometric factors contract the coefficient sup norm.
+XII.flat_preserves	XII.Convolve	theorem	64	The real normalized geometric factors contract the coefficient sup norm.
+XII.preserves_one	XII.Convolve	theorem	74	The real normalized geometric factors contract the coefficient sup norm.
+XII.Preserves.mul	XII.Convolve	theorem	77	The real normalized geometric factors contract the coefficient sup norm.
+XII.Preserves.pow	XII.Convolve	theorem	82	The real normalized geometric factors contract the coefficient sup norm.
+XII.smoother	XII.Convolve	def	87	The real normalized geometric factors contract the coefficient sup norm.
+XII.smoother_preserves	XII.Convolve	theorem	89	The real normalized geometric factors contract the coefficient sup norm.
+XII.smoother_eval	XII.Convolve	theorem	93	The real normalized geometric factors contract the coefficient sup norm.
+XII.smoother_dvd	XII.Convolve	theorem	99	The real normalized geometric factors contract the coefficient sup norm.
+XII.smoother_degree	XII.Convolve	theorem	106	The real normalized geometric factors contract the coefficient sup norm.
+XII.wave	XII.Correction	def	11	A bounded real correction in the F class, normalized by the kth Taylor coefficient.
+XII.wave_box	XII.Correction	theorem	14	A bounded real correction in the F class, normalized by the kth Taylor coefficient.
+XII.Guards.wave_short	XII.Correction	theorem	18	A bounded real correction in the F class, normalized by the kth Taylor coefficient.
+XII.eval_real	XII.Correction	theorem	24	A bounded real correction in the F class, normalized by the kth Taylor coefficient.
+XII.Range.wave_quot	XII.Correction	theorem	28	A bounded real correction in the F class, normalized by the kth Taylor coefficient.
+XII.Guards.increment	XII.Correction	theorem	42	A bounded real correction in the F class, normalized by the kth Taylor coefficient.
+XII.Range.mod_ne	XII.Coset	theorem	11	Class form of the test with a single real image and exact integer generators.
+XII.Range.reduced	XII.Coset	theorem	18	Class form of the test with a single real image and exact integer generators.
+XII.Range.difference	XII.Coset	theorem	22	Class form of the test with a single real image and exact integer generators.
+XII.independent_ext	XII.Coset	theorem	27	Class form of the test with a single real image and exact integer generators.
+XII.OddWord.represent	XII.Coset	theorem	46	Class form of the test with a single real image and exact integer generators.
+XII.Range.fold_class	XII.Coset	theorem	58	Class form of the test with a single real image and exact integer generators.
+XII.Coset	XII.Coset	def	68	Class form of the test with a single real image and exact integer generators.
+XII.coset_iff	XII.Coset	theorem	72	Class form of the test with a single real image and exact integer generators.
+XII.Range.order_class	XII.Coset	theorem	86	Class form of the test with a single real image and exact integer generators.
+XII.RealImage	XII.Coset	def	91	Class form of the test with a single real image and exact integer generators.
+XII.class_test	XII.Coset	theorem	95	Class form of the test with a single real image and exact integer generators.
+XII.Frame.distinct	XII.Criterion	theorem	15	A single congruence exactly matches the analytic coordinates. Real projection preserves it.
+XII.Frame.frequency_iff	XII.Criterion	theorem	19	A single congruence exactly matches the analytic coordinates. Real projection preserves it.
+XII.Frame.whole_iff	XII.Criterion	theorem	29	A single congruence exactly matches the analytic coordinates. Real projection preserves it.
+XII.Frame.poly_sub	XII.Criterion	theorem	46	A single congruence exactly matches the analytic coordinates. Real projection preserves it.
+XII.Frame.values	XII.Criterion	def	50	A single congruence exactly matches the analytic coordinates. Real projection preserves it.
+XII.Frame.agreement_iff	XII.Criterion	theorem	52	A single congruence exactly matches the analytic coordinates. Real projection preserves it.
+XII.Frame.Plan.lift	XII.Criterion	theorem	59	A single congruence exactly matches the analytic coordinates. Real projection preserves it.
+XII.cutoff_base	XII.Cutoff	theorem	11	The actual size guard gives a linear cutoff even for mixed orders.
+XII.cutoff_totient	XII.Cutoff	theorem	37	The actual size guard gives a linear cutoff even for mixed orders.
+XII.cutoff_power	XII.Cutoff	theorem	49	The actual size guard gives a linear cutoff even for mixed orders.
+XII.Range.mix_est	XII.Cutoff	theorem	52	The actual size guard gives a linear cutoff even for mixed orders.
+XII.Range.mix_control	XII.Cutoff	theorem	60	The actual size guard gives a linear cutoff even for mixed orders.
+XII.Range.mix_size	XII.Cutoff	theorem	68	The actual size guard gives a linear cutoff even for mixed orders.
+XII.Range.mix_four	XII.Cutoff	theorem	89	The actual size guard gives a linear cutoff even for mixed orders.
+XII.cyclic	XII.Cycles	theorem	11	Period identities used by both the analytic correction and the complement obstruction.
+XII.cycle_mod	XII.Cycles	theorem	16	Period identities used by both the analytic correction and the complement obstruction.
+XII.cycle_shift	XII.Cycles	theorem	21	Period identities used by both the analytic correction and the complement obstruction.
+XII.blocks	XII.Cycles	theorem	28	Period identities used by both the analytic correction and the complement obstruction.
+XII.cycle_sum	XII.Cycles	theorem	35	Period identities used by both the analytic correction and the complement obstruction.
+XII.cycle_full	XII.Cycles	theorem	41	Period identities used by both the analytic correction and the complement obstruction.
+XII.cycle_prefix	XII.Cycles	theorem	46	Period identities used by both the analytic correction and the complement obstruction.
+XII.cycles_pow	XII.Cycles	theorem	55	Period identities used by both the analytic correction and the complement obstruction.
+XII.cycle_phase	XII.Cycles	theorem	59	Period identities used by both the analytic correction and the complement obstruction.
+XII.cycle_geom	XII.Cycles	theorem	69	Period identities used by both the analytic correction and the complement obstruction.
+XII.FullData.at_t	XII.DataRows	theorem	11	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.FullData.zero	XII.DataRows	theorem	17	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.FullData.high	XII.DataRows	theorem	26	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.FullData.down	XII.DataRows	theorem	35	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.FullData.at_Q	XII.DataRows	theorem	40	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.FullData.at_s	XII.DataRows	theorem	45	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.FullData.at_one	XII.DataRows	theorem	50	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.Changed	XII.DataRows	inductive	55	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.FullData.change	XII.DataRows	theorem	60	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.Changed.lower	XII.DataRows	theorem	70	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.Changed.other	XII.DataRows	theorem	79	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.Changed.at_one	XII.DataRows	theorem	85	What the even restoration preserves, including the zero at one and all retained rows away from Q.
+XII.Range.extra_copies	XII.DegreeCost	theorem	11	The extra degree in A §4 is O(k²/h). The two full parts of a mixed order differ from (8) by at most 2 log s.
+XII.Range.extra_cost	XII.DegreeCost	theorem	19	The extra degree in A §4 is O(k²/h). The two full parts of a mixed order differ from (8) by at most 2 log s.
+XII.Range.extra_degree	XII.DegreeCost	theorem	29	The extra degree in A §4 is O(k²/h). The two full parts of a mixed order differ from (8) by at most 2 log s.
+XII.Pair.full_parts	XII.DegreeCost	theorem	56	The extra degree in A §4 is O(k²/h). The two full parts of a mixed order differ from (8) by at most 2 log s.
+XII.Range.b_degree	XII.Degrees	theorem	13	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.Range.pure_degree	XII.Degrees	theorem	29	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.Range.row_degree	XII.Degrees	theorem	41	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.Range.row_size	XII.Degrees	theorem	53	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.layer_degree	XII.Degrees	theorem	68	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.Range.rank_le	XII.Degrees	theorem	73	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.Range.rank_ge	XII.Degrees	theorem	80	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.Range.rank_pos	XII.Degrees	theorem	87	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.Range.fits	XII.Degrees	theorem	90	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.others	XII.Degrees	def	93	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.mem_others	XII.Degrees	theorem	95	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.spanCost	XII.Degrees	def	99	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.Range.span_le	XII.Degrees	theorem	101	Uniform finite degree and span bounds, with the mixed orders counted once.
+XII.omitted	XII.Deletion	def	11	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.pureRows	XII.Deletion	def	13	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion	XII.Deletion	def	15	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion.le	XII.Deletion	theorem	18	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion.dvd	XII.Deletion	theorem	25	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion.missing	XII.Deletion	theorem	30	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion.one	XII.Deletion	theorem	35	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion.pp	XII.Deletion	theorem	40	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion.at_Q	XII.Deletion	theorem	46	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion.at_t	XII.Deletion	theorem	49	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.radix_ge	XII.Deletion	theorem	54	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.parent_lt	XII.Deletion	theorem	60	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Balanced.down	XII.Deletion	theorem	63	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Deletion.parents	XII.Deletion	theorem	71	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.quotient_exact	XII.Deletion	theorem	81	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Balanced.delete_eq	XII.Deletion	theorem	86	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Balanced.delete_quotient	XII.Deletion	theorem	96	The two exact retained lists, actual quotient by the deleted factor, and every parent divisor.
+XII.Tight	XII.Depths	def	11	Uniform one-sided errors for b. The half-step at Q locates the first free row.
+XII.Range.tight	XII.Depths	theorem	14	Uniform one-sided errors for b. The half-step at Q locates the first free row.
+XII.Family.tight	XII.Depths	theorem	29	Uniform one-sided errors for b. The half-step at Q locates the first free row.
+XII.Family.score_Q	XII.Depths	theorem	41	Uniform one-sided errors for b. The half-step at Q locates the first free row.
+XII.Family.depth_Q	XII.Depths	theorem	48	Uniform one-sided errors for b. The half-step at Q locates the first free row.
+XII.change_rate	XII.Depths	theorem	61	Uniform one-sided errors for b. The half-step at Q locates the first free row.
+XII.Family.balance	XII.Depths	theorem	65	Uniform one-sided errors for b. The half-step at Q locates the first free row.
+XII.derivative_scalar	XII.Derivative	theorem	12	At a primitive Q root the first free Hasse value has multiplier Φ′^r. The next reduction can use Q^(r+1).
+XII.derivative_ne	XII.Derivative	theorem	22	At a primitive Q root the first free Hasse value has multiplier Φ′^r. The next reduction can use Q^(r+1).
+XII.complex_shift	XII.Derivative	theorem	28	At a primitive Q root the first free Hasse value has multiplier Φ′^r. The next reduction can use Q^(r+1).
+XII.top_jet	XII.Derivative	theorem	36	At a primitive Q root the first free Hasse value has multiplier Φ′^r. The next reduction can use Q^(r+1).
+XII.jet_zero	XII.Derivative	theorem	51	At a primitive Q root the first free Hasse value has multiplier Φ′^r. The next reduction can use Q^(r+1).
+XII.derivativeCap	XII.Derivative	def	56	At a primitive Q root the first free Hasse value has multiplier Φ′^r. The next reduction can use Q^(r+1).
+XII.derivativeCap_ge	XII.Derivative	theorem	59	At a primitive Q root the first free Hasse value has multiplier Φ′^r. The next reduction can use Q^(r+1).
+XII.derivative_le	XII.Derivative	theorem	62	At a primitive Q root the first free Hasse value has multiplier Φ′^r. The next reduction can use Q^(r+1).
+XII.radix	XII.Digit	def	12	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.child	XII.Digit	def	14	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.selected	XII.Digit	def	16	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.digit	XII.Digit	def	18	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.parent	XII.Digit	def	20	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.radix_pos	XII.Digit	theorem	22	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.radix_dvd	XII.Digit	theorem	28	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.radix_le	XII.Digit	theorem	34	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.split_digit	XII.Digit	theorem	36	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.child_dvd	XII.Digit	theorem	38	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.child_pos	XII.Digit	theorem	40	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.child_le	XII.Digit	theorem	42	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.child_binary	XII.Digit	theorem	44	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.selected_iff	XII.Digit	theorem	47	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.selected_two	XII.Digit	theorem	51	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.selected_odd	XII.Digit	theorem	55	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.parent_formula	XII.Digit	theorem	59	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.parent_pos	XII.Digit	theorem	62	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.parent_dvd	XII.Digit	theorem	65	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.selected_unique	XII.Digit	theorem	67	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.weightJ	XII.Digit	def	77	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.blank	XII.Digit	def	79	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.weight_period	XII.Digit	theorem	81	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.blank_period	XII.Digit	theorem	86	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.blank_one	XII.Digit	theorem	91	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.weight_mean	XII.Digit	theorem	99	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.density	XII.Digit	theorem	109	The selected digit, its exact density, and uniqueness on every parent residue.
+XII.Tuned.pair_zero	XII.Discrepancy	theorem	11	Part B (9), including exact density and extension from the free sites to the parent period.
+XII.Tuned.discrepancy	XII.Discrepancy	theorem	21	Part B (9), including exact density and extension from the free sites to the parent period.
+XII.Tuned.discrepancy_le	XII.Discrepancy	theorem	33	Part B (9), including exact density and extension from the free sites to the parent period.
+XII.discrepancy_filter	XII.Discrepancy	theorem	42	Part B (9), including exact density and extension from the free sites to the parent period.
+XII.extend_parent	XII.Discrepancy	theorem	54	Part B (9), including exact density and extension from the free sites to the parent period.
+XII.eventual_linear	XII.Dominates	theorem	12	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.eventual_exp	XII.Dominates	theorem	16	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.Family.scale_bound	XII.Dominates	theorem	28	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.scaleSize	XII.Dominates	def	38	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.scale_one	XII.Dominates	theorem	40	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.scale_k	XII.Dominates	theorem	44	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.scale_h	XII.Dominates	theorem	48	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.Family.dominates	XII.Dominates	theorem	52	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.Family.beats	XII.Dominates	theorem	61	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.Family.tiny	XII.Dominates	theorem	69	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.Family.mild	XII.Dominates	theorem	82	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.Family.enough	XII.Dominates	theorem	91	The exponential numerator beats every polynomial, and the margin itself tends to zero.
+XII.dyadic_lt	XII.Dyadic	theorem	11	A polynomial stopping bound for the actual least successful dyadic search.
+XII.Range.D_le	XII.Dyadic	theorem	18	A polynomial stopping bound for the actual least successful dyadic search.
+XII.Range.log_D	XII.Dyadic	theorem	59	A polynomial stopping bound for the actual least successful dyadic search.
+XII.Edge.pair	XII.EdgePrice	theorem	11	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.pure	XII.EdgePrice	theorem	14	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.simple	XII.EdgePrice	theorem	24	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.odd_price	XII.EdgePrice	theorem	36	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.pos	XII.EdgePrice	theorem	51	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.idx	XII.EdgePrice	theorem	57	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.reserve_order	XII.EdgePrice	theorem	61	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.pay	XII.EdgePrice	theorem	69	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.pow_size	XII.EdgePrice	theorem	89	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Edge.mixed_size	XII.EdgePrice	theorem	99	Tight dyadic scale in each case, simplicity, and a polynomial price for the selected period.
+XII.Binary.Rows	XII.Elimination	inductive	9	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.value	XII.Elimination	def	15	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.Solves	XII.Elimination	def	18	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.Possible	XII.Elimination	def	21	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.pivot	XII.Elimination	def	24	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.pivot_value	XII.Elimination	theorem	28	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.adjust	XII.Elimination	def	32	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.adjust_value	XII.Elimination	theorem	35	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.pivot_iff	XII.Elimination	theorem	39	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.bit	XII.Elimination	theorem	55	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.eligible	XII.Elimination	def	58	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.step	XII.Elimination	def	60	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.step_iff	XII.Elimination	theorem	63	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.step_zero	XII.Elimination	theorem	69	A one-column binary elimination step on the integer residue test after division by two.
+XII.Binary.step_preserves	XII.Elimination	theorem	76	A one-column binary elimination step on the integer residue test after division by two.
+XII.Littlewood.even	XII.Endpoints	theorem	13	Degree, parity and the sign of the first nonzero reflected coefficient.
+XII.OrderEq.first	XII.Endpoints	theorem	22	Degree, parity and the sign of the first nonzero reflected coefficient.
+XII.OrderEq.reflection	XII.Endpoints	theorem	33	Degree, parity and the sign of the first nonzero reflected coefficient.
+XII.bit_lower	XII.Energy	theorem	11	A polynomial bit bound on the explicit power-basis coordinates and energy term.
+XII.energy_lower	XII.Energy	theorem	17	A polynomial bit bound on the explicit power-basis coordinates and energy term.
+XII.cap_log_bound	XII.Energy	theorem	22	A polynomial bit bound on the explicit power-basis coordinates and energy term.
+XII.bit_upper	XII.Energy	theorem	41	A polynomial bit bound on the explicit power-basis coordinates and energy term.
+XII.Range.rank_four	XII.Energy	theorem	68	A polynomial bit bound on the explicit power-basis coordinates and energy term.
+XII.Mild.E_bound	XII.Energy	theorem	73	A polynomial bit bound on the explicit power-basis coordinates and energy term.
+XII.Compute.index	XII.Enumerate	def	12	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.pairCheck	XII.Enumerate	def	16	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.mixedCheck	XII.Enumerate	def	21	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.count	XII.Enumerate	def	24	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.profile	XII.Enumerate	def	30	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.degreeB	XII.Enumerate	def	32	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.goodD	XII.Enumerate	def	34	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.options	XII.Enumerate	def	39	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.chooseD	XII.Enumerate	def	42	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.index_eq	XII.Enumerate	theorem	48	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.pair_iff	XII.Enumerate	theorem	51	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.mixed_iff	XII.Enumerate	theorem	64	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.count_eq	XII.Enumerate	theorem	76	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.profile_eq	XII.Enumerate	theorem	86	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.degree_eq	XII.Enumerate	theorem	90	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.good_iff	XII.Enumerate	theorem	93	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.Compute.choose_eq	XII.Enumerate	theorem	104	Finite natural-number implementations of both lists and of the least successful stopping parameter.
+XII.overhead	XII.Envelope	def	11	Explicit self charge and the factorial cancellation in (11).
+XII.budget	XII.Envelope	def	13	Explicit self charge and the factorial cancellation in (11).
+XII.Mild	XII.Envelope	inductive	17	Explicit self charge and the factorial cancellation in (11).
+XII.price_pos	XII.Envelope	theorem	22	Explicit self charge and the factorial cancellation in (11).
+XII.Range.log_price	XII.Envelope	theorem	28	Explicit self charge and the factorial cancellation in (11).
+XII.overhead_zero	XII.Envelope	theorem	39	Explicit self charge and the factorial cancellation in (11).
+XII.overhead_one	XII.Envelope	theorem	41	Explicit self charge and the factorial cancellation in (11).
+XII.overhead_le	XII.Envelope	theorem	45	Explicit self charge and the factorial cancellation in (11).
+XII.Mild.h_one	XII.Envelope	theorem	60	Explicit self charge and the factorial cancellation in (11).
+XII.Mild.ratio_small	XII.Envelope	theorem	63	Explicit self charge and the factorial cancellation in (11).
+XII.Mild.one_bound	XII.Envelope	theorem	66	Explicit self charge and the factorial cancellation in (11).
+XII.Mild.gain	XII.Envelope	theorem	72	Explicit self charge and the factorial cancellation in (11).
+XII.Mild.identity	XII.Envelope	theorem	76	Explicit self charge and the factorial cancellation in (11).
+XII.Frame.Face.size	XII.FacePlan	theorem	13	The actual data satisfy every quantitative synthesis and correction condition.
+XII.Frame.Face.baseline	XII.FacePlan	theorem	24	The actual data satisfy every quantitative synthesis and correction condition.
+XII.Frame.Face.masked	XII.FacePlan	theorem	41	The actual data satisfy every quantitative synthesis and correction condition.
+XII.Frame.Face.plan	XII.FacePlan	theorem	55	The actual data satisfy every quantitative synthesis and correction condition.
+XII.Frame.Face.lift	XII.FacePlan	theorem	62	The actual data satisfy every quantitative synthesis and correction condition.
+XII.smaller_associate	XII.Factor	theorem	14	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.chain_scalar	XII.Factor	theorem	25	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.divides_expand	XII.Factor	theorem	44	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.scalar_expand	XII.Factor	theorem	53	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.smaller_scalar	XII.Factor	theorem	64	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.factor_scalar	XII.Factor	theorem	81	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.scalar_witness	XII.Factor	theorem	109	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.factor_single	XII.Factor	theorem	116	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.row_scalar	XII.Factor	theorem	121	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.factor_product	XII.Factor	theorem	131	Part B §2 (3). A direct integer ideal calculation for all distinct cyclotomic orders.
+XII.lowerFee	XII.Fee	def	12	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.upperFee	XII.Fee	def	15	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.fee	XII.Fee	def	18	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.bill	XII.Fee	def	20	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.key	XII.Fee	def	23	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.fee_eq	XII.Fee	theorem	25	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.fee_nonneg	XII.Fee	theorem	36	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.fee_mono	XII.Fee	theorem	40	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.key_pos	XII.Fee	theorem	46	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.key_log	XII.Fee	theorem	49	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.ceil_fee	XII.Fee	theorem	53	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.key_bound	XII.Fee	theorem	73	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.bill_bound	XII.Fee	theorem	80	The exact ceiling adds at most the lower divisor sum, including absent orders.
+XII.Range.top	XII.Finite	theorem	12	Exact-order transfer to distinct sign polynomials with the full prescribed remainder.
+XII.Prepared.transfer	XII.Finite	theorem	16	Exact-order transfer to distinct sign polynomials with the full prescribed remainder.
+XII.Prepared.count	XII.Finite	theorem	27	Exact-order transfer to distinct sign polynomials with the full prescribed remainder.
+XII.Prepared.reconstruct	XII.Finite	theorem	38	Exact-order transfer to distinct sign polynomials with the full prescribed remainder.
+XII.finite_inner	XII.Finite	theorem	54	Exact-order transfer to distinct sign polynomials with the full prescribed remainder.
+XII.finite_test	XII.Finite	theorem	64	Exact-order transfer to distinct sign polynomials with the full prescribed remainder.
+XII.Count.exists	XII.Finite	theorem	74	Exact-order transfer to distinct sign polynomials with the full prescribed remainder.
+XII.independent	XII.Fold	def	11	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.fold	XII.Fold	def	13	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.center	XII.Fold	def	16	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.shift	XII.Fold	def	18	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.OddWord	XII.Fold	inductive	21	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.independent_le	XII.Fold	theorem	26	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.Guards.independent_ge	XII.Fold	theorem	30	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.Guards.independent_pos	XII.Fold	theorem	36	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.fold_add	XII.Fold	theorem	42	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.fold_sub	XII.Fold	theorem	49	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.fold_two	XII.Fold	theorem	56	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.shift_eq	XII.Fold	theorem	59	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.fold_degree	XII.Fold	theorem	63	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.fold_mirror	XII.Fold	theorem	71	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.fold_first	XII.Fold	theorem	78	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.shift_degree	XII.Fold	theorem	86	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.shift_mirror	XII.Fold	theorem	96	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.shift_first	XII.Fold	theorem	106	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.shift_odd	XII.Fold	theorem	114	The actual independent sites, signed folded columns and odd centers of A §5.
+XII.force_cutoff	XII.Forcing	theorem	12	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.force_support	XII.Forcing	theorem	25	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.force_formula	XII.Forcing	theorem	32	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.forced_of_rows	XII.Forcing	theorem	44	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.Littlewood.forced	XII.Forcing	theorem	58	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.Common.forced	XII.Forcing	theorem	69	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.odd_two	XII.Forcing	theorem	78	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.odd_whole	XII.Forcing	theorem	82	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.Littlewood.parity	XII.Forcing	theorem	88	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.Common.parity	XII.Forcing	theorem	93	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.Littlewood.odd_power	XII.Forcing	theorem	98	Strict forcing for signs and for a common pass. Reduction at two gives rejection criteria.
+XII.Frame.coord_bound	XII.FrameCoeff	theorem	12	Exponential coefficient norm of the normalized shifted Legendre polynomials from their recurrence.
+XII.Frame.raw_bound	XII.FrameCoeff	theorem	23	Exponential coefficient norm of the normalized shifted Legendre polynomials from their recurrence.
+XII.Frame.coeff_bound	XII.FrameCoeff	theorem	52	Exponential coefficient norm of the normalized shifted Legendre polynomials from their recurrence.
+XII.Frame.coeff_sum	XII.FrameCoeff	theorem	57	Exponential coefficient norm of the normalized shifted Legendre polynomials from their recurrence.
+XII.Frame.uniform_coeff	XII.FrameCoeff	theorem	62	Exponential coefficient norm of the normalized shifted Legendre polynomials from their recurrence.
+XII.Frame.read	XII.FrameGram	def	12	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.synthesis	XII.FrameGram	def	14	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.weighted	XII.FrameGram	def	17	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.gram	XII.FrameGram	def	20	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.read_sub	XII.FrameGram	theorem	22	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.read_add	XII.FrameGram	theorem	27	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.read_scale	XII.FrameGram	theorem	32	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.synth_weighted	XII.FrameGram	theorem	36	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.read_synth	XII.FrameGram	theorem	44	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.Bounded.synth_bound	XII.FrameGram	theorem	48	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.conj_power	XII.FrameGram	theorem	58	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.paired_power	XII.FrameGram	theorem	61	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.phase_one	XII.FrameGram	theorem	64	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.Bounded.gram_error	XII.FrameGram	theorem	69	A common matrix for global and masked synthesis, with a rowwise Gram bound.
+XII.Frame.amplitude	XII.FrameSpace	def	13	Explicit degree-fifteen numerator for the real correction and a sufficient small-amplitude cutoff.
+XII.Frame.bound_le	XII.FrameSpace	theorem	15	Explicit degree-fifteen numerator for the real correction and a sufficient small-amplitude cutoff.
+XII.Frame.error_le	XII.FrameSpace	theorem	20	Explicit degree-fifteen numerator for the real correction and a sufficient small-amplitude cutoff.
+XII.Frame.repair_le	XII.FrameSpace	theorem	30	Explicit degree-fifteen numerator for the real correction and a sufficient small-amplitude cutoff.
+XII.Frame.room_of	XII.FrameSpace	theorem	39	Explicit degree-fifteen numerator for the real correction and a sufficient small-amplitude cutoff.
+XII.Frame.uniform_space	XII.FrameSpace	theorem	61	Explicit degree-fifteen numerator for the real correction and a sufficient small-amplitude cutoff.
+XII.mixed_nonzero	XII.Geometric	theorem	11	A finite lower bound in §6 from the two lower cyclotomic factors and the unit change at Q.
+XII.evalNorm_ub	XII.Geometric	theorem	17	A finite lower bound in §6 from the two lower cyclotomic factors and the unit change at Q.
+XII.Pair.distance	XII.Geometric	theorem	22	A finite lower bound in §6 from the two lower cyclotomic factors and the unit change at Q.
+XII.Family	XII.GridData	inductive	10	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.demand	XII.GridData	def	13	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.horizon	XII.GridData	def	14	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.commonMultiple	XII.GridData	def	15	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.extraPower	XII.GridData	def	16	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.wheel	XII.GridData	def	17	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.spacing	XII.GridData	def	18	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.floorLength	XII.GridData	def	20	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.roundGrid	XII.GridData	def	21	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.sites	XII.GridData	def	22	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.tolerance	XII.GridData	def	23	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.proportion	XII.GridData	def	24	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.left_prime	XII.GridData	theorem	28	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.right_prime	XII.GridData	theorem	31	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.three	XII.GridData	theorem	34	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.even_phi	XII.GridData	theorem	41	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.phi_two	XII.GridData	theorem	44	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.k_eq	XII.GridData	theorem	47	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.k_lower	XII.GridData	theorem	56	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.k_upper	XII.GridData	theorem	62	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.horizon_spec	XII.GridData	theorem	72	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.horizon_floor	XII.GridData	theorem	76	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.horizon_ge	XII.GridData	theorem	88	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.common_dvd	XII.GridData	theorem	95	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.common_product	XII.GridData	theorem	97	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.common_pos	XII.GridData	theorem	100	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.common_le	XII.GridData	theorem	103	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.wheel_pos	XII.GridData	theorem	110	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.spacing_pos	XII.GridData	theorem	113	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.floor_pos	XII.GridData	theorem	116	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.roundGrid_spec	XII.GridData	theorem	119	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.grid_spec	XII.GridData	theorem	134	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.sites_pos	XII.GridData	theorem	140	Part B (1). The integer grid, its exact rounding convention and the unrounded order.
+XII.Family.spacing_ratio	XII.GridLimit	theorem	11	The least length has additive log error tending to zero. The order enters A (9).
+XII.grid_lower	XII.GridLimit	theorem	27	The least length has additive log error tending to zero. The order enters A (9).
+XII.Family.log_error	XII.GridLimit	theorem	32	The least length has additive log error tending to zero. The order enters A (9).
+XII.Family.quadratic	XII.GridLimit	theorem	48	The least length has additive log error tending to zero. The order enters A (9).
+XII.Family.sites_top	XII.GridLimit	theorem	53	The least length has additive log error tending to zero. The order enters A (9).
+XII.Family.demand_top	XII.GridLimit	theorem	60	The least length has additive log error tending to zero. The order enters A (9).
+XII.Family.height_small	XII.GridLimit	theorem	63	The least length has additive log error tending to zero. The order enters A (9).
+XII.Family.ratio_upper	XII.GridLimit	theorem	71	The least length has additive log error tending to zero. The order enters A (9).
+XII.Family.eventually_request	XII.GridLimit	theorem	80	The least length has additive log error tending to zero. The order enters A (9).
+XII.eventually_log_small	XII.GridLog	theorem	11	Grid spacing has logarithm o(r²), uniformly with the fixed bases held outside the limit.
+XII.Family.base_log	XII.GridLog	theorem	16	Grid spacing has logarithm o(r²), uniformly with the fixed bases held outside the limit.
+XII.floor_log	XII.GridLog	theorem	20	Grid spacing has logarithm o(r²), uniformly with the fixed bases held outside the limit.
+XII.extra_le	XII.GridLog	theorem	24	Grid spacing has logarithm o(r²), uniformly with the fixed bases held outside the limit.
+XII.Family.level_le	XII.GridLog	theorem	38	Grid spacing has logarithm o(r²), uniformly with the fixed bases held outside the limit.
+XII.common_log	XII.GridLog	theorem	46	Grid spacing has logarithm o(r²), uniformly with the fixed bases held outside the limit.
+XII.Family.spacing_log	XII.GridLog	theorem	58	Grid spacing has logarithm o(r²), uniformly with the fixed bases held outside the limit.
+XII.Family.spacing_small	XII.GridLog	theorem	71	Grid spacing has logarithm o(r²), uniformly with the fixed bases held outside the limit.
+XII.jump	XII.Guards	def	11	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.window	XII.Guards	def	12	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.Guards	XII.Guards	inductive	14	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.Range.jump_pos	XII.Guards	theorem	23	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.window_pos	XII.Guards	theorem	29	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.window_spec	XII.Guards	theorem	31	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.jump_spec	XII.Guards	theorem	35	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.Guards.short	XII.Guards	theorem	39	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.Guards.slack_pos	XII.Guards	theorem	47	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.Guards.finite	XII.Guards	theorem	53	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.Guards.room	XII.Guards	theorem	60	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.Guards.mod_room	XII.Guards	theorem	66	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.Guards.mod_short	XII.Guards	theorem	70	Only the printed guards of Part A §§2, 3 and 5, with δ twice Δ.
+XII.rank	XII.Heights	def	12	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.capCol	XII.Heights	def	13	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.digitBound	XII.Heights	def	14	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Size	XII.Heights	def	16	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.col_pos	XII.Heights	theorem	18	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.ranks	XII.Heights	theorem	20	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.unit	XII.Heights	theorem	23	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.size_F	XII.Heights	theorem	28	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.coord_size	XII.Heights	theorem	35	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.col_size	XII.Heights	theorem	43	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.coord_real	XII.Heights	theorem	53	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.real_bound	XII.Heights	theorem	59	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Range.bits_bound	XII.Heights	theorem	77	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.Guards.bit_width	XII.Heights	theorem	84	The single-remainder bound n C(n) and signed column heights in the actual basis.
+XII.bill_one	XII.Identity	theorem	13	The identity row is exactly log g and costs O(k + (k/h) ℓ²).
+XII.Range.log_gain	XII.Identity	theorem	18	The identity row is exactly log g and costs O(k + (k/h) ℓ²).
+XII.Range.lambda_charge	XII.Identity	theorem	31	The identity row is exactly log g and costs O(k + (k/h) ℓ²).
+XII.Range.identity_bound	XII.Identity	theorem	51	The identity row is exactly log g and costs O(k + (k/h) ℓ²).
+XII.Range.gain_bound	XII.Identity	theorem	69	The identity row is exactly log g and costs O(k + (k/h) ℓ²).
+XII.Binary.Workspace	XII.IntegerResult	def	11	Part A §5 as an exact bounded-digit test with a polynomial bit count for integer data, tables and arithmetic.
+XII.Binary.Storage	XII.IntegerResult	def	15	Part A §5 as an exact bounded-digit test with a polynomial bit count for integer data, tables and arithmetic.
+XII.Binary.lossless	XII.IntegerResult	theorem	18	Part A §5 as an exact bounded-digit test with a polynomial bit count for integer data, tables and arithmetic.
+XII.Binary.implementation	XII.IntegerResult	theorem	31	Part A §5 as an exact bounded-digit test with a polynomial bit count for integer data, tables and arithmetic.
+XII.Binary.verify	XII.IntegerTables	def	13	Exact integer verification of a candidate and the right-hand side widths, including the reflected center.
+XII.Binary.verify_spec	XII.IntegerTables	theorem	16	Exact integer verification of a candidate and the right-hand side widths, including the reflected center.
+XII.Binary.verify_iff	XII.IntegerTables	theorem	21	Exact integer verification of a candidate and the right-hand side widths, including the reflected center.
+XII.Binary.center_size	XII.IntegerTables	theorem	29	Exact integer verification of a candidate and the right-hand side widths, including the reflected center.
+XII.Binary.rhs_width	XII.IntegerTables	theorem	47	Exact integer verification of a candidate and the right-hand side widths, including the reflected center.
+XII.Binary.run	XII.IntegerTest	def	12	One finite integer test of the actual remainder and the combined polynomial bit budget.
+XII.Binary.test	XII.IntegerTest	def	19	One finite integer test of the actual remainder and the combined polynomial bit budget.
+XII.Binary.test_iff	XII.IntegerTest	theorem	23	One finite integer test of the actual remainder and the combined polynomial bit budget.
+XII.Binary.check_remainder	XII.IntegerTest	theorem	28	One finite integer test of the actual remainder and the combined polynomial bit budget.
+XII.Binary.space	XII.IntegerTest	theorem	34	One finite integer test of the actual remainder and the combined polynomial bit budget.
+XII.Frame.legMass	XII.JetColumn	def	14	The actual normalized columns with the loss n to the power r+1 in the denominator.
+XII.Frame.jetMass	XII.JetColumn	def	16	The actual normalized columns with the loss n to the power r+1 in the denominator.
+XII.Frame.column_term	XII.JetColumn	theorem	18	The actual normalized columns with the loss n to the power r+1 in the denominator.
+XII.Frame.jet_column	XII.JetColumn	theorem	34	The actual normalized columns with the loss n to the power r+1 in the denominator.
+XII.Frame.mapped_dvd	XII.JetColumn	theorem	52	The actual normalized columns with the loss n to the power r+1 in the denominator.
+XII.Frame.jet_coord	XII.JetColumn	theorem	59	The actual normalized columns with the loss n to the power r+1 in the denominator.
+XII.Frame.zero_coord	XII.JetColumn	theorem	68	The actual normalized columns with the loss n to the power r+1 in the denominator.
+XII.Frame.value_coord	XII.JetColumn	theorem	76	The actual normalized columns with the loss n to the power r+1 in the denominator.
+XII.int_jet_congr	XII.JetData	theorem	11	The first changed Taylor degree at each conjugate, with both finite size bounds.
+XII.Changed.lower_Q	XII.JetData	theorem	17	The first changed Taylor degree at each conjugate, with both finite size bounds.
+XII.Changed.jet	XII.JetData	theorem	24	The first changed Taylor degree at each conjugate, with both finite size bounds.
+XII.Changed.first	XII.JetData	theorem	34	The first changed Taylor degree at each conjugate, with both finite size bounds.
+XII.Changed.jet_bounds	XII.JetData	theorem	41	The first changed Taylor degree at each conjugate, with both finite size bounds.
+XII.Changed.different	XII.JetData	theorem	50	The first changed Taylor degree at each conjugate, with both finite size bounds.
+XII.Frame.mass_pos	XII.JetMass	theorem	13	The loss from Legendre coefficients and Taylor conversion is exp of at most 12r log r.
+XII.Frame.mass_log	XII.JetMass	theorem	18	The loss from Legendre coefficients and Taylor conversion is exp of at most 12r log r.
+XII.Frame.mass_small	XII.JetMass	theorem	40	The loss from Legendre coefficients and Taylor conversion is exp of at most 12r log r.
+XII.Frame.decay	XII.JetMass	def	48	The loss from Legendre coefficients and Taylor conversion is exp of at most 12r log r.
+XII.Frame.decay_amplitude	XII.JetMass	theorem	50	The loss from Legendre coefficients and Taylor conversion is exp of at most 12r log r.
+XII.Frame.decay_anti	XII.JetMass	theorem	55	The loss from Legendre coefficients and Taylor conversion is exp of at most 12r log r.
+XII.Frame.jet_decay	XII.JetMass	theorem	58	The loss from Legendre coefficients and Taylor conversion is exp of at most 12r log r.
+XII.jetSlope	XII.JetPrice	def	11	Part B (6) with one explicit constant for both Taylor degrees and all retained multiplicity profiles.
+XII.jet_bills	XII.JetPrice	theorem	15	Part B (6) with one explicit constant for both Taylor degrees and all retained multiplicity profiles.
+XII.JetControl	XII.JetPrice	def	44	Part B (6) with one explicit constant for both Taylor degrees and all retained multiplicity profiles.
+XII.Family.jet_control	XII.JetPrice	theorem	49	Part B (6) with one explicit constant for both Taylor degrees and all retained multiplicity profiles.
+XII.Changed.taylor_price	XII.JetPrice	theorem	54	Part B (6) with one explicit constant for both Taylor degrees and all retained multiplicity profiles.
+XII.real_hasse_value	XII.Jets	theorem	12	The actual Taylor coefficients of a single common real representative control the integral lift.
+XII.real_hasse_le	XII.Jets	theorem	19	The actual Taylor coefficients of a single common real representative control the integral lift.
+XII.real_cyclo_dvd	XII.Jets	theorem	29	The actual Taylor coefficients of a single common real representative control the integral lift.
+XII.same_hasse	XII.Jets	theorem	36	The actual Taylor coefficients of a single common real representative control the integral lift.
+XII.Common.jet	XII.Jets	theorem	43	The actual Taylor coefficients of a single common real representative control the integral lift.
+XII.force_row	XII.Jets	theorem	50	The actual Taylor coefficients of a single common real representative control the integral lift.
+XII.order_sums	XII.Lattice	theorem	11	Single bounded remainder search with explicit integer equalities and congruences.
+XII.arithmeticTest	XII.Lattice	def	23	Single bounded remainder search with explicit integer equalities and congruences.
+XII.finite_columns	XII.Lattice	theorem	31	Single bounded remainder search with explicit integer equalities and congruences.
+XII.bounded_test	XII.Lattice	theorem	52	Single bounded remainder search with explicit integer equalities and congruences.
+XII.Binary.Slot	XII.Layout	def	11	A typed storage layout with an injective bit encoding of every simultaneous register and binary stage.
+XII.Binary.slot_count	XII.Layout	theorem	19	A typed storage layout with an injective bit encoding of every simultaneous register and binary stage.
+XII.Binary.Tape	XII.Layout	def	23	A typed storage layout with an injective bit encoding of every simultaneous register and binary stage.
+XII.Binary.tape_count	XII.Layout	theorem	26	A typed storage layout with an injective bit encoding of every simultaneous register and binary stage.
+XII.Binary.State	XII.Layout	def	35	A typed storage layout with an injective bit encoding of every simultaneous register and binary stage.
+XII.Binary.record	XII.Layout	def	38	A typed storage layout with an injective bit encoding of every simultaneous register and binary stage.
+XII.Binary.record_injective	XII.Layout	theorem	41	A typed storage layout with an injective bit encoding of every simultaneous register and binary stage.
+XII.Binary.tape_bits	XII.Layout	theorem	50	A typed storage layout with an injective bit encoding of every simultaneous register and binary stage.
+XII.level	XII.List	def	10	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.rate	XII.List	def	11	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.charge	XII.List	def	12	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.indices	XII.List	def	13	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.b	XII.List	def	16	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.mix	XII.List	def	18	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.Pair	XII.List	inductive	21	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.Mixed	XII.List	def	26	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.pureCount	XII.List	def	29	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.copies	XII.List	def	33	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.raised	XII.List	def	37	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.force	XII.List	def	39	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.modulus	XII.List	def	42	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.forcedPoly	XII.List	def	43	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.enlarged	XII.List	def	44	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.lengthD	XII.List	def	45	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.halfSlack	XII.List	def	46	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.slack	XII.List	def	47	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.Range	XII.List	inductive	49	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.mem_indices	XII.List	theorem	55	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.charge_pos	XII.List	theorem	58	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.indices_integer	XII.List	theorem	62	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.b_integer	XII.List	theorem	71	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.pure_integer	XII.List	theorem	79	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.mixed_integer	XII.List	theorem	89	Exact actual-length list, including both endpoints of Part A (7)–(8).
+XII.Binary.degree_lower	XII.Live	theorem	11	Width of actual short-table sums and both streams in every register join, including arbitrary partial sums.
+XII.Binary.scalar_fits	XII.Live	theorem	15	Width of actual short-table sums and both streams in every register join, including arbitrary partial sums.
+XII.Binary.input_fits	XII.Live	theorem	18	Width of actual short-table sums and both streams in every register join, including arbitrary partial sums.
+XII.Binary.linear_fits	XII.Live	theorem	25	Width of actual short-table sums and both streams in every register join, including arbitrary partial sums.
+XII.Binary.short_fits	XII.Live	theorem	32	Width of actual short-table sums and both streams in every register join, including arbitrary partial sums.
+XII.Binary.subtotal	XII.Live	def	50	Width of actual short-table sums and both streams in every register join, including arbitrary partial sums.
+XII.Binary.join_fits	XII.Live	theorem	53	Width of actual short-table sums and both streams in every register join, including arbitrary partial sums.
+XII.pp_mul_same	XII.Lower	theorem	13	The lower neighbors of one and prime-power orders.
+XII.lower_simple	XII.Lower	theorem	22	The lower neighbors of one and prime-power orders.
+XII.lower_first	XII.Lower	theorem	35	The lower neighbors of one and prime-power orders.
+XII.Range.lower_chain	XII.Lower	theorem	41	The lower neighbors of one and prime-power orders.
+XII.Range.low_pp	XII.Lower	theorem	60	The lower neighbors of one and prime-power orders.
+XII.low_one	XII.Lower	theorem	80	The lower neighbors of one and prime-power orders.
+XII.low_extra	XII.Lower	theorem	90	The lower neighbors of one and prime-power orders.
+XII.ram_associated	XII.LowerUnit	theorem	11	For every smaller divisor of Q, the unit discards only a bounded residual power of 1−ζ.
+XII.lower_key	XII.LowerUnit	theorem	18	For every smaller divisor of Q, the unit discards only a bounded residual power of 1−ζ.
+XII.lower_unit	XII.LowerUnit	theorem	39	For every smaller divisor of Q, the unit discards only a bounded residual power of 1−ζ.
+XII.shortUnit	XII.LowerUnit	def	70	For every smaller divisor of Q, the unit discards only a bounded residual power of 1−ζ.
+XII.row_unit	XII.LowerUnit	theorem	72	For every smaller divisor of Q, the unit discards only a bounded residual power of 1−ζ.
+XII.Frame.periodMean	XII.MaskMean	def	13	Period means and discrete quadrature of the actual weighted cross terms.
+XII.Frame.period_sum	XII.MaskMean	theorem	15	Period means and discrete quadrature of the actual weighted cross terms.
+XII.Frame.mean_bound	XII.MaskMean	theorem	19	Period means and discrete quadrature of the actual weighted cross terms.
+XII.Frame.weight_bound	XII.MaskMean	theorem	24	Period means and discrete quadrature of the actual weighted cross terms.
+XII.Frame.mask_periodic	XII.MaskMean	theorem	32	Period means and discrete quadrature of the actual weighted cross terms.
+XII.Frame.mask_bound	XII.MaskMean	theorem	37	Period means and discrete quadrature of the actual weighted cross terms.
+XII.Frame.mask_mean	XII.MaskMean	theorem	42	Period means and discrete quadrature of the actual weighted cross terms.
+XII.Frame.mask_error	XII.MaskMean	theorem	62	Period means and discrete quadrature of the actual weighted cross terms.
+XII.Frame.wave	XII.Measure	def	11	Paper VI, GramEntries.column and the list-independent portion of TriangularMoments.
+XII.Frame.colSum	XII.Measure	def	15	Paper VI, GramEntries.column and the list-independent portion of TriangularMoments.
+XII.Frame.col_expand	XII.Measure	theorem	20	Paper VI, GramEntries.column and the list-independent portion of TriangularMoments.
+XII.Frame.col_zero	XII.Measure	theorem	32	Paper VI, GramEntries.column and the list-independent portion of TriangularMoments.
+XII.Frame.col_leading	XII.Measure	theorem	37	Paper VI, GramEntries.column and the list-independent portion of TriangularMoments.
+XII.Frame.col_iff	XII.Measure	theorem	45	Paper VI, GramEntries.column and the list-independent portion of TriangularMoments.
+XII.Binary.storeZ	XII.Memory	def	12	A storage layout in the integer bit model and injective signed encoding.
+XII.Binary.storeZ_injective	XII.Memory	theorem	19	A storage layout in the integer bit model and injective signed encoding.
+XII.Binary.cells	XII.Memory	def	31	A storage layout in the integer bit model and injective signed encoding.
+XII.Binary.room	XII.Memory	theorem	35	A storage layout in the integer bit model and injective signed encoding.
+XII.Binary.storedBits	XII.Memory	def	40	A storage layout in the integer bit model and injective signed encoding.
+XII.Binary.bit_bound	XII.Memory	theorem	43	A storage layout in the integer bit model and injective signed encoding.
+XII.split_lower	XII.MixedLow	theorem	11	The two full constituent powers give exactly the mixed test up to two simple rows.
+XII.lower_many	XII.MixedLow	theorem	18	The two full constituent powers give exactly the mixed test up to two simple rows.
+XII.Pair.main_cost	XII.MixedLow	theorem	29	The two full constituent powers give exactly the mixed test up to two simple rows.
+XII.Pair.lower_bound	XII.MixedLow	theorem	37	The two full constituent powers give exactly the mixed test up to two simple rows.
+XII.Range.low_pair	XII.MixedLow	theorem	49	The two full constituent powers give exactly the mixed test up to two simple rows.
+XII.Pair.base_ndvd	XII.MixedNorm	theorem	12	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.Pair.residue	XII.MixedNorm	theorem	19	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.norm_mul_poly	XII.MixedNorm	theorem	39	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.norm_pow_poly	XII.MixedNorm	theorem	43	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.norm_two	XII.MixedNorm	theorem	47	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.Pair.norm_Q	XII.MixedNorm	theorem	50	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.Pair.norm_P	XII.MixedNorm	theorem	61	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.Pair.bracket	XII.MixedNorm	theorem	66	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.Pair.geom_power	XII.MixedNorm	theorem	83	Reduction in every residue domain at p, a separate nonunit proof, and exact mixed norms.
+XII.Pair.divisor	XII.MixedUp	theorem	12	Mixed and higher-base orders have no upper contributions from new prime bases.
+XII.large_extension	XII.MixedUp	theorem	25	Mixed and higher-base orders have no upper contributions from new prime bases.
+XII.up_many	XII.MixedUp	theorem	34	Mixed and higher-base orders have no upper contributions from new prime bases.
+XII.Pair.extension_base	XII.MixedUp	theorem	44	Mixed and higher-base orders have no upper contributions from new prime bases.
+XII.Pair.up_bound	XII.MixedUp	theorem	58	Mixed and higher-base orders have no upper contributions from new prime bases.
+XII.tailPoly	XII.Modulus	def	11	Exact integer modulus, its quotient at one and all its complex roots.
+XII.gain	XII.Modulus	def	13	Exact integer modulus, its quotient at one and all its complex roots.
+XII.gain_pos	XII.Modulus	theorem	16	Exact integer modulus, its quotient at one and all its complex roots.
+XII.eval_one_other	XII.Modulus	theorem	23	Exact integer modulus, its quotient at one and all its complex roots.
+XII.eval_tail	XII.Modulus	theorem	34	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.one_mem	XII.Modulus	theorem	41	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.form	XII.Modulus	theorem	44	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.enlarged_eq	XII.Modulus	theorem	50	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.monic	XII.Modulus	theorem	57	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.monic_enlarged	XII.Modulus	theorem	61	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.reciprocal	XII.Modulus	theorem	65	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.root	XII.Modulus	theorem	69	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.modulus_dvd	XII.Modulus	theorem	79	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.degree	XII.Modulus	theorem	82	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.at_one	XII.Modulus	theorem	86	Exact integer modulus, its quotient at one and all its complex roots.
+XII.Range.row_dvd	XII.Modulus	theorem	89	Exact integer modulus, its quotient at one and all its complex roots.
+XII.copies_one	XII.Monotone	theorem	11	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.raised_one	XII.Monotone	theorem	12	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.force_one	XII.Monotone	theorem	13	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.copies_pp	XII.Monotone	theorem	15	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.raised_pp	XII.Monotone	theorem	18	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.raised_of_ne	XII.Monotone	theorem	21	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.force_pp	XII.Monotone	theorem	23	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.copies_le_raised	XII.Monotone	theorem	26	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.pure_pos	XII.Monotone	theorem	31	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.pure_anti	XII.Monotone	theorem	35	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.Range.forced_listed	XII.Monotone	theorem	46	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.Range.free	XII.Monotone	theorem	51	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.Range.force_le	XII.Monotone	theorem	60	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.list_cases	XII.Monotone	theorem	68	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.Range.support	XII.Monotone	theorem	81	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.Range.cover	XII.Monotone	theorem	91	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.Range.force_cover	XII.Monotone	theorem	94	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.Range.max	XII.Monotone	theorem	97	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.Range.mono	XII.Monotone	theorem	108	Upward inclusion for the forced factors and downward closure for the enlarged list.
+XII.even_round	XII.Move	theorem	12	An actual integral multiplier, a free second correction, and both conjugate bounds.
+XII.billJet	XII.Move	def	22	An actual integral multiplier, a free second correction, and both conjugate bounds.
+XII.firstBill	XII.Move	def	24	An actual integral multiplier, a free second correction, and both conjugate bounds.
+XII.nextBill	XII.Move	def	27	An actual integral multiplier, a free second correction, and both conjugate bounds.
+XII.alter	XII.Move	def	30	An actual integral multiplier, a free second correction, and both conjugate bounds.
+XII.Moved	XII.Move	inductive	33	An actual integral multiplier, a free second correction, and both conjugate bounds.
+XII.move_at	XII.Move	theorem	42	An actual integral multiplier, a free second correction, and both conjugate bounds.
+XII.Frame.high_price	XII.Numerators	theorem	13	Prices on the actual grid for every positive exponent loss. Both integral prescriptions satisfy the input conditions.
+XII.Frame.Prices	XII.Numerators	inductive	28	Prices on the actual grid for every positive exponent loss. Both integral prescriptions satisfy the input conditions.
+XII.Frame.prices	XII.Numerators	theorem	34	Prices on the actual grid for every positive exponent loss. Both integral prescriptions satisfy the input conditions.
+XII.Frame.Face	XII.Numerators	inductive	42	Prices on the actual grid for every positive exponent loss. Both integral prescriptions satisfy the input conditions.
+XII.Frame.full_face	XII.Numerators	theorem	51	Prices on the actual grid for every positive exponent loss. Both integral prescriptions satisfy the input conditions.
+XII.Frame.bad_face	XII.Numerators	theorem	60	Prices on the actual grid for every positive exponent loss. Both integral prescriptions satisfy the input conditions.
+XII.Frame.Face.jet	XII.Numerators	theorem	66	Prices on the actual grid for every positive exponent loss. Both integral prescriptions satisfy the input conditions.
+XII.Guards.restore	XII.OddRestore	theorem	12	Restore grade by reducing the even displacement only. Keep simultaneous control of all rows.
+XII.odd_difference	XII.OddRestore	theorem	26	Restore grade by reducing the even displacement only. Keep simultaneous control of all rows.
+XII.odd_quotient	XII.OddRestore	theorem	32	Restore grade by reducing the even displacement only. Keep simultaneous control of all rows.
+XII.row_eval	XII.OddRestore	theorem	38	Restore grade by reducing the even displacement only. Keep simultaneous control of all rows.
+XII.row_congr	XII.OddRestore	theorem	42	Restore grade by reducing the even displacement only. Keep simultaneous control of all rows.
+XII.telescope_dvd	XII.OddRestore	theorem	47	Restore grade by reducing the even displacement only. Keep simultaneous control of all rows.
+XII.co_update	XII.OddRestore	theorem	51	Restore grade by reducing the even displacement only. Keep simultaneous control of all rows.
+XII.combine_even	XII.OddRestore	theorem	60	Restore grade by reducing the even displacement only. Keep simultaneous control of all rows.
+XII.Littlewood.balances	XII.Opening	theorem	13	The power-sum interpretation and the two margins in the introductory sixth-root example.
+XII.residue	XII.Opening	def	27	The power-sum interpretation and the two margins in the introductory sixth-root example.
+XII.residue_transform	XII.Opening	theorem	29	The power-sum interpretation and the two margins in the introductory sixth-root example.
+XII.values_iff_residues	XII.Opening	theorem	40	The power-sum interpretation and the two margins in the introductory sixth-root example.
+XII.residue_margin	XII.Opening	theorem	61	The power-sum interpretation and the two margins in the introductory sixth-root example.
+XII.sixth_root_margins	XII.Opening	theorem	78	The power-sum interpretation and the two margins in the introductory sixth-root example.
+XII.Binary.Digits	XII.Packed	def	12	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.unpack	XII.Packed	def	14	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.pack	XII.Packed	def	17	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.unpack_low	XII.Packed	theorem	20	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.unpack_size	XII.Packed	theorem	27	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.asPoly	XII.Packed	def	34	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.asPoly_short	XII.Packed	theorem	36	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.asPoly_coeff	XII.Packed	theorem	39	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.asPoly_pack	XII.Packed	theorem	47	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.blocks_congr	XII.Packed	theorem	55	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.verify_congr	XII.Packed	theorem	69	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.verifyDigits	XII.Packed	def	73	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.digits_spec	XII.Packed	theorem	76	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Binary.digits_iff	XII.Packed	theorem	86	The executable decision factors through d bounded digits for each of the monic modulus and the candidate.
+XII.Frame.pairMass	XII.PairBounds	def	12	An explicit bound on the only two visible power moments.
+XII.Frame.moment_lower	XII.PairBounds	theorem	14	An explicit bound on the only two visible power moments.
+XII.Frame.moment_next	XII.PairBounds	theorem	23	An explicit bound on the only two visible power moments.
+XII.Frame.pair_bounds	XII.PairBounds	theorem	36	An explicit bound on the only two visible power moments.
+XII.Frame.pair_lower_zero	XII.PairBounds	theorem	44	An explicit bound on the only two visible power moments.
+XII.Frame.first_pair	XII.PairFormula	theorem	14	Exact triangular conversion for the two changed degrees at every nonzero root.
+XII.Frame.leading_pair	XII.PairFormula	theorem	25	Exact triangular conversion for the two changed degrees at every nonzero root.
+XII.Frame.next_pair	XII.PairFormula	theorem	37	Exact triangular conversion for the two changed degrees at every nonzero root.
+XII.Frame.pair_formulas	XII.PairFormula	theorem	54	Exact triangular conversion for the two changed degrees at every nonzero root.
+XII.pp_base	XII.Pairs	theorem	11	Divisors of a two-base order and uniqueness up to interchange.
+XII.rate_anti	XII.Pairs	theorem	18	Divisors of a two-base order and uniqueness up to interchange.
+XII.score_anti	XII.Pairs	theorem	25	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.swap	XII.Pairs	theorem	30	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.coprime	XII.Pairs	theorem	32	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.ne	XII.Pairs	theorem	39	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.not_pp	XII.Pairs	theorem	42	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.divisors	XII.Pairs	theorem	47	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.parts	XII.Pairs	theorem	55	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.dvd_pair	XII.Pairs	theorem	62	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.unique	XII.Pairs	theorem	73	Divisors of a two-base order and uniqueness up to interchange.
+XII.mix_comm	XII.Pairs	theorem	82	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.mix_anti	XII.Pairs	theorem	85	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.mixed_iff	XII.Pairs	theorem	94	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.copies_eq	XII.Pairs	theorem	101	Divisors of a two-base order and uniqueness up to interchange.
+XII.Pair.totient_le	XII.Pairs	theorem	105	Divisors of a two-base order and uniqueness up to interchange.
+XII.TheoremOne	XII.PartA	inductive	11	Theorem 1, with the exact finite guards and all three counting conventions.
+XII.partA	XII.PartA	theorem	36	Theorem 1, with the exact finite guards and all three counting conventions.
+XII.theorem_one	XII.PartA	theorem	43	Theorem 1, with the exact finite guards and all three counting conventions.
+XII.TheoremTwo	XII.PartB	inductive	15	Theorem 2 of the first edition, including the even subsequence, both choices of D and s = 6.
+XII.Family.examples	XII.PartB	theorem	28	Theorem 2 of the first edition, including the even subsequence, both choices of D and s = 6.
+XII.theorem_two	XII.PartB	theorem	36	Theorem 2 of the first edition, including the even subsequence, both choices of D and s = 6.
+XII.power_family	XII.PartB	theorem	44	Theorem 2 of the first edition, including the even subsequence, both choices of D and s = 6.
+XII.theorem_two_powers	XII.PartB	theorem	51	Theorem 2 of the first edition, including the even subsequence, both choices of D and s = 6.
+XII.theorem_two_six	XII.PartB	theorem	58	Theorem 2 of the first edition, including the even subsequence, both choices of D and s = 6.
+XII.payment	XII.Payments	def	10	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.payment_pos	XII.Payments	theorem	14	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.Family.level_small	XII.Payments	theorem	16	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.Family.linear_small	XII.Payments	theorem	26	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.Family.level_height	XII.Payments	theorem	32	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.Range.pay_small	XII.Payments	theorem	37	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.Family.pay_high	XII.Payments	theorem	50	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.priceSlope	XII.Payments	def	63	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.Family.pay_Q	XII.Payments	theorem	65	Explicit order-Q log price and the uniform little-o estimate (4) for high listed powers.
+XII.Family.odd_right	XII.PeriodChoice	theorem	11	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Family.not_two	XII.PeriodChoice	theorem	16	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Family.no_time	XII.PeriodChoice	theorem	20	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Family.coprime_time	XII.PeriodChoice	theorem	34	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion	XII.PeriodChoice	inductive	42	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.pos_t	XII.PeriodChoice	theorem	45	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.simple	XII.PeriodChoice	theorem	49	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.idx	XII.PeriodChoice	theorem	53	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.reserved	XII.PeriodChoice	theorem	56	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.period	XII.PeriodChoice	theorem	60	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.off	XII.PeriodChoice	theorem	63	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.ne_s	XII.PeriodChoice	theorem	67	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.ne_Q	XII.PeriodChoice	theorem	70	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.ne_one	XII.PeriodChoice	theorem	73	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.pure	XII.PeriodChoice	theorem	76	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Companion.t_price	XII.PeriodChoice	theorem	82	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Family.companion	XII.PeriodChoice	theorem	87	The selected time divides n, has multiplicity one, and cannot divide s.
+XII.Largest	XII.PeriodScale	inductive	11	Largest admissible dyad and two-sided scales, including the additive logarithmic constant in §6.
+XII.Family.largest	XII.PeriodScale	theorem	20	Largest admissible dyad and two-sided scales, including the additive logarithmic constant in §6.
+XII.Family.proportion_eq	XII.PeriodScale	theorem	35	Largest admissible dyad and two-sided scales, including the additive logarithmic constant in §6.
+XII.Family.log_gap	XII.PeriodScale	theorem	44	Largest admissible dyad and two-sided scales, including the additive logarithmic constant in §6.
+XII.highCap	XII.Pin	def	12	One integral update per row, including exact assignment at t, then simultaneous restoration on F.
+XII.Pin	XII.Pin	def	14	One integral update per row, including exact assignment at t, then simultaneous restoration on F.
+XII.Pin.transfer	XII.Pin	theorem	19	One integral update per row, including exact assignment at t, then simultaneous restoration on F.
+XII.assign_row	XII.Pin	theorem	30	One integral update per row, including exact assignment at t, then simultaneous restoration on F.
+XII.Tuned.each_pin	XII.Pin	theorem	44	One integral update per row, including exact assignment at t, then simultaneous restoration on F.
+XII.FullData	XII.Pin	inductive	61	One integral update per row, including exact assignment at t, then simultaneous restoration on F.
+XII.Tuned.prepare	XII.Pin	theorem	65	One integral update per row, including exact assignment at t, then simultaneous restoration on F.
+XII.evalTwo	XII.PolynomialMargin	def	12	Part B §1 with a literal quantifier over every real polynomial in the order and log length.
+XII.unary_budget	XII.PolynomialMargin	theorem	14	Part B §1 with a literal quantifier over every real polynomial in the order and log length.
+XII.polynomial_budget	XII.PolynomialMargin	theorem	25	Part B §1 with a literal quantifier over every real polynomial in the order and log length.
+XII.Family.every_polynomial	XII.PolynomialMargin	theorem	47	Part B §1 with a literal quantifier over every real polynomial in the order and log length.
+XII.Registers	XII.Powering	def	11	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.registers	XII.Powering	def	13	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.concatenate	XII.Powering	def	15	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.powerSum	XII.Powering	def	18	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.reduce_diff	XII.Powering	theorem	25	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.reduce_mul	XII.Powering	theorem	29	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.ones_add	XII.Powering	theorem	36	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.append_spec	XII.Powering	theorem	39	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.power_sum_spec	XII.Powering	theorem	48	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.binary_power	XII.Powering	theorem	60	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.Range.register_size	XII.Powering	theorem	65	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.Range.live_registers	XII.Powering	theorem	81	Repeated squaring with an accompanying geometric sum. Every stored pair has a certified height.
+XII.level_half	XII.Prices	theorem	11	Uniform row estimates and the actual maximum. No support hypothesis on the queried order.
+XII.Mild.pure_free	XII.Prices	theorem	14	Uniform row estimates and the actual maximum. No support hypothesis on the queried order.
+XII.Mild.pure_forced	XII.Prices	theorem	33	Uniform row estimates and the actual maximum. No support hypothesis on the queried order.
+XII.Mild.pair_budget	XII.Prices	theorem	48	Uniform row estimates and the actual maximum. No support hypothesis on the queried order.
+XII.Mild.budget_bound	XII.Prices	theorem	60	Uniform row estimates and the actual maximum. No support hypothesis on the queried order.
+XII.Mild.amp_log	XII.Prices	theorem	82	Uniform row estimates and the actual maximum. No support hypothesis on the queried order.
+XII.pricePower	XII.Prices	def	92	Uniform row estimates and the actual maximum. No support hypothesis on the queried order.
+XII.Mild.amp_le	XII.Prices	theorem	94	Uniform row estimates and the actual maximum. No support hypothesis on the queried order.
+XII.Screen	XII.PrimeScreen	def	12	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.prime_test	XII.PrimeScreen	theorem	15	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.Littlewood.screen	XII.PrimeScreen	theorem	23	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.log_ratio	XII.PrimeScreen	theorem	27	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.above_forces	XII.PrimeScreen	theorem	38	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.ceil_screen	XII.PrimeScreen	theorem	51	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.big_base	XII.PrimeScreen	theorem	59	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.screen_window	XII.PrimeScreen	theorem	75	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.Littlewood.strict	XII.PrimeScreen	theorem	112	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.possible_orders	XII.PrimeScreen	theorem	117	An entirely integer preliminary prime screen, and forcing above the constant 4 in (9).
+XII.against_period	XII.Projection	theorem	11	Part B (10) from actual signs, the reserved value, and all parent divisors.
+XII.penalty_dom	XII.Projection	theorem	22	Part B (10) from actual signs, the reserved value, and all parent divisors.
+XII.Tuned.project_eq	XII.Projection	theorem	31	Part B (10) from actual signs, the reserved value, and all parent divisors.
+XII.Tuned.project_le	XII.Projection	theorem	44	Part B (10) from actual signs, the reserved value, and all parent divisors.
+XII.Tuned.incompatible	XII.Projection	theorem	58	Part B (10) from actual signs, the reserved value, and all parent divisors.
+XII.Range.four_exact	XII.Promotion	theorem	13	Choose the nonzero derivative by adjacent translates, then match the enlarged modulus.
+XII.odd_of_even_shift	XII.Promotion	theorem	23	Choose the nonzero derivative by adjacent translates, then match the enlarged modulus.
+XII.order_of_shift	XII.Promotion	theorem	31	Choose the nonzero derivative by adjacent translates, then match the enlarged modulus.
+XII.Prepared	XII.Promotion	inductive	36	Choose the nonzero derivative by adjacent translates, then match the enlarged modulus.
+XII.Prepared.mod_dvd	XII.Promotion	theorem	44	Choose the nonzero derivative by adjacent translates, then match the enlarged modulus.
+XII.Guards.prepare	XII.Promotion	theorem	47	Choose the nonzero derivative by adjacent translates, then match the enlarged modulus.
+XII.Edge.p_divides	XII.Pulse	theorem	11	Half-period reversal and fiber cancellation for the chosen frequency.
+XII.Edge.z_divides	XII.Pulse	theorem	17	Half-period reversal and fiber cancellation for the chosen frequency.
+XII.Edge.periodic	XII.Pulse	theorem	23	Half-period reversal and fiber cancellation for the chosen frequency.
+XII.Edge.half_flip	XII.Pulse	theorem	28	Half-period reversal and fiber cancellation for the chosen frequency.
+XII.Edge.p_cycle	XII.Pulse	theorem	51	Half-period reversal and fiber cancellation for the chosen frequency.
+XII.div_phase	XII.Pulse	theorem	66	Half-period reversal and fiber cancellation for the chosen frequency.
+XII.Frame.normFactor_le	XII.Quad	theorem	11	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.bound	XII.Quad	def	16	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.slopeBound	XII.Quad	def	17	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.quadBound	XII.Quad	def	18	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.factor	XII.Quad	def	20	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.factor_continuous	XII.Quad	theorem	24	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.norm_le	XII.Quad	theorem	27	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.column_sup	XII.Quad	theorem	32	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.column_lip	XII.Quad	theorem	35	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.factor_sup	XII.Quad	theorem	52	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.factor_lip	XII.Quad	theorem	61	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.diagonal_grid	XII.Quad	theorem	76	Local specialization of Paper VI, TopBudget.normFactor_le and ColumnProducts for B §5.
+XII.Frame.moment	XII.Quadrature	def	13	The exact mean term and a uniform error for every periodic weighted pair of basis rows.
+XII.Frame.quadError	XII.Quadrature	def	16	The exact mean term and a uniform error for every periodic weighted pair of basis rows.
+XII.Frame.quadrature	XII.Quadrature	theorem	19	The exact mean term and a uniform error for every periodic weighted pair of basis rows.
+XII.Frame.cross	XII.Quadrature	def	53	The exact mean term and a uniform error for every periodic weighted pair of basis rows.
+XII.Frame.cross_eq	XII.Quadrature	theorem	56	The exact mean term and a uniform error for every periodic weighted pair of basis rows.
+XII.Frame.initial_wave	XII.Quadrature	theorem	65	The exact mean term and a uniform error for every periodic weighted pair of basis rows.
+XII.Frame.single_eq	XII.Quadrature	theorem	68	The exact mean term and a uniform error for every periodic weighted pair of basis rows.
+XII.rounds	XII.Quantize	def	9	The integer u, α and their one-sided allowance in B §3.
+XII.units	XII.Quantize	def	12	The integer u, α and their one-sided allowance in B §3.
+XII.intensity	XII.Quantize	def	14	The integer u, α and their one-sided allowance in B §3.
+XII.Quantized	XII.Quantize	inductive	18	The integer u, α and their one-sided allowance in B §3.
+XII.Quantized.range	XII.Quantize	theorem	24	The integer u, α and their one-sided allowance in B §3.
+XII.quantize	XII.Quantize	theorem	28	The integer u, α and their one-sided allowance in B §3.
+XII.Family.quantized	XII.Quantize	theorem	46	The integer u, α and their one-sided allowance in B §3.
+XII.intensity_identity	XII.Quantize	theorem	66	The integer u, α and their one-sided allowance in B §3.
+XII.Compute.exponent	XII.Rational	def	10	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.entry	XII.Rational	def	13	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.price	XII.Rational	def	16	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.peak	XII.Rational	def	20	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.half	XII.Rational	def	23	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.delta	XII.Rational	def	29	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.gainNat	XII.Rational	def	31	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.spanNat	XII.Rational	def	34	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.check	XII.Rational	def	37	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.ceil_ratio	XII.Rational	theorem	44	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.exponent_eq	XII.Rational	theorem	51	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.entry_eq	XII.Rational	theorem	60	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.price_eq	XII.Rational	theorem	64	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.peak_eq	XII.Rational	theorem	70	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.half_eq	XII.Rational	theorem	89	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.delta_eq	XII.Rational	theorem	94	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.gain_eq	XII.Rational	theorem	97	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.span_eq	XII.Rational	theorem	100	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.Compute.check_iff	XII.Rational	theorem	103	Exact rational margin and a decidable guard, without floating-point comparisons.
+XII.coord_small	XII.Reduction	theorem	11	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.coord_step	XII.Reduction	theorem	18	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.product_column	XII.Reduction	theorem	24	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.Range.size_F_digit	XII.Reduction	theorem	35	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.Range.digit_ge	XII.Reduction	theorem	42	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.Range.coord_digit	XII.Reduction	theorem	45	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.sum_width	XII.Reduction	theorem	49	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.Guards.coord_step_width	XII.Reduction	theorem	56	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.Guards.product_width	XII.Reduction	theorem	71	Integer arithmetic for binary powering, with every partial sum bounded.
+XII.reservedBase	XII.Reserve	def	9	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.initialOrder	XII.Reserve	def	10	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.coreLength	XII.Reserve	def	11	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.reserve	XII.Reserve	def	13	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.two_wheel	XII.Reserve	theorem	17	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.reserved_wheel	XII.Reserve	theorem	20	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.base_power_dvd	XII.Reserve	theorem	26	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.reserve_bound	XII.Reserve	theorem	40	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.core_pos	XII.Reserve	theorem	50	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.core_grid	XII.Reserve	theorem	53	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.core_order	XII.Reserve	theorem	60	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.grid_even	XII.Reserve	theorem	67	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.Reserved	XII.Reserve	inductive	73	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.Family.reserve_grid	XII.Reserve	theorem	79	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.Reserved.dvd	XII.Reserve	theorem	85	The actual published spacing leaves a common period and enough powers of two for the odd lift.
+XII.Frame.Node	XII.Rows	def	11	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.Box	XII.Rows	def	12	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.rows	XII.Rows	def	13	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.belongs	XII.Rows	def	16	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.rows_mem	XII.Rows	theorem	21	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.rows_card	XII.Rows	theorem	26	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.Bounded	XII.Rows	inductive	35	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.rows_bounded	XII.Rows	theorem	41	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.Bounded.modulus	XII.Rows	theorem	51	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.Bounded.card_le	XII.Rows	theorem	55	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.Bounded.wave_le	XII.Rows	theorem	59	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.error	XII.Rows	def	64	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.error_nonneg	XII.Rows	theorem	66	The actual complex root rows for any of the lists and their common estimates.
+XII.Frame.error_mono	XII.Rows	theorem	68	The actual complex root rows for any of the lists and their common estimates.
+XII.ratioK	XII.ScaleAt	def	12	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.depth	XII.ScaleAt	def	13	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.depth_eq	XII.ScaleAt	theorem	15	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.rate_short	XII.ScaleAt	theorem	18	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.ratio_pos	XII.ScaleAt	theorem	21	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.depth_pos	XII.ScaleAt	theorem	24	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.depth_le	XII.ScaleAt	theorem	27	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.b_depth	XII.ScaleAt	theorem	32	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.depth_log	XII.ScaleAt	theorem	37	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.mix_ratio	XII.ScaleAt	theorem	46	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.mix_small	XII.ScaleAt	theorem	51	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.mixed_extent	XII.ScaleAt	theorem	58	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.log_four	XII.ScaleAt	theorem	72	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.level_log	XII.ScaleAt	theorem	78	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.Range.b_phi	XII.ScaleAt	theorem	81	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.depth_phi	XII.ScaleAt	theorem	87	Finite local weights c_s/h and the exact mixed-neighbor cutoff.
+XII.seedRows	XII.Seed	def	11	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.seedMod	XII.Seed	def	14	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.seed	XII.Seed	def	16	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.Range.modulus_eq	XII.Seed	theorem	18	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.Range.slots	XII.Seed	theorem	21	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.power_gap	XII.Seed	theorem	27	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.repeated_gap	XII.Seed	theorem	33	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.Balanced.seed_size	XII.Seed	theorem	38	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.seed_power	XII.Seed	theorem	51	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.Balanced.parity_seed	XII.Seed	theorem	63	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.binary_dvd	XII.Seed	theorem	75	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.Balanced.seed_even	XII.Seed	theorem	82	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.seed_zero	XII.Seed	theorem	91	The actual initial integral class. Frobenius on the reserved 2-power gives parity with all multiplicities.
+XII.FullData.separate	XII.Separated	theorem	11	Both deletion cases at a finite good grid point, with the same good class and a possibly different bad one.
+XII.Examples	XII.Separated	inductive	42	Both deletion cases at a finite good grid point, with the same good class and a possibly different bad one.
+XII.Tuned.examples	XII.Separated	theorem	55	Both deletion cases at a finite good grid point, with the same good class and a possibly different bad one.
+XII.Range.forced_remainder	XII.Sharp	theorem	12	Strict eventual negativity of the upper log budget at one, every forced power and every listed mixed order.
+XII.Mild.strict_identity	XII.Sharp	theorem	28	Strict eventual negativity of the upper log budget at one, every forced power and every listed mixed order.
+XII.Cheb.bigger	XII.Sharp	theorem	39	Strict eventual negativity of the upper log budget at one, every forced power and every listed mixed order.
+XII.strict_costs	XII.Sharp	theorem	43	Strict eventual negativity of the upper log budget at one, every forced power and every listed mixed order.
+XII.Frame.coprime_product	XII.Shifted	theorem	12	Only the equal frequency can have a nontrivial masked mean at an equal active degree.
+XII.Frame.shifted_order	XII.Shifted	theorem	26	Only the equal frequency can have a nontrivial masked mean at an equal active degree.
+XII.Frame.Active.source	XII.Shifted	theorem	45	Only the equal frequency can have a nontrivial masked mean at an equal active degree.
+XII.Frame.Active.avoids	XII.Shifted	theorem	51	Only the equal frequency can have a nontrivial masked mean at an equal active degree.
+XII.shortened	XII.Shortened	def	12	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.Balanced.q_index	XII.Shortened	theorem	15	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.Balanced.p_index	XII.Shortened	theorem	18	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.higher_short	XII.Shortened	theorem	21	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.Deletion.split	XII.Shortened	theorem	25	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.Deletion.last_quotient	XII.Shortened	theorem	30	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.Deletion.first_quotient	XII.Shortened	theorem	34	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.shortened_monic	XII.Shortened	theorem	39	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.short_side	XII.Shortened	theorem	43	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.short_main	XII.Shortened	theorem	47	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.short_dvd	XII.Shortened	theorem	50	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.alter_split	XII.Shortened	theorem	55	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.alter_dvd	XII.Shortened	theorem	59	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.Deletion.smaller	XII.Shortened	theorem	63	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.Deletion.nonzero	XII.Shortened	theorem	70	Exact A₀ and A₁, their monicity and the two factors surviving at the omitted root.
+XII.Range.depth_b	XII.Six	theorem	11	Both immediate contributions at a fixed mixed order on the scale of A §4.
+XII.Mild.level_log	XII.Six	theorem	17	Both immediate contributions at a fixed mixed order on the scale of A §4.
+XII.immediate	XII.Six	theorem	27	Both immediate contributions at a fixed mixed order on the scale of A §4.
+XII.Pair.active	XII.Six	theorem	61	Both immediate contributions at a fixed mixed order on the scale of A §4.
+XII.pair_six	XII.Six	theorem	67	Both immediate contributions at a fixed mixed order on the scale of A §4.
+XII.six	XII.Six	theorem	70	Both immediate contributions at a fixed mixed order on the scale of A §4.
+XII.Frame.residualCost	XII.Solver	def	12	Repair a masked synthesis by the full unweighted Gram matrix on the exact root list.
+XII.Frame.repairCost	XII.Solver	def	14	Repair a masked synthesis by the full unweighted Gram matrix on the exact root list.
+XII.Frame.Room	XII.Solver	inductive	16	Repair a masked synthesis by the full unweighted Gram matrix on the exact root list.
+XII.Frame.Plan	XII.Solver	inductive	23	Repair a masked synthesis by the full unweighted Gram matrix on the exact root list.
+XII.Frame.Plan.start	XII.Solver	theorem	31	Repair a masked synthesis by the full unweighted Gram matrix on the exact root list.
+XII.Frame.Plan.mismatch	XII.Solver	theorem	42	Repair a masked synthesis by the full unweighted Gram matrix on the exact root list.
+XII.Frame.Plan.residual	XII.Solver	theorem	57	Repair a masked synthesis by the full unweighted Gram matrix on the exact root list.
+XII.Frame.Plan.solve	XII.Solver	theorem	69	Repair a masked synthesis by the full unweighted Gram matrix on the exact root list.
+XII.testAt	XII.Spectrum	def	12	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.test_word	XII.Spectrum	theorem	14	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.test_int	XII.Spectrum	theorem	18	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.test_blocks	XII.Spectrum	theorem	23	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.phase_period	XII.Spectrum	theorem	27	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.expand_one	XII.Spectrum	theorem	30	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.expand_all	XII.Spectrum	theorem	50	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.test_pair	XII.Spectrum	theorem	58	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.Spectral	XII.Spectrum	inductive	74	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.Spectral.pair	XII.Spectrum	theorem	79	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.Spectral.orthogonal	XII.Spectrum	theorem	89	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.Spectral.absent	XII.Spectrum	theorem	94	Finite inversion with one periodic factor and arbitrary second factor. No period assumption on a tested word.
+XII.reflection_orientation	XII.Statements	theorem	15	Part A–B interface. Opposite reflection notation, ordinary real moments, every retained derivative, and little-o slack.
+XII.Common.moments	XII.Statements	theorem	20	Part A–B interface. Opposite reflection notation, ordinary real moments, every retained derivative, and little-o slack.
+XII.Separation.kept	XII.Statements	theorem	30	Part A–B interface. Opposite reflection notation, ordinary real moments, every retained derivative, and little-o slack.
+XII.Family.margin_limit	XII.Statements	theorem	44	Part A–B interface. Opposite reflection notation, ordinary real moments, every retained derivative, and little-o slack.
+XII.magnitude	XII.Storage	def	10	Bit model for the integer calculation. This is a space claim, with no bound on LP time.
+XII.fits	XII.Storage	def	12	Bit model for the integer calculation. This is a space claim, with no bound on LP time.
+XII.bitsAllocated	XII.Storage	def	16	Bit model for the integer calculation. This is a space claim, with no bound on LP time.
+XII.Range.depth_bits	XII.Storage	theorem	21	Bit model for the integer calculation. This is a space claim, with no bound on LP time.
+XII.Range.fits_width	XII.Storage	theorem	27	Bit model for the integer calculation. This is a space claim, with no bound on LP time.
+XII.Range.fits_ops	XII.Storage	theorem	38	Bit model for the integer calculation. This is a space claim, with no bound on LP time.
+XII.Guards.space	XII.Storage	theorem	57	Bit model for the integer calculation. This is a space claim, with no bound on LP time.
+XII.Cheb	XII.Summation	inductive	12	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.cheb_exists	XII.Summation	theorem	16	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.Cheb.pos	XII.Summation	theorem	35	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.Cheb.interval	XII.Summation	theorem	37	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.upSum	XII.Summation	def	44	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.lowSum	XII.Summation	def	45	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.upper_sum_le	XII.Summation	theorem	47	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.bill_split	XII.Summation	theorem	74	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.lambda_pp	XII.Summation	theorem	79	Separate lower and upper neighbors, with an absolute Chebyshev bound.
+XII.kill_cycle	XII.Support	theorem	11	The reference word has only primitive order-t frequencies, with exact finite orthogonality.
+XII.Dyad.prime_dvd	XII.Support	theorem	25	The reference word has only primitive order-t frequencies, with exact finite orthogonality.
+XII.Edge.prime_dvd	XII.Support	theorem	29	The reference word has only primitive order-t frequencies, with exact finite orthogonality.
+XII.Edge.support	XII.Support	theorem	38	The reference word has only primitive order-t frequencies, with exact finite orthogonality.
+XII.Edge.projection	XII.Support	theorem	49	The reference word has only primitive order-t frequencies, with exact finite orthogonality.
+XII.ones_at	XII.Tables	theorem	11	The two endpoint tables reconstruct the lattice center. Only short sums remain.
+XII.center_formula	XII.Tables	theorem	20	The two endpoint tables reconstruct the lattice center. Only short sums remain.
+XII.tab	XII.Tables	def	41	The two endpoint tables reconstruct the lattice center. Only short sums remain.
+XII.Range.center_binary	XII.Tables	theorem	43	The two endpoint tables reconstruct the lattice center. Only short sums remain.
+XII.Range.column_binary	XII.Tables	theorem	53	The two endpoint tables reconstruct the lattice center. Only short sums remain.
+XII.truncated_turn	XII.Tables	theorem	60	The two endpoint tables reconstruct the lattice center. Only short sums remain.
+XII.Common	XII.Targets	inductive	10	Test semantics and outer necessity with the sign of the request.
+XII.Test	XII.Targets	def	18	Test semantics and outer necessity with the sign of the request.
+XII.Littlewood	XII.Targets	def	21	Test semantics and outer necessity with the sign of the request.
+XII.OrderEq	XII.Targets	def	24	Test semantics and outer necessity with the sign of the request.
+XII.Neither	XII.Targets	def	27	Test semantics and outer necessity with the sign of the request.
+XII.Count	XII.Targets	def	30	Test semantics and outer necessity with the sign of the request.
+XII.mod_eq_iff	XII.Targets	theorem	37	Test semantics and outer necessity with the sign of the request.
+XII.Common.remainder	XII.Targets	theorem	41	Test semantics and outer necessity with the sign of the request.
+XII.Common.lower	XII.Targets	theorem	46	Test semantics and outer necessity with the sign of the request.
+XII.Littlewood.odd	XII.Targets	theorem	52	Test semantics and outer necessity with the sign of the request.
+XII.Littlewood.real	XII.Targets	theorem	58	Test semantics and outer necessity with the sign of the request.
+XII.outer	XII.Targets	theorem	66	Test semantics and outer necessity with the sign of the request.
+XII.Count.all	XII.Targets	theorem	69	Test semantics and outer necessity with the sign of the request.
+XII.horizon_wins	XII.Thin	theorem	11	Mixed rows lie below L. Higher listed powers have relative charge tending uniformly to zero.
+XII.Family.mixed_scale	XII.Thin	theorem	27	Mixed rows lie below L. Higher listed powers have relative charge tending uniformly to zero.
+XII.Range.mixed_bound	XII.Thin	theorem	40	Mixed rows lie below L. Higher listed powers have relative charge tending uniformly to zero.
+XII.pure_pass	XII.Thin	theorem	46	Mixed rows lie below L. Higher listed powers have relative charge tending uniformly to zero.
+XII.Range.pure_depth	XII.Thin	theorem	53	Mixed rows lie below L. Higher listed powers have relative charge tending uniformly to zero.
+XII.Family.high_small	XII.Thin	theorem	66	Mixed rows lie below L. Higher listed powers have relative charge tending uniformly to zero.
+XII.Thin	XII.Thin	inductive	78	Mixed rows lie below L. Higher listed powers have relative charge tending uniformly to zero.
+XII.Family.thin	XII.Thin	theorem	83	Mixed rows lie below L. Higher listed powers have relative charge tending uniformly to zero.
+XII.tone	XII.Tone	def	11	The integer reference word and the balanced odd-digit cycle.
+XII.maskSign	XII.Tone	def	13	The integer reference word and the balanced odd-digit cycle.
+XII.alternate	XII.Tone	def	17	The integer reference word and the balanced odd-digit cycle.
+XII.pattern	XII.Tone	def	19	The integer reference word and the balanced odd-digit cycle.
+XII.pulse	XII.Tone	def	21	The integer reference word and the balanced odd-digit cycle.
+XII.tone_zero	XII.Tone	theorem	23	The integer reference word and the balanced odd-digit cycle.
+XII.tone_cycle	XII.Tone	theorem	34	The integer reference word and the balanced odd-digit cycle.
+XII.pattern_zero	XII.Tone	theorem	48	The integer reference word and the balanced odd-digit cycle.
+XII.pattern_sign	XII.Tone	theorem	53	The integer reference word and the balanced odd-digit cycle.
+XII.pulse_bound	XII.Tone	theorem	61	The integer reference word and the balanced odd-digit cycle.
+XII.digit_period	XII.Tone	theorem	66	The integer reference word and the balanced odd-digit cycle.
+XII.mask_period	XII.Tone	theorem	70	The integer reference word and the balanced odd-digit cycle.
+XII.Dyad.flip	XII.Tone	theorem	75	The integer reference word and the balanced odd-digit cycle.
+XII.Dyad.period	XII.Tone	theorem	79	The integer reference word and the balanced odd-digit cycle.
+XII.Binary.Entry	XII.Trace	inductive	11	A typed specification of live integer entries in the column, powering and elimination calculation.
+XII.Binary.Entry.width	XII.TraceWidth	theorem	11	Uniform signed encoding for reachable scalar entries of every bounded candidate.
+XII.Tuned	XII.Tuning	inductive	12	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.Family.tuned	XII.Tuning	theorem	18	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.Tuned.support	XII.Tuning	theorem	26	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.Tuned.p_dvd	XII.Tuning	theorem	30	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.scaled	XII.Tuning	def	33	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.assigned	XII.Tuning	def	36	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.Tuned.scaled_test	XII.Tuning	theorem	39	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.int_test	XII.Tuning	theorem	50	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.penalty	XII.Tuning	def	54	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.penalty_nonneg	XII.Tuning	theorem	57	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.penalty_cast	XII.Tuning	theorem	63	The actual prescribed value at t and the pointwise discrepancy identity.
+XII.pureList	XII.TwoClasses	def	12	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.Range.pure_eq	XII.TwoClasses	theorem	15	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.RealPass	XII.TwoClasses	inductive	24	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.Separation	XII.TwoClasses	inductive	33	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.pass_of_lift	XII.TwoClasses	theorem	48	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.Common.weaken	XII.TwoClasses	theorem	56	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.Count.exact_on	XII.TwoClasses	theorem	62	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.FullData.real_pass	XII.TwoClasses	theorem	71	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.inward_count	XII.TwoClasses	theorem	79	Exact class semantics for Theorem 2 and the connection to the finite sign count on the full list.
+XII.raw_log	XII.Unconditional	theorem	11	Finiteness and quadratic degree before any positive size guard.
+XII.raw_degree	XII.Unconditional	theorem	24	Finiteness and quadratic degree before any positive size guard.
+XII.raw_part	XII.Unconditional	theorem	72	Finiteness and quadratic degree before any positive size guard.
+XII.raw_rate	XII.Unconditional	theorem	83	Finiteness and quadratic degree before any positive size guard.
+XII.raw_mixed	XII.Unconditional	theorem	91	Finiteness and quadratic degree before any positive size guard.
+XII.raw_list	XII.Unconditional	theorem	119	Finiteness and quadratic degree before any positive size guard.
+XII.raw_cover	XII.Unconditional	theorem	137	Finiteness and quadratic degree before any positive size guard.
+XII.raw_monic	XII.Unconditional	theorem	143	Finiteness and quadratic degree before any positive size guard.
+XII.raw_bound	XII.Unconditional	theorem	147	Finiteness and quadratic degree before any positive size guard.
+XII.raw_root	XII.Unconditional	theorem	158	Finiteness and quadratic degree before any positive size guard.
+XII.order_one	XII.Unconditional	theorem	169	Finiteness and quadratic degree before any positive size guard.
+XII.coRows	XII.UnitProduct	def	9	The joint multiplier is a genuine unit with uniform control at all conjugates.
+XII.split_row	XII.UnitProduct	theorem	14	The joint multiplier is a genuine unit with uniform control at all conjugates.
+XII.other_rows	XII.UnitProduct	theorem	18	The joint multiplier is a genuine unit with uniform control at all conjugates.
+XII.co_scalar	XII.UnitProduct	theorem	22	The joint multiplier is a genuine unit with uniform control at all conjugates.
+XII.coRows_ne	XII.UnitProduct	theorem	26	The joint multiplier is a genuine unit with uniform control at all conjugates.
+XII.unit_product	XII.UnitProduct	theorem	33	The joint multiplier is a genuine unit with uniform control at all conjugates.
+XII.UnitAt	XII.Units	def	12	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.UnitAt.one	XII.Units	theorem	17	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.UnitAt.mul	XII.Units	theorem	19	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.UnitAt.prod	XII.Units	theorem	26	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.UnitAt.nonzero	XII.Units	theorem	34	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.associate_unit	XII.Units	theorem	41	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.higher_multiple	XII.Units	theorem	54	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.outer_multiple	XII.Units	theorem	64	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.outer_unit	XII.Units	theorem	81	Different-base factors at Q have integral unit representatives, including every larger neighbor.
+XII.Range.two_digit	XII.Width	theorem	11	Integer heights for all three tests, including any running subtotal.
+XII.Range.digit_pos	XII.Width	theorem	16	Integer heights for all three tests, including any running subtotal.
+XII.Range.choose_size	XII.Width	theorem	18	Integer heights for all three tests, including any running subtotal.
+XII.Guards.linear_width	XII.Width	theorem	27	Integer heights for all three tests, including any running subtotal.
+XII.Guards.arithmetic_width	XII.Width	theorem	43	Integer heights for all three tests, including any running subtotal.
+XII.order_power	XII.Window	theorem	11	Uniform passage from the actual order window to all finite guards.
+XII.Range.sampling	XII.Window	theorem	15	Uniform passage from the actual order window to all finite guards.
+XII.Range.span_bound	XII.Window	theorem	21	Uniform passage from the actual order window to all finite guards.
+XII.Mild.guards	XII.Window	theorem	30	Uniform passage from the actual order window to all finite guards.
+XII.InWindow	XII.Window	def	42	Uniform passage from the actual order window to all finite guards.
+XII.log_power_small	XII.Window	theorem	45	Uniform passage from the actual order window to all finite guards.
+XII.logN_top	XII.Window	theorem	55	Uniform passage from the actual order window to all finite guards.
+XII.loose_space	XII.Window	theorem	58	Uniform passage from the actual order window to all finite guards.
+XII.window_ratio	XII.Window	theorem	64	Uniform passage from the actual order window to all finite guards.
+XII.window_sufficient	XII.Window	theorem	73	Uniform passage from the actual order window to all finite guards.
+XII.uniform_window	XII.Window	theorem	103	Uniform passage from the actual order window to all finite guards.
+XII.uniform_guards	XII.Window	theorem	117	Uniform passage from the actual order window to all finite guards.
+XII.Changed.factorization	XII.Witness	theorem	12	The obstruction for any actual sign word after dropping the last derivative, retaining the factor two.
+XII.retained_eval	XII.Witness	theorem	37	The obstruction for any actual sign word after dropping the last derivative, retaining the factor two.
+XII.FullData.preserves	XII.Witness	theorem	45	The obstruction for any actual sign word after dropping the last derivative, retaining the factor two.
+XII.Changed.forbidden	XII.Witness	theorem	61	The obstruction for any actual sign word after dropping the last derivative, retaining the factor two.

@@ -1,12 +1,16 @@
 # Release notes
 
+## v1.17.0 · Paper XII, Version 2
+
+[From prescribed remainders to individual Littlewood signs](https://github.com/alext512/littlewood-polynomials/blob/v1.17.0/papers/remainder-rounding/remainder-rounding.pdf) adds [Lean proofs](papers/remainder-rounding/lean/GUIDE.md) of Theorems 1–5, a [rebuild with two kernel replays](papers/remainder-rounding/lean/README.md) and a [guide to the bit costs](papers/remainder-rounding/lean/COST.md). The mathematical statements and proofs in Parts A–E are unchanged. The five finite checks include the [v1.15.1 correction](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.15.1).
+
 ## v1.16.0 · Paper XVII
 
 [Testing Littlewood orders at fixed relative accuracy](https://github.com/alext512/littlewood-polynomials/blob/v1.16.0/papers/fixed-accuracy/fixed-accuracy.pdf) bounds the number of time moments and the cost of testing one length and order at fixed relative accuracy. An unresolved answer locates a threshold of the comparison and can leave the sign question open. The [standalone package](papers/fixed-accuracy/README.md) includes written proofs and five reproducible computations.
 
 ## v1.15.1 · Paper XII, Part C §6
 
-The [Part C §6 check](papers/remainder-rounding/checks/reserve.py) now counts 2 per exterior `+--+` block in the second Taylor coefficient before flips. The previous code counted 1. Direct sums over the sites test the corrected formula. All 48 words have exact order two as reported. The [paper](papers/remainder-rounding/remainder-rounding.pdf) is unchanged.
+The [Part C §6 check](papers/remainder-rounding/checks/reserve.py) now counts 2 per exterior `+--+` block in the second Taylor coefficient before flips. The previous code counted 1. Direct sums over the sites test the corrected formula. All 48 words have exact order two as reported. The [paper](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf) is unchanged.
 
 ## v1.15.0 · Paper XVI
 
@@ -26,7 +30,7 @@ The [Part C §6 check](papers/remainder-rounding/checks/reserve.py) now counts 2
 
 ## v1.11.0 · Paper XII
 
-[From prescribed remainders to individual Littlewood signs](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf) gives a finite sign test for a new list of remainders, shows how one missing mixed order can obstruct a prescribed class and separates two costs in the sufficient length for individual sign queries. The [standalone package](papers/remainder-rounding/README.md) includes written proofs and five reproducible computations.
+[From prescribed remainders to individual Littlewood signs](https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf) gives a finite sign test for a new list of remainders, shows how one missing mixed order can obstruct a prescribed class and separates two costs in the sufficient length for individual sign queries. The [standalone package](https://github.com/alext512/littlewood-polynomials/tree/v1.11.0/papers/remainder-rounding) includes written proofs and five reproducible computations.
 
 ## v1.10.0 · Paper XI
 

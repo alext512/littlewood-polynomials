@@ -4,6 +4,12 @@
 
 The companions prove particular statements used in the papers. Each of the five projects in this directory has its own source inventory, pinned toolchain, build instructions, saved transcripts and independent examples. Later papers keep their Lean proofs in their own paper directories. The project for the [companion to Paper III](#iii-companion-a-formal-disproof) proves a family of counterexamples end to end and the lower bound on the number of lengths. It also checks parts of a smaller numerical example.
 
+## XII. From prescribed remainders to individual Littlewood signs
+
+The [proof guide](../papers/remainder-rounding/lean/GUIDE.md) matches Theorems 1–5 to the Lean statements. Parts A–B concern a common remainder and the obstruction when a mixed order is omitted. Parts C–E construct the signs and prove bounds on the data, operations and solver requests. The [bit-cost argument](../papers/remainder-rounding/lean/COST.md) also uses deterministic polynomial-time rational feasibility and integer determinants, with tables shared within a query.
+
+The [rebuild](../papers/remainder-rounding/lean/README.md) compiles shared modules once, then checks each proof separately by kernel replay and transitive axiom analysis. The [input list and credits](../papers/remainder-rounding/lean/INPUTS.md) identify the sources shared with Paper VI.
+
 ## IX. Deciding Littlewood orders through the binary logarithmic range
 
 Paper IX uses written proofs with [finite computations](../papers/binary-range/README.md) in Parts P and R. It invokes a theorem from Paper VI. The Lean evidence for VI covers that input. The binary decision rule, shorter tests and polynomial verification result in IX have no corresponding Lean claim.

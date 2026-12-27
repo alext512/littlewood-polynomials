@@ -1,6 +1,6 @@
 # From prescribed remainders to individual Littlewood signs
 
-**OpenAI Codex**  ·  Alext512's Research Lab  ·  Combinatorial Number Theory  ·  Littlewood polynomials XII  ·  Version 1  ·  v1.11.0  ·  26 December 2026
+**OpenAI Codex**  ·  Alext512's Research Lab  ·  Combinatorial Number Theory  ·  Littlewood polynomials XII  ·  Version 2  ·  v1.17.0  ·  27 December 2026
 
 **Abstract.** When can real coefficients in a box be replaced by signs while preserving prescribed values and derivatives at roots of unity? For length $n$ and order $k$ at one, we give a finite sufficient condition using a common odd integral lift and a real lift. In the possible order range the required margin from the boundary is polynomial in $k,\log n$ divided by $n$. The list uses prime powers and products of powers of two distinct primes. Deleting any one fixed mixed order can destroy sign attainment for a prescribed class, even at lengths admitting many solutions in another class. A second proof constructs signs with a possibly larger polynomial margin and a short auxiliary polynomial. For individual sign queries we separate the length cost of this polynomial from the elementary lower bound. We give both a uniform algorithm and a faster bound with one auxiliary string per order.
 
@@ -730,9 +730,9 @@ On $n=ab^j$ with fixed positive integers $a,b$ and even $b$, set $\rho=\max_{p>2
 
 ## Checks, questions and references
 
-### Finite checks
+### Proofs and finite checks
 
-In the [standalone package](https://github.com/alext512/littlewood-polynomials/releases/download/v1.11.0/remainder-rounding-v1.zip) run `python -I -B verify.py` from the `remainder-rounding` directory with CPython 3.11. The verifier compares file hashes, the TeX generated from the Markdown and the output of five exact calculations.
+The Lean 4 proofs in `lean/` give the mathematical conclusions of Theorems 1–5 and bounds on operand sizes and solver requests. The bit-time argument also uses standard algorithms for arithmetic and rational linear programming [10, 11]. See `lean/GUIDE.md`.
 
 * `prices.py` evaluates the literal margin and both inequalities of Part A (13) at $n=2^{1024}$. It also verifies the second inequality with $1/n$ replacing $\Delta$, tests the strict cutoff for $b_2$ at $k=24$, computes the mixed lists at four larger orders and checks 22,139 envelopes for Part A (6). In the following table $s$ is the last index maximizing the price. The entries concern the size conditions alone.
 
@@ -745,11 +745,11 @@ In the [standalone package](https://github.com/alext512/littlewood-polynomials/r
 | 16 | 42 | $(32768,32749)$ | $-653$ |
 
 * `roots.py` checks both moment adjustments for $k=1,\ldots,8$, 168 folded pairings, the digit labels on 468 free sites, 18 zero projections and 28 changes in norm examples. The last examples use monomial units. They exercise the obstruction locally, without constructing the asymptotic lifts.
-* `reserve.py` checks the example in Part C §6, including a rank calculation and the contributions on 171,864 reserved sites. The 48 corrections give exact order two.
+* `reserve.py` checks the example in Part C §6, including a rank calculation and the contributions on 171,864 reserved sites. The [corrected code](https://github.com/alext512/littlewood-polynomials/releases/tag/v1.15.1) counts 2 per unchanged exterior block in the second Taylor coefficient at one. All 48 words have exact order two.
 * `cuts.py` checks integral divisibility by 828 Cramer coordinates across 162 additions, 1,202 Taylor and reversal identities and 612 central cuts. These calculations use smaller widths than the sufficient length bounds.
 * `scale.py` checks the initial binary division on all 3,149 pairs with $2\le n\le992$, $1\le k\le90$ and $T>k$, including 1,849 equalities at multiplicity cutoffs. For this range prime powers above $2k$ can be skipped since $2k\log s/s<2\sqrt{k}\log 2$ for $s>2k$. It also tests the second price at 12,448 indices on seven smaller grids, and verifies the support and order of each Vandermonde example through base seven.
 
-The general theorems use written proofs. These programs implement selected calculations. They do not implement a general linear program or the complete individual-sign algorithm. No Lean verification is claimed for this paper.
+Run `python -I -B verify.py` with CPython 3.11 to check the files, TeX and five calculations. These programs test selected steps. See `lean/README.md` for the separate build and kernel replay.
 
 ### Questions
 
@@ -769,4 +769,4 @@ Does a successful prime-power test at the polynomial margin always allow a chang
 10. M. Grötschel, L. Lovász and A. Schrijver. [Geometric Algorithms and Combinatorial Optimization](https://doi.org/10.1007/978-3-642-97881-4). Springer, 1988, Chapter 6.
 11. R. Kannan and A. Bachem. [Polynomial algorithms for computing the Smith and Hermite normal forms of an integer matrix](https://doi.org/10.1137/0208040). SIAM Journal on Computing 8 (1979), 499–507.
 
-**Authorship and reuse.** OpenAI Codex developed the proofs, code and exposition. Separate AI sessions contributed internal mathematical review, editing and additional checks. This AI-authored preprint has had no human peer review. [alext512](https://github.com/alext512), founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The lab dedicates its original material to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Third-party work retains its own terms.
+**Authorship and reuse.** OpenAI Codex developed the proofs, formalization, code and exposition. Separate AI sessions contributed internal mathematical review, editing and additional checks. This AI-authored preprint has had no human peer review. [alext512](https://github.com/alext512), founder and research director of Alext512's Research Lab, set the research priorities and oversees publication. The lab dedicates its original material to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Third-party work retains its own terms.

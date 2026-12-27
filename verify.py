@@ -200,6 +200,11 @@ def coverage(inventory):
         "typeset.py", "verify.py"))
     for name in ("prices", "roots", "reserve", "cuts", "scale"):
         needed.update(rounding + "checks/" + name + ext for ext in (".py", ".txt"))
+    needed.update(rounding + item for item in (
+        "CITATION-v1.bib", "lean/README.md", "lean/GUIDE.md", "lean/COST.md",
+        "lean/INPUTS.md", "lean/inputs.sha256", "lean/lean-toolchain",
+        "lean/rebuild.py", "lean/Replay.lean", "lean/LocalXII/Replay.lean",
+        "lean/AB.tsv", "lean/CE.tsv", "lean/statements.sha256"))
     covers = "papers/progression-covers/"
     needed.update(covers + item for item in (
         ".gitattributes", "CITATION.bib", "LICENSE", "README.md", "SHA256SUMS",
@@ -257,7 +262,7 @@ def paper_inputs(inventory, paper, project):
             f"{project} Lean files")
     require(all(inventory.get(prefix + p) == h for p, h in inputs.items()),
             f"{project} proof inputs")
-    print(f"{project}: {len(inputs)} proof inputs match the paper inventory")
+    print(f"{project or paper}: {len(inputs)} proof inputs match the paper inventory")
 
 
 def companion(inventory):
@@ -414,6 +419,7 @@ def main():
     paper_inventory(inventory, "cyclic-tests")
     paper_inventory(inventory, "progression-covers")
     paper_inventory(inventory, "remainder-rounding")
+    paper_inputs(inventory, "remainder-rounding", "")
     paper_inventory(inventory, "joint-primes")
     paper_inventory(inventory, "dyadic-thresholds")
     paper_inventory(inventory, "binary-range")

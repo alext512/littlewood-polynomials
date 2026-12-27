@@ -25,7 +25,7 @@ This needs only the Python standard library. The reference runs used CPython 3.1
 9. For [Paper IX](papers/binary-range/README.md), compare its standalone manifest, generated TeX, three finite proof calculations and three supplementary checks.
 10. For [Paper X](papers/dyadic-thresholds/README.md), compare its standalone manifest, generated TeX, the period calculation and the finite examples in the six programs.
 11. For [Paper XI](papers/joint-primes/README.md), compare its standalone manifest, generated TeX and the exact outputs of the six finite checks.
-12. For [Paper XII](papers/remainder-rounding/README.md), compare its standalone manifest, generated TeX and the exact outputs of the five finite checks.
+12. For [Paper XII](papers/remainder-rounding/README.md), compare its standalone manifest, Lean inputs, generated TeX and the exact outputs of the five finite checks.
 13. For [Paper XIII](papers/progression-covers/README.md), compare its standalone manifest, generated TeX and the exact outputs of the nine finite checks.
 14. For [Paper XIV](papers/cyclic-tests/README.md), compare its standalone manifest, generated TeX and the exact outputs of the four finite checks.
 15. For [Paper XV](papers/short-sign-records/README.md), compare its standalone manifest, generated TeX and the exact outputs of the seven finite checks.
@@ -132,7 +132,7 @@ From `papers/remainder-rounding` run
 python -I -B verify.py
 ~~~
 
-The [guide](papers/remainder-rounding/README.md) links the programs to the proofs. The programs test the margin, folds, norms, sign changes, extension steps and auxiliary polynomials. The general theorems use written proofs. Regenerate the PDF with `python -I -B typeset.py --pdf` using Tectonic 0.17 and a populated cache.
+The [guide](papers/remainder-rounding/README.md) links the programs to the proofs. The programs test the margin, folds, norms, sign changes, extension steps and auxiliary polynomials. The [separate Lean build](papers/remainder-rounding/lean/README.md) checks Theorems 1–5 and replays both proof closures. See the [cost model](papers/remainder-rounding/lean/COST.md) for the implementation assumptions. Regenerate the PDF with `python -I -B typeset.py --pdf` using Tectonic 0.17 and a populated cache.
 
 ## Reproducing Paper XI
 

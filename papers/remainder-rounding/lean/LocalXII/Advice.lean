@@ -1,0 +1,37 @@
+import LocalXII.TheoremE
+import LocalXII.AdviceSize
+
+namespace LocalXII
+open Polynomial Finset Arithmetic
+noncomputable section
+
+namespace Spec
+
+set_option exponentiation.threshold 5000
+
+variable {k n : ℕ}
+
+theorem advice_for_all (hk : 0 < k) :
+    ∃ Q : ℤ[X], Relation Q (k+1) ∧ Q.natDegree + 1 ≤ advice k ∧
+      ∀ n : ℕ, k < T n → (2*k:ℝ)^4716*B n k ≤ n →
+      ∀ mode, RightSign mode k → ∃ f, Result n k mode f := by
+  obtain ⟨Q,rel,hq⟩ := collision_bins (advice_room hk)
+  have size : 0 < advice k := by unfold advice; have := digits_pos k; positivity
+  have two : 2 ≤ 2*k := by omega
+  have sq : 2*Q.natDegree ≤ (2*k)^10 := by
+    rw [show 10=9+1 by decide,pow_succ']
+    exact Nat.mul_le_mul two ((hq.trans (Nat.sub_le _ _)).trans (advice_coarse hk))
+  refine ⟨Q,rel,by omega,?_⟩
+  intro n cond long mode sg
+  have len : (2*k:ℝ)^4716 ≤ n :=
+    (le_mul_of_one_le_right (by positivity) (B_one n hk).le).trans long
+  refine scaled hk cond rel sg (inflate (a:=2100) hk long) ?_
+  have step := Nat.pow_le_pow_left sq 100
+  rw [← pow_mul] at step
+  exact step.trans ((Nat.pow_le_pow_right (by omega : 0 < 2*k)
+    (by decide : 10*100 ≤ 4716)).trans (by exact_mod_cast len))
+
+end Spec
+
+end
+end LocalXII

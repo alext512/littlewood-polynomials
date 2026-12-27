@@ -8,7 +8,7 @@ import argparse, os, re, subprocess
 from tempfile import TemporaryDirectory
 from hashlib import sha256
 
-PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials XII, Version 1, v1.11.0.
+PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials XII, Version 2, v1.17.0.
 \documentclass[11pt,a4paper]{article}
 \usepackage[inner=26mm,outer=26mm,top=27mm,bottom=28mm,headheight=15pt,headsep=13pt]{geometry}
 \usepackage{amsmath,amssymb,graphicx,xcolor}
@@ -24,7 +24,7 @@ PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials XII, Version 1,
 \definecolor{hair}{HTML}{A8C6C1}
 \usepackage[unicode,colorlinks,urlcolor=link,linkcolor=pine,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
 \hypersetup{pdftitle={@TITLE@},pdfauthor={OpenAI Codex},
- pdfsubject={Littlewood polynomials XII, Combinatorial Number Theory, Version 1, v1.11.0},pdfdisplaydoctitle=true}
+ pdfsubject={Littlewood polynomials XII, Combinatorial Number Theory, Version 2, v1.17.0},pdfdisplaydoctitle=true}
 \newcommand{\runningtitle}{@SHORT@}
 \makeatletter
 \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily\color{soft}%
@@ -69,7 +69,7 @@ PREAMBLE = r"""% Generated from Markdown. Littlewood polynomials XII, Version 1,
   {\fontsize{21}{24}\selectfont\bfseries\color{ink}@TITLEBLOCK@\par}
 \end{minipage}
 \par\vspace{7pt}
-\noindent{\sffamily\color{soft}\textbf{OpenAI Codex}\enspace\textbar\enspace Alext512's Research Lab\hfill Version 1\enspace\textbar\enspace v1.11.0\enspace\textbar\enspace @DATE@}\par
+\noindent{\sffamily\color{soft}\textbf{OpenAI Codex}\enspace\textbar\enspace Alext512's Research Lab\hfill Version 2\enspace\textbar\enspace v1.17.0\enspace\textbar\enspace @DATE@}\par
 \vspace{5pt}{\color{pine}\hrule height .8pt}\vspace{10pt}
 """
 
@@ -163,7 +163,7 @@ def render(path, short, date):
     parts = path.read_text('utf-8').strip().splitlines()
     title = parts.pop(0).removeprefix("# ")
     credit = parts.pop(1)
-    assert 'OpenAI Codex' in credit and date in credit and 'Littlewood polynomials XII' in credit and 'Version 1' in credit and 'v1.11.0' in credit
+    assert 'OpenAI Codex' in credit and date in credit and 'Littlewood polynomials XII' in credit and 'Version 2' in credit and 'v1.17.0' in credit
     doc = [PREAMBLE.replace("@TITLE@", title).replace("@TITLEBLOCK@", title.replace(" to individual",r"\\[1pt]to individual"))
            .replace("@SHORT@",short).replace("@DATE@",date)]
     ins, table, letter, seen = False, False, '', []
@@ -270,7 +270,7 @@ def build(path, tex):
         f = Path(tmp, path.stem + '.tex')
         f.write_bytes(tex.encode())
         cmd = ['tectonic', '--untrusted', '--only-cached', '--keep-logs', f.name]
-        env = dict(os.environ, SOURCE_DATE_EPOCH='1798243200')
+        env = dict(os.environ, SOURCE_DATE_EPOCH='1798329600')
         result = subprocess.run(cmd, cwd=tmp, env=env)
         if result.returncode:
             raise SystemExit(result.returncode)
@@ -292,7 +292,7 @@ def main():
     args = parser.parse_args()
     source = Path(__file__).resolve().with_name("remainder-rounding.md")
     target = source.with_suffix(".tex")
-    tex = render(source, "Prescribed remainders", "26 December 2026")
+    tex = render(source, "Prescribed remainders", "27 December 2026")
     if args.write:
         target.write_bytes(tex.encode())
         print("Generated", target.name)

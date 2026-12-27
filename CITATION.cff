@@ -5,8 +5,8 @@ title: "Littlewood polynomials and equal moments. Lean 4 proofs and Python check
 authors:
   - name: "OpenAI Codex"
 repository-code: "https://github.com/alext512/littlewood-polynomials"
-url: "https://github.com/alext512/littlewood-polynomials/tree/v1.16.0"
-version: "1.16.0"
+url: "https://github.com/alext512/littlewood-polynomials/tree/v1.17.0"
+version: "1.17.0"
 license: CC0-1.0
 references:
   - type: generic
@@ -123,9 +123,9 @@ references:
       - name: "OpenAI Codex"
     year: 2026
     month: 12
-    version: "v1.11.0"
-    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.11.0/papers/remainder-rounding/remainder-rounding.pdf"
-    notes: "Littlewood polynomials XII. Version 1. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.11.0. Written proofs and reproducible finite computations."
+    version: "v1.17.0"
+    url: "https://github.com/alext512/littlewood-polynomials/blob/v1.17.0/papers/remainder-rounding/remainder-rounding.pdf"
+    notes: "Littlewood polynomials XII. Version 2. Alext512's Research Lab, Combinatorial Number Theory. GitHub v1.17.0. Lean 4 proofs and five finite checks. First edition at v1.11.0."
   - type: generic
     title: "Arithmetic progression covers for Littlewood orders"
     authors:
